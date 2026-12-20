@@ -47,9 +47,15 @@ func all[T any](ctx context.Context, offset, limit int64, fetch func(ctx context
 				}
 			}
 			offset += int64(len(page.Items))
-			// Stop on a short page as well as at the total: RMS's total can change while
-			// the walk runs, and an empty page must not loop.
-			if int64(len(page.Items)) < limit || offset >= page.Total {
+			// With a total, walk to it, since RMS may answer with fewer entries than the
+			// limit asked for; without one, a short page is the last. An empty page always
+			// ends the walk, so a total that shrinks during the walk cannot loop.
+			switch {
+			case len(page.Items) == 0:
+				return
+			case page.Total > 0 && offset >= page.Total:
+				return
+			case page.Total <= 0 && int64(len(page.Items)) < limit:
 				return
 			}
 		}

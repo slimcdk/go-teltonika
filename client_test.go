@@ -389,3 +389,27 @@ func TestTimeFormat(t *testing.T) {
 		t.Error("ParseTime accepted nonsense")
 	}
 }
+
+func TestListAllCopesWithASmallerPageThanAskedFor(t *testing.T) {
+	const total, maxPage = 5, 2
+	var requests atomic.Int32
+	c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		requests.Add(1)
+		offset, _ := strconv.Atoi(r.URL.Query().Get("offset"))
+		var items []string
+		for i := offset; i < min(offset+maxPage, total); i++ {
+			items = append(items, fmt.Sprintf(`{"id":%d}`, i+1))
+		}
+		writeJSON(w, 200, fmt.Sprintf(`{"success":true,"data":[%s],"meta":{"total":%d}}`, strings.Join(items, ","), total))
+	})
+	n := 0
+	for _, err := range c.Devices.ListAll(context.Background(), nil) {
+		if err != nil {
+			t.Fatal(err)
+		}
+		n++
+	}
+	if n != total || requests.Load() != 3 {
+		t.Errorf("got %d entries in %d requests, want %d in 3", n, requests.Load(), total)
+	}
+}
