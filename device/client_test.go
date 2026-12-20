@@ -304,3 +304,33 @@ func init() {
 	// Keep the renewal test independent of the margin's production value.
 	renewBefore = 30 * time.Second
 }
+
+func TestSingleEntrySectionsUseTheirID(t *testing.T) {
+	d, srv := newFake(t)
+	d.handler = func(w http.ResponseWriter, r *http.Request) bool {
+		switch r.Method + " " + r.URL.Path {
+		case "GET /api/access_control/ssh/config":
+			_, _ = io.WriteString(w, `{"success":true,"data":[{"id":"cfg01","enabled":"1","port":"22"}]}`)
+		case "PUT /api/access_control/ssh/config/cfg01":
+			b, _ := io.ReadAll(r.Body)
+			if string(b) != `{"data":{"enabled":"0"}}` {
+				t.Errorf("body = %s", b)
+			}
+			_, _ = io.WriteString(w, `{"success":true,"data":{"id":"cfg01","enabled":"0","port":"22"}}`)
+		case "GET /api/rms/status":
+			_, _ = io.WriteString(w, `{"success":true,"data":{"status":"enabled","connection_state":"Not connected","error":1,"error_code":"3","error_text":"Unauthorized","serial_nbr":"1100000001"}}`)
+		default:
+			return false
+		}
+		return true
+	}
+	c, _ := New(srv.URL, WithPassword("s3cret"), WithFingerprint(fingerprintOf(srv)))
+	out, err := c.SetSSHAccess(context.Background(), &SSHAccess{Enabled: Bool(false)})
+	if err != nil || out.Enabled != "0" {
+		t.Fatalf("out %+v, err %v", out, err)
+	}
+	st, err := c.RMSStatus(context.Background())
+	if err != nil || st.ErrorCode != 3 || st.Serial != "1100000001" {
+		t.Fatalf("status %+v, err %v", st, err)
+	}
+}

@@ -179,7 +179,8 @@ fmt.Println(status.Manufacturing.Serial, status.Static.FirmwareVersion)
   first one seen.
 - Follows a device that redirects HTTP to HTTPS.
 - Methods for identity, firmware, the first login's password change, reboot and reset,
-  the Package Manager (upload, install, remove), NTP, network interfaces, the CAN gateway
+  the Package Manager (upload, install, remove), the device's own connection to RMS (state
+  and setting), SSH and web access, Wi-Fi radios, NTP, network interfaces, the CAN gateway
   and modems. `Config` and `SetConfig` work with any configuration section, and `Do` sends
   any request.
 

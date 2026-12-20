@@ -240,6 +240,24 @@ relative to /api. Most endpoints that change something take their body wrapped a
 	}
 	api.Flags().StringVarP(&data, "data", "d", "", "JSON body, sent as given")
 
-	cmd.AddCommand(fingerprint, info, status, packages, upload, reboot, api)
+	rmsStatus := &cobra.Command{
+		Use:   "rms",
+		Short: "Show the device's connection to RMS, and why it fails if it does",
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			c, err := f.client(a)
+			if err != nil {
+				return err
+			}
+			out, err := c.RMSStatus(cmd.Context())
+			if err != nil {
+				return err
+			}
+			f.noteFingerprint(a, c)
+			return a.print(out)
+		},
+	}
+
+	cmd.AddCommand(fingerprint, info, status, rmsStatus, packages, upload, reboot, api)
 	return cmd
 }

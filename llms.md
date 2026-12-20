@@ -73,7 +73,9 @@ Methods: `Info` (no login), `SystemStatus` (`Manufacturing.Serial`, `Static.Firm
 `HasCapability("mobile")`, `Raw`), `Firmware`, `ChangePasswordFirstLogin`, `Reboot`,
 `ResetSettings`, `InstalledPackages`, `UploadPackage`, `InstallPackage`, `RemovePackage`,
 `NTPClient`/`SetNTPClient`, `Interface`/`SetInterface`, `CANGateways`/`CANGateway`/`SetCANGateway`,
-`Modems`, `UnlockSIM`, `Config`/`SetConfig(ctx, section, id, …)`, `Do(ctx, method, path, body, out)`
+`Modems`, `UnlockSIM`, `RMSStatus` (why a device does not reach RMS), `RMSConfig`/`SetRMSConfig`,
+`ConnectRMS`, `SSHAccess`/`SetSSHAccess`, `WebUIAccess`/`SetWebUIAccess`, `WirelessRadios`/`SetWirelessRadio`,
+`Config`/`SetConfig(ctx, section, id, …)`, `Do(ctx, method, path, body, out)`
 with `device.Data(v)` for `{"data": v}` bodies. Options are strings ("1"/"0": `device.Bool`).
 Errors: `*device.Error` (`Errors []{Source, Message, Code}`), `ErrUnauthorized` (wrong password:
 code 120), `ErrNotFound` (also: the model lacks the feature), `ErrInvalid`, `ErrTwoFactorRequired`,
