@@ -1,0 +1,96 @@
+# GoReleaser configuration for the go-teltonika-rms CLI.
+# Docs: https://goreleaser.com
+#
+# Local dry run:
+#   goreleaser check
+#   goreleaser build --snapshot --clean --single-target
+#
+# A release is cut by pushing a v* tag; see .github/workflows/release.yml.
+version: 2
+
+project_name: go-teltonika-rms
+
+before:
+  hooks:
+    # Fail before the build matrix starts: go.mod and go.sum must be tidy, every module
+    # must download and match go.sum. -diff only reports; a release never rewrites them.
+    - go mod tidy -diff
+    - go mod download
+    - go mod verify
+
+builds:
+  - id: go-teltonika-rms
+    main: ./cmd/go-teltonika-rms
+    binary: go-teltonika-rms
+    env:
+      # Static binaries that run on any Linux and need no C toolchain to cross-compile.
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+      - arm
+      # Teltonika's routers, which run 32-bit MIPS without an FPU.
+      - mipsle
+    goarm:
+      - "6"
+    gomips:
+      - softfloat
+    ignore:
+      - goos: darwin
+        goarch: mipsle
+      - goos: windows
+        goarch: mipsle
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version=v{{ .Version }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: go-teltonika-rms
+    ids:
+      - go-teltonika-rms
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-snapshot"
+
+changelog:
+  # The release notes come from CHANGELOG.md (see release.yml); the commit list follows.
+  use: git
+  sort: asc
+  filters:
+    exclude:
+      - "^Merge pull request"
+      - "^Merge branch"
+
+release:
+  prerelease: auto
+  draft: false
+  name_template: "v{{ .Version }}"
+  footer: |
+    Download the archive for your platform, verify it against `checksums.txt`, unpack it
+    and put `go-teltonika-rms` on your `PATH`. `linux_mipsle` runs on Teltonika's RutOS
+    routers. Or install with Go:
+
+    ```sh
+    go install github.com/slimcdk/go-teltonika-rms/cmd/go-teltonika-rms@{{ .Tag }}
+    ```

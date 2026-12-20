@@ -1,0 +1,121 @@
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+)
+
+// fakeRMS answers the few endpoints the commands under test call.
+func fakeRMS(t *testing.T) *httptest.Server {
+	t.Helper()
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") != "Bearer test-token" {
+			w.WriteHeader(http.StatusUnauthorized)
+			_, _ = io.WriteString(w, `{"success":false,"errors":[{"code":"UNAUTHORIZED","message":"Unauthorized."}]}`)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		switch r.Method + " " + r.URL.Path {
+		case "GET /user":
+			_, _ = io.WriteString(w, `{"success":true,"id":5,"email":"someone@example.com"}`)
+		case "GET /devices":
+			_, _ = io.WriteString(w, `{"success":true,"data":[{"id":1,"serial":"1100000001","undocumented":"kept"}],"meta":{"total":3}}`)
+		case "POST /devices/1/command":
+			b, _ := io.ReadAll(r.Body)
+			if string(b) != `{"command":"uptime -p"}` {
+				t.Errorf("body = %s", b)
+			}
+			_, _ = io.WriteString(w, `{"success":true,"meta":{"channel":"private-9"}}`)
+		case "GET /status/channel/private-9":
+			_, _ = io.WriteString(w, `{"success":true,"data":{"1":[{"status":"completed","type":"text","value":"up 3 days"}]}}`)
+		case "POST /tags":
+			b, _ := io.ReadAll(r.Body)
+			if !json.Valid(b) || !strings.Contains(string(b), `"name":"x"`) {
+				t.Errorf("body = %s", b)
+			}
+			_, _ = io.WriteString(w, `{"success":true}`)
+		default:
+			t.Errorf("unexpected %s %s", r.Method, r.URL.Path)
+			w.WriteHeader(http.StatusNotFound)
+		}
+	}))
+	t.Cleanup(srv.Close)
+	return srv
+}
+
+func runCLI(t *testing.T, srv *httptest.Server, args ...string) (code int, stdout, stderr string) {
+	t.Helper()
+	t.Setenv("TELTONIKA_RMS_TOKEN", "test-token")
+	var out, errb bytes.Buffer
+	code = run(append([]string{"--base-url", srv.URL}, args...), &out, &errb)
+	return code, out.String(), errb.String()
+}
+
+func TestWhoami(t *testing.T) {
+	code, out, errOut := runCLI(t, fakeRMS(t), "whoami")
+	if code != 0 || !strings.Contains(out, `"email": "someone@example.com"`) {
+		t.Fatalf("code %d, out %q, err %q", code, out, errOut)
+	}
+}
+
+func TestDevicesListKeepsUndocumentedFieldsAndSaysWhenMoreExist(t *testing.T) {
+	code, out, errOut := runCLI(t, fakeRMS(t), "devices", "list", "--compact")
+	if code != 0 || strings.TrimSpace(out) != `[{"id":1,"serial":"1100000001","undocumented":"kept"}]` {
+		t.Fatalf("code %d, out %q", code, out)
+	}
+	if !strings.Contains(errOut, "showing 1 of 3 devices") {
+		t.Errorf("stderr = %q", errOut)
+	}
+}
+
+func TestDevicesCommandWaits(t *testing.T) {
+	code, out, errOut := runCLI(t, fakeRMS(t), "devices", "command", "1", "--wait", "--", "uptime", "-p")
+	if code != 0 || !strings.Contains(out, "up 3 days") {
+		t.Fatalf("code %d, out %q, err %q", code, out, errOut)
+	}
+}
+
+func TestDevicesCommandPrintsTheChannelWithoutWait(t *testing.T) {
+	code, out, errOut := runCLI(t, fakeRMS(t), "devices", "command", "1", "uptime -p", "--compact")
+	if code != 0 || strings.TrimSpace(out) != `{"channel":"private-9"}` || !strings.Contains(errOut, "job wait private-9") {
+		t.Fatalf("code %d, out %q, err %q", code, out, errOut)
+	}
+}
+
+func TestAPISendsABody(t *testing.T) {
+	code, out, errOut := runCLI(t, fakeRMS(t), "api", "/tags", "-d", `{"name":"x"}`)
+	if code != 0 || strings.TrimSpace(out) != "null" {
+		t.Fatalf("code %d, out %q, err %q", code, out, errOut)
+	}
+	code, _, errOut = runCLI(t, fakeRMS(t), "api", "/tags", "-d", `{broken`)
+	if code != 1 || !strings.Contains(errOut, "not valid JSON") {
+		t.Errorf("code %d, err %q", code, errOut)
+	}
+}
+
+func TestErrorsGoToStderrWithStatusOne(t *testing.T) {
+	srv := fakeRMS(t)
+	var out, errb bytes.Buffer
+	t.Setenv("TELTONIKA_RMS_TOKEN", "wrong")
+	code := run([]string{"--base-url", srv.URL, "whoami"}, &out, &errb)
+	if code != 1 || out.Len() != 0 || !strings.Contains(errb.String(), "401 Unauthorized") {
+		t.Errorf("code %d, out %q, err %q", code, out.String(), errb.String())
+	}
+	t.Setenv("TELTONIKA_RMS_TOKEN", "")
+	code = run([]string{"whoami"}, &out, &errb)
+	if code != 1 || !strings.Contains(errb.String(), "no token") {
+		t.Errorf("code %d, err %q", code, errb.String())
+	}
+}
+
+func TestBadDeviceID(t *testing.T) {
+	code, _, errOut := runCLI(t, fakeRMS(t), "devices", "get", "abc")
+	if code != 1 || !strings.Contains(errOut, `"abc" is not a device ID`) {
+		t.Errorf("code %d, err %q", code, errOut)
+	}
+}

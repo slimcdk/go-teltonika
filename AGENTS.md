@@ -12,6 +12,8 @@ know belongs in the godoc of the exported identifier, not only in README.md.
     `errors.go`, `job.go` (background jobs and status channels), `page.go`, `time.go`,
     `doc.go`.
   - Generated, never edited by hand: `*_gen.go`, `api-surface.txt`.
+- `cmd/go-teltonika-rms`: the CLI (cobra). It uses only the public API of the library;
+  results go to stdout as the raw JSON RMS sent, messages to stderr.
 - `internal/gen`: the generator. `rmsconfig.go` holds every naming decision: which tag
   becomes which service, method names, result and request type names, type fixes where
   the document is wrong.
@@ -72,4 +74,6 @@ other identifier of a real account into the repository: test data is made up.
 ## Releases
 
 The library is v0: anything may change. Record every user-visible change in CHANGELOG.md
-under Unreleased, and move it under a version when tagging `vX.Y.Z`.
+under Unreleased, and move it under a version when tagging `vX.Y.Z`. A pushed tag runs
+`release.yml`, which tests again and publishes the CLI with GoReleaser; the release notes
+are the tag's section of CHANGELOG.md. `goreleaser check` validates `.goreleaser.yaml`.

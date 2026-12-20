@@ -153,6 +153,27 @@ client := rms.New("", rms.WithTokenFunc(func(ctx context.Context) (string, error
 Or pass the `*http.Client` from `golang.org/x/oauth2` with `rms.WithHTTPClient` and an empty
 token.
 
+## Command line
+
+`go-teltonika-rms` calls the API from a shell, with the token in `TELTONIKA_RMS_TOKEN`:
+
+```sh
+go install github.com/slimcdk/go-teltonika-rms/cmd/go-teltonika-rms@latest
+
+go-teltonika-rms whoami
+go-teltonika-rms devices list --all
+go-teltonika-rms devices command 1234567 uptime --wait
+go-teltonika-rms devices reboot 1234567 --wait
+go-teltonika-rms files upload package.ipk --type device_task_manager_file
+go-teltonika-rms job wait <channel>
+go-teltonika-rms api GET /devices -q status=online -q limit=100
+go-teltonika-rms api PUT /devices/1234567 -d '{"name":"Boat 7"}'
+```
+
+Results go to stdout as JSON, as RMS sent them; messages and errors go to stderr. `api`
+reaches every endpoint. Release archives include a build for Teltonika's own routers
+(`linux_mipsle`).
+
 ## How the client is made
 
 The services and types are generated from Teltonika's OpenAPI document of the RMS API by
