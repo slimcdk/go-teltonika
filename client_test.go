@@ -141,7 +141,7 @@ func TestRetriesTooManyRequestsWhateverTheMethod(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if job.Channel != "private-abc" || calls.Load() != 2 || resp.Attempts != 2 || resp.StatusCode != 200 {
+	if job.Channel != "private-abc" || calls.Load() != 2 || resp.Attempts != 2 || resp.StatusCode != http.StatusOK {
 		t.Errorf("channel %q, calls %d, attempts %d, status %d", job.Channel, calls.Load(), resp.Attempts, resp.StatusCode)
 	}
 }

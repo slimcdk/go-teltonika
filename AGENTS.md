@@ -1,0 +1,75 @@
+# AGENTS.md
+
+Instructions for coding agents working on this repository. Code that uses the module
+never sees this file: it gets `go doc` (pkg.go.dev) and `llms.md`. Whatever a caller must
+know belongs in the godoc of the exported identifier, not only in README.md.
+
+## Map
+
+- The module root is the library, package `rms`, imported as
+  `github.com/slimcdk/go-teltonika-rms`.
+  - Written by hand: `client.go` (Client options, requests, retries, rate limit),
+    `errors.go`, `job.go` (background jobs and status channels), `page.go`, `time.go`,
+    `doc.go`.
+  - Generated, never edited by hand: `*_gen.go`, `api-surface.txt`.
+- `internal/gen`: the generator. `rmsconfig.go` holds every naming decision: which tag
+  becomes which service, method names, result and request type names, type fixes where
+  the document is wrong.
+- `internal/transport`: request bodies, the response envelope, Retry-After and backoff.
+- `internal/lenient`: JSON decoding that forgives the API's type mismatches.
+- `spec.lock` records the OpenAPI document the code was generated from; `docs.lock`
+  records the developer pages the client follows, by the hash of their text.
+
+## Teltonika's documents
+
+The RMS OpenAPI document and the developer pages carry no license. Never commit them,
+copy their text into code, comments or docs, or vendor them in any form. The generator
+reads the document from `.cache/` (git-ignored); generated doc comments state facts only
+(method, path, operation ID, allowed values).
+
+## Generating
+
+```sh
+go run ./internal/gen -fetch        # download the current document, update spec.lock, generate
+go run ./internal/gen               # generate from the cached document that spec.lock names
+go run ./internal/gen -table        # print every operation with its service, method and result
+go run ./internal/gen -docs docs.lock
+```
+
+When the document adds an operation, it lands in a service by its tag. Give it a method
+name in `rmsconfig.go` (Methods) if the derived one is poor, and a type name (Results,
+Requests) if it returns an entity. The generator fails when two methods of a service would
+share a name.
+
+When the live tests show that RMS sends a different JSON type than the document says,
+prefer fixing the model in `rmsconfig.go` (FieldTypes, ListResults) over relying on the
+lenient decoder, which only keeps the call from failing.
+
+## Checks
+
+Run all of these before every commit. They must pass, and golangci-lint must report 0
+issues.
+
+```sh
+go mod verify
+gofmt -l $(git ls-files '*.go')     # must print nothing
+go vet ./... && go vet -tags live ./...
+go test -race ./...
+GOARCH=386 go test ./...
+golangci-lint run --timeout=5m
+go mod tidy -diff                   # must print nothing
+go run ./internal/gen && git diff --exit-code   # the generated code matches spec.lock
+```
+
+## Live tests
+
+`live_test.go` (build tag `live`) calls the real API with `TELTONIKA_RMS_TOKEN`. By
+default it only reads. `TELTONIKA_RMS_TEST_DEVICE` adds a harmless command (`uptime`) on
+that device. Never add live tests that change devices, credits, users or companies
+without a separate opt-in variable, and never write a token, serial number, MAC, IMEI or
+other identifier of a real account into the repository: test data is made up.
+
+## Releases
+
+The library is v0: anything may change. Record every user-visible change in CHANGELOG.md
+under Unreleased, and move it under a version when tagging `vX.Y.Z`.

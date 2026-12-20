@@ -35,6 +35,11 @@ func (v *AccessLink) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
+// AccessLinkRequest is a request body, or part of one, of the RMS API.
+type AccessLinkRequest struct {
+	Duration int64 `json:"duration"`
+}
+
 // ActionLog is an object of the RMS API.
 type ActionLog struct {
 	Events                []ActionLogEvent                `json:"events"`
@@ -570,18 +575,48 @@ type AutomationsCreateRequestConditionsBodyAction struct {
 // AutomationsCreateRequestConditionsBodyCondition is a request body, or part of one, of the RMS API.
 type AutomationsCreateRequestConditionsBodyCondition struct {
 	// One of: if, else.
-	Type       *string                                                    `json:"type,omitempty"`
-	Expression []AutomationsCreateRequestConditionsBodyExpression         `json:"expression,omitzero"`
-	Actions    []AutomationsCreateRequestConditionsBodyAction             `json:"actions,omitzero"`
-	Conditions []AutomationsCreateRequestConditionsBodyConditionCondition `json:"conditions,omitzero"`
+	Type       *string                                                     `json:"type,omitempty"`
+	Expression []AutomationsCreateRequestConditionsBodyConditionExpression `json:"expression,omitzero"`
+	Actions    []AutomationsCreateRequestConditionsBodyConditionAction     `json:"actions,omitzero"`
+	Conditions []AutomationsCreateRequestConditionsBodyConditionCondition  `json:"conditions,omitzero"`
+}
+
+// AutomationsCreateRequestConditionsBodyConditionAction is a request body, or part of one, of the RMS API.
+type AutomationsCreateRequestConditionsBodyConditionAction struct {
+	// One of: SendEmail, ExportBackup, ExportTroubleshoot, ExportEventsLog, Reboot, TaskManagerAction, SendNotification.
+	Name    *string         `json:"name,omitempty"`
+	Options json.RawMessage `json:"options,omitzero"`
 }
 
 // AutomationsCreateRequestConditionsBodyConditionCondition is a request body, or part of one, of the RMS API.
 type AutomationsCreateRequestConditionsBodyConditionCondition struct {
 	// One of: if, else.
-	Type       *string                                            `json:"type,omitempty"`
-	Expression []AutomationsCreateRequestConditionsBodyExpression `json:"expression,omitzero"`
-	Actions    []AutomationsCreateRequestConditionsBodyAction     `json:"actions,omitzero"`
+	Type       *string                                                              `json:"type,omitempty"`
+	Expression []AutomationsCreateRequestConditionsBodyConditionConditionExpression `json:"expression,omitzero"`
+	Actions    []AutomationsCreateRequestConditionsBodyConditionConditionAction     `json:"actions,omitzero"`
+}
+
+// AutomationsCreateRequestConditionsBodyConditionConditionAction is a request body, or part of one, of the RMS API.
+type AutomationsCreateRequestConditionsBodyConditionConditionAction struct {
+	// One of: SendEmail, ExportBackup, ExportTroubleshoot, ExportEventsLog, Reboot, TaskManagerAction, SendNotification.
+	Name    *string         `json:"name,omitempty"`
+	Options json.RawMessage `json:"options,omitzero"`
+}
+
+// AutomationsCreateRequestConditionsBodyConditionConditionExpression is a request body, or part of one, of the RMS API.
+type AutomationsCreateRequestConditionsBodyConditionConditionExpression struct {
+	Parameter *string         `json:"parameter,omitempty"`
+	Operator  *string         `json:"operator,omitempty"`
+	Value     json.RawMessage `json:"value,omitzero"`
+	JoinsWith *string         `json:"joins_with,omitempty"`
+}
+
+// AutomationsCreateRequestConditionsBodyConditionExpression is a request body, or part of one, of the RMS API.
+type AutomationsCreateRequestConditionsBodyConditionExpression struct {
+	Parameter *string         `json:"parameter,omitempty"`
+	Operator  *string         `json:"operator,omitempty"`
+	Value     json.RawMessage `json:"value,omitzero"`
+	JoinsWith *string         `json:"joins_with,omitempty"`
 }
 
 // AutomationsCreateRequestConditionsBodyExpression is a request body, or part of one, of the RMS API.
@@ -823,6 +858,17 @@ type AutomationsLogsResultEvaluatedParameter struct {
 	Value json.RawMessage `json:"value"`
 }
 
+// AutomationsOverwriteDeviceAutomationsRequest is a request body, or part of one, of the RMS API.
+type AutomationsOverwriteDeviceAutomationsRequest struct {
+	Data []AutomationsOverwriteDeviceAutomationsRequestData `json:"data"`
+}
+
+// AutomationsOverwriteDeviceAutomationsRequestData is a request body, or part of one, of the RMS API.
+type AutomationsOverwriteDeviceAutomationsRequestData struct {
+	DeviceID     int64   `json:"device_id"`
+	AutomationID []int64 `json:"automation_id"`
+}
+
 // AutomationsOverwriteDevicesRequest is a request body, or part of one, of the RMS API.
 type AutomationsOverwriteDevicesRequest struct {
 	Data []AutomationsOverwriteDevicesRequestData `json:"data"`
@@ -832,6 +878,11 @@ type AutomationsOverwriteDevicesRequest struct {
 type AutomationsOverwriteDevicesRequestData struct {
 	DeviceID     int64   `json:"device_id"`
 	AutomationID []int64 `json:"automation_id"`
+}
+
+// AutomationsRemoveDevicesRequest is a request body, or part of one, of the RMS API.
+type AutomationsRemoveDevicesRequest struct {
+	Devices []int64 `json:"devices"`
 }
 
 // AutomationsSetActiveRequest is a request body, or part of one, of the RMS API.
@@ -846,9 +897,105 @@ type AutomationsSetDevicesActiveRequest struct {
 	Devices []int64 `json:"devices"`
 }
 
+// AutomationsUnassignDevicesRequest is a request body, or part of one, of the RMS API.
+type AutomationsUnassignDevicesRequest struct {
+	Data []AutomationsUnassignDevicesRequestData `json:"data"`
+}
+
+// AutomationsUnassignDevicesRequestData is a request body, or part of one, of the RMS API.
+type AutomationsUnassignDevicesRequestData struct {
+	AutomationID int64   `json:"automation_id"`
+	DeviceID     []int64 `json:"device_id"`
+}
+
 // AutomationsUpdateDevicesRequest is a request body, or part of one, of the RMS API.
 type AutomationsUpdateDevicesRequest struct {
 	Devices []int64 `json:"devices"`
+}
+
+// AutomationsUpdateRequest is a request body, or part of one, of the RMS API.
+type AutomationsUpdateRequest struct {
+	Name                  *string                                  `json:"name,omitempty"`
+	Description           *string                                  `json:"description,omitempty"`
+	CompanyID             *int64                                   `json:"company_id,omitempty"`
+	CooldownDuration      *int64                                   `json:"cooldown_duration,omitempty"`
+	CooldownEnabled       *bool                                    `json:"cooldown_enabled,omitempty"`
+	DelayEnabled          *bool                                    `json:"delay_enabled,omitempty"`
+	DelayRepetitionsCount *int64                                   `json:"delay_repetitions_count,omitempty"`
+	DelayDuration         *int64                                   `json:"delay_duration,omitempty"`
+	Enabled               *bool                                    `json:"enabled,omitempty"`
+	ConditionsBody        []AutomationsUpdateRequestConditionsBody `json:"conditions_body,omitzero"`
+}
+
+// AutomationsUpdateRequestConditionsBody is a request body, or part of one, of the RMS API.
+type AutomationsUpdateRequestConditionsBody struct {
+	// One of: if.
+	Type       *string                                            `json:"type,omitempty"`
+	Expression []AutomationsUpdateRequestConditionsBodyExpression `json:"expression,omitzero"`
+	Actions    []AutomationsUpdateRequestConditionsBodyAction     `json:"actions,omitzero"`
+	Conditions []AutomationsUpdateRequestConditionsBodyCondition  `json:"conditions,omitzero"`
+}
+
+// AutomationsUpdateRequestConditionsBodyAction is a request body, or part of one, of the RMS API.
+type AutomationsUpdateRequestConditionsBodyAction struct {
+	// One of: SendEmail, ExportBackup, ExportTroubleshoot, ExportEventsLog, Reboot, TaskManagerAction, SendNotification.
+	Name    *string         `json:"name,omitempty"`
+	Options json.RawMessage `json:"options,omitzero"`
+}
+
+// AutomationsUpdateRequestConditionsBodyCondition is a request body, or part of one, of the RMS API.
+type AutomationsUpdateRequestConditionsBodyCondition struct {
+	// One of: if, else.
+	Type       *string                                                     `json:"type,omitempty"`
+	Expression []AutomationsUpdateRequestConditionsBodyConditionExpression `json:"expression,omitzero"`
+	Actions    []AutomationsUpdateRequestConditionsBodyConditionAction     `json:"actions,omitzero"`
+	Conditions []AutomationsUpdateRequestConditionsBodyConditionCondition  `json:"conditions,omitzero"`
+}
+
+// AutomationsUpdateRequestConditionsBodyConditionAction is a request body, or part of one, of the RMS API.
+type AutomationsUpdateRequestConditionsBodyConditionAction struct {
+	// One of: SendEmail, ExportBackup, ExportTroubleshoot, ExportEventsLog, Reboot, TaskManagerAction, SendNotification.
+	Name    *string         `json:"name,omitempty"`
+	Options json.RawMessage `json:"options,omitzero"`
+}
+
+// AutomationsUpdateRequestConditionsBodyConditionCondition is a request body, or part of one, of the RMS API.
+type AutomationsUpdateRequestConditionsBodyConditionCondition struct {
+	// One of: if, else.
+	Type       *string                                                              `json:"type,omitempty"`
+	Expression []AutomationsUpdateRequestConditionsBodyConditionConditionExpression `json:"expression,omitzero"`
+	Actions    []AutomationsUpdateRequestConditionsBodyConditionConditionAction     `json:"actions,omitzero"`
+}
+
+// AutomationsUpdateRequestConditionsBodyConditionConditionAction is a request body, or part of one, of the RMS API.
+type AutomationsUpdateRequestConditionsBodyConditionConditionAction struct {
+	// One of: SendEmail, ExportBackup, ExportTroubleshoot, ExportEventsLog, Reboot, TaskManagerAction, SendNotification.
+	Name    *string         `json:"name,omitempty"`
+	Options json.RawMessage `json:"options,omitzero"`
+}
+
+// AutomationsUpdateRequestConditionsBodyConditionConditionExpression is a request body, or part of one, of the RMS API.
+type AutomationsUpdateRequestConditionsBodyConditionConditionExpression struct {
+	Parameter *string         `json:"parameter,omitempty"`
+	Operator  *string         `json:"operator,omitempty"`
+	Value     json.RawMessage `json:"value,omitzero"`
+	JoinsWith *string         `json:"joins_with,omitempty"`
+}
+
+// AutomationsUpdateRequestConditionsBodyConditionExpression is a request body, or part of one, of the RMS API.
+type AutomationsUpdateRequestConditionsBodyConditionExpression struct {
+	Parameter *string         `json:"parameter,omitempty"`
+	Operator  *string         `json:"operator,omitempty"`
+	Value     json.RawMessage `json:"value,omitzero"`
+	JoinsWith *string         `json:"joins_with,omitempty"`
+}
+
+// AutomationsUpdateRequestConditionsBodyExpression is a request body, or part of one, of the RMS API.
+type AutomationsUpdateRequestConditionsBodyExpression struct {
+	Parameter *string         `json:"parameter,omitempty"`
+	Operator  *string         `json:"operator,omitempty"`
+	Value     json.RawMessage `json:"value,omitzero"`
+	JoinsWith *string         `json:"joins_with,omitempty"`
 }
 
 // CompaniesCreateRequest is a request body, or part of one, of the RMS API.
@@ -2065,9 +2212,23 @@ type DataCollectUpdateConfigRequest struct {
 // DataCollectUpdateConfigRequestData is a request body, or part of one, of the RMS API.
 type DataCollectUpdateConfigRequestData struct {
 	URL              *string                                             `json:"url,omitempty"`
-	QueryParameters  []DataCollectCreateConfigRequestDataQueryParameter  `json:"query_parameters,omitzero"`
-	SearchParameters []DataCollectCreateConfigRequestDataSearchParameter `json:"search_parameters,omitzero"`
+	QueryParameters  []DataCollectUpdateConfigRequestDataQueryParameter  `json:"query_parameters,omitzero"`
+	SearchParameters []DataCollectUpdateConfigRequestDataSearchParameter `json:"search_parameters,omitzero"`
 	Variables        []DataCollectUpdateConfigRequestDataVariable        `json:"variables,omitzero"`
+}
+
+// DataCollectUpdateConfigRequestDataQueryParameter is a request body, or part of one, of the RMS API.
+type DataCollectUpdateConfigRequestDataQueryParameter struct {
+	Key   *string  `json:"key,omitempty"`
+	Value []string `json:"value,omitzero"`
+}
+
+// DataCollectUpdateConfigRequestDataSearchParameter is a request body, or part of one, of the RMS API.
+type DataCollectUpdateConfigRequestDataSearchParameter struct {
+	Path      *string `json:"path,omitempty"`
+	SearchKey *string `json:"search_key,omitempty"`
+	Key       *string `json:"key,omitempty"`
+	Value     *string `json:"value,omitempty"`
 }
 
 // DataCollectUpdateConfigRequestDataVariable is a request body, or part of one, of the RMS API.
@@ -2362,6 +2523,11 @@ type DeviceAccessCreateRemoteAccessRequestData struct {
 	CredentialsRequired *bool   `json:"credentials_required,omitempty"`
 }
 
+// DeviceAccessDeleteRemoteAccessRequest is a request body, or part of one, of the RMS API.
+type DeviceAccessDeleteRemoteAccessRequest struct {
+	ID []int64 `json:"id"`
+}
+
 // DeviceAccessListRemoteAccessParams holds optional query parameters. Zero values are not sent.
 type DeviceAccessListRemoteAccessParams struct {
 	// Sent as "fields".
@@ -2395,6 +2561,11 @@ func (p *DeviceAccessListRemoteAccessParams) values() url.Values {
 		}
 	}
 	return q
+}
+
+// DeviceAccessRestartSessionRequest is a request body, or part of one, of the RMS API.
+type DeviceAccessRestartSessionRequest struct {
+	URL string `json:"url"`
 }
 
 // DeviceAccessScanConnectPortsParams holds optional query parameters. Zero values are not sent.
@@ -2472,6 +2643,11 @@ func (p *DeviceAccessSessionLogsParams) values() url.Values {
 	return q
 }
 
+// DeviceAccessSessionStatusRequest is a request body, or part of one, of the RMS API.
+type DeviceAccessSessionStatusRequest struct {
+	ID []int64 `json:"id"`
+}
+
 // DeviceAccessSessionsParams holds optional query parameters. Zero values are not sent.
 type DeviceAccessSessionsParams struct {
 	// Sent as "active". One of: true, false.
@@ -2541,6 +2717,11 @@ type DeviceAccessUpdateRemoteAccessRequest struct {
 	TagID               []int64 `json:"tag_id,omitzero"`
 }
 
+// DeviceConfigurationsApplyTemplateRequest is a request body, or part of one, of the RMS API.
+type DeviceConfigurationsApplyTemplateRequest struct {
+	DeviceID []int64 `json:"device_id"`
+}
+
 // DeviceConfigurationsConfigureRequest is a request body, or part of one, of the RMS API.
 type DeviceConfigurationsConfigureRequest struct {
 	Configuration []DeviceConfigurationsConfigureRequestConfiguration `json:"configuration,omitzero"`
@@ -2548,13 +2729,32 @@ type DeviceConfigurationsConfigureRequest struct {
 
 // DeviceConfigurationsConfigureRequestConfiguration is a request body, or part of one, of the RMS API.
 type DeviceConfigurationsConfigureRequestConfiguration struct {
-	DeviceID        []int64                                                       `json:"device_id,omitzero"`
-	Path            *string                                                       `json:"path,omitempty"`
-	Method          *string                                                       `json:"method,omitempty"`
-	ContentType     *string                                                       `json:"content_type,omitempty"`
-	QueryParameters []DeviceConfigurationsReadValuesRequestEndpointQueryParameter `json:"query_parameters,omitzero"`
-	SearchElements  []DeviceConfigurationsReadValuesRequestEndpointSearchElement  `json:"search_elements,omitzero"`
-	RequestData     []string                                                      `json:"request_data,omitzero"`
+	DeviceID        []int64                                                           `json:"device_id,omitzero"`
+	Path            *string                                                           `json:"path,omitempty"`
+	Method          *string                                                           `json:"method,omitempty"`
+	ContentType     *string                                                           `json:"content_type,omitempty"`
+	QueryParameters []DeviceConfigurationsConfigureRequestConfigurationQueryParameter `json:"query_parameters,omitzero"`
+	SearchElements  []DeviceConfigurationsConfigureRequestConfigurationSearchElement  `json:"search_elements,omitzero"`
+	RequestData     []string                                                          `json:"request_data,omitzero"`
+}
+
+// DeviceConfigurationsConfigureRequestConfigurationQueryParameter is a request body, or part of one, of the RMS API.
+type DeviceConfigurationsConfigureRequestConfigurationQueryParameter struct {
+	Key   *string `json:"key,omitempty"`
+	Value *string `json:"value,omitempty"`
+}
+
+// DeviceConfigurationsConfigureRequestConfigurationSearchElement is a request body, or part of one, of the RMS API.
+type DeviceConfigurationsConfigureRequestConfigurationSearchElement struct {
+	SearchKey *string                                                                 `json:"search_key,omitempty"`
+	Path      *string                                                                 `json:"path,omitempty"`
+	Elements  []DeviceConfigurationsConfigureRequestConfigurationSearchElementElement `json:"elements,omitzero"`
+}
+
+// DeviceConfigurationsConfigureRequestConfigurationSearchElementElement is a request body, or part of one, of the RMS API.
+type DeviceConfigurationsConfigureRequestConfigurationSearchElementElement struct {
+	Key   *string `json:"key,omitempty"`
+	Value *string `json:"value,omitempty"`
 }
 
 // DeviceConfigurationsCreateTemplateFolderRequest is a request body, or part of one, of the RMS API.
@@ -2736,12 +2936,18 @@ type DeviceConfigurationsReadValuesRequestEndpointQueryParameter struct {
 
 // DeviceConfigurationsReadValuesRequestEndpointSearchElement is a request body, or part of one, of the RMS API.
 type DeviceConfigurationsReadValuesRequestEndpointSearchElement struct {
-	SearchKey *string                                                       `json:"search_key,omitempty"`
-	Path      *string                                                       `json:"path,omitempty"`
-	Elements  []DeviceConfigurationsReadValuesRequestEndpointQueryParameter `json:"elements,omitzero"`
+	SearchKey *string                                                             `json:"search_key,omitempty"`
+	Path      *string                                                             `json:"path,omitempty"`
+	Elements  []DeviceConfigurationsReadValuesRequestEndpointSearchElementElement `json:"elements,omitzero"`
 }
 
-// DeviceConfigurationsSpecificationResult is a request body, or part of one, of the RMS API.
+// DeviceConfigurationsReadValuesRequestEndpointSearchElementElement is a request body, or part of one, of the RMS API.
+type DeviceConfigurationsReadValuesRequestEndpointSearchElementElement struct {
+	Key   *string `json:"key,omitempty"`
+	Value *string `json:"value,omitempty"`
+}
+
+// DeviceConfigurationsSpecificationResult is an object of the RMS API.
 type DeviceConfigurationsSpecificationResult struct {
 	URL string `json:"url"`
 
@@ -3259,8 +3465,28 @@ func (p *DeviceTasksListParams) values() url.Values {
 
 // DeviceTasksUpdateGroupRequest is a request body, or part of one, of the RMS API.
 type DeviceTasksUpdateGroupRequest struct {
-	Name  *string            `json:"name,omitempty"`
-	Tasks []NewTaskGroupTask `json:"tasks,omitzero"`
+	Name  *string                             `json:"name,omitempty"`
+	Tasks []DeviceTasksUpdateGroupRequestTask `json:"tasks,omitzero"`
+}
+
+// DeviceTasksUpdateGroupRequestTask is a request body, or part of one, of the RMS API.
+type DeviceTasksUpdateGroupRequestTask struct {
+	Name          string `json:"name"`
+	Order         int64  `json:"order"`
+	StopOnFailure *bool  `json:"stop_on_failure,omitempty"`
+	// One of: command, upload_file, download_file.
+	Type    string                                 `json:"type"`
+	Timeout int64                                  `json:"timeout"`
+	Data    *DeviceTasksUpdateGroupRequestTaskData `json:"data"`
+}
+
+// DeviceTasksUpdateGroupRequestTaskData is a request body, or part of one, of the RMS API.
+type DeviceTasksUpdateGroupRequestTaskData struct {
+	Command         *string `json:"command,omitempty"`
+	AcceptableCodes []int64 `json:"acceptable_codes,omitzero"`
+	FileID          *int64  `json:"file_id,omitempty"`
+	TargetPath      *string `json:"target_path,omitempty"`
+	File            *string `json:"file,omitempty"`
 }
 
 // DeviceTasksUpdateRequest is a request body, or part of one, of the RMS API.
@@ -3378,6 +3604,11 @@ type DevicesAssignCreditsRequest struct {
 type DevicesAssignTagsRequest struct {
 	Data []TagAssignment `json:"data"`
 	TTL  *int64          `json:"ttl,omitempty"`
+}
+
+// DevicesDeleteRequest is a request body, or part of one, of the RMS API.
+type DevicesDeleteRequest struct {
+	DeviceID []int64 `json:"device_id"`
 }
 
 // DevicesExecuteActionRequest is a request body, or part of one, of the RMS API.
@@ -4038,6 +4269,12 @@ func (p *DevicesLogsParams) values() url.Values {
 type DevicesMoveRequest struct {
 	DeviceID  []int64 `json:"device_id"`
 	CompanyID int64   `json:"company_id"`
+}
+
+// DevicesOverwriteTagsRequest is a request body, or part of one, of the RMS API.
+type DevicesOverwriteTagsRequest struct {
+	Data []TagAssignment `json:"data"`
+	TTL  *int64          `json:"ttl,omitempty"`
 }
 
 // DevicesSetMonitoringRequest is a request body, or part of one, of the RMS API.
@@ -4792,6 +5029,11 @@ func (v *Image) UnmarshalJSON(b []byte) error {
 	}
 	v.Raw = append(json.RawMessage(nil), b...)
 	return nil
+}
+
+// ImagesUpdateRequest is a request body, or part of one, of the RMS API.
+type ImagesUpdateRequest struct {
+	Description string `json:"description"`
 }
 
 // ImagesUploadRequest is a multipart/form-data request body of the RMS API.
@@ -6031,6 +6273,11 @@ type UsersUpdateRequest struct {
 	Role *string `json:"role,omitempty"`
 }
 
+// VPNAddDevicesRequest is a request body, or part of one, of the RMS API.
+type VPNAddDevicesRequest struct {
+	DeviceID []int64 `json:"device_id"`
+}
+
 // VPNCreateCustomUserConfigRequest is a request body, or part of one, of the RMS API.
 type VPNCreateCustomUserConfigRequest struct {
 	VPNHubID int64  `json:"vpn_hub_id"`
@@ -6068,6 +6315,18 @@ type VPNCreateRoutesRequest struct {
 type VPNCreateUsersRequest struct {
 	VPNHubID int64 `json:"vpn_hub_id"`
 	UserID   int64 `json:"user_id"`
+}
+
+// VPNDeleteDHCPOptionsRequest is a request body, or part of one, of the RMS API.
+type VPNDeleteDHCPOptionsRequest struct {
+	IPAddress string `json:"ip_address"`
+	// One of: DNS, WINS.
+	Type string `json:"type"`
+}
+
+// VPNDeleteHubsRequest is a request body, or part of one, of the RMS API.
+type VPNDeleteHubsRequest struct {
+	ID []int64 `json:"id"`
 }
 
 // VPNDeleteRouteRequest is a request body, or part of one, of the RMS API.
@@ -6455,6 +6714,11 @@ func (p *VPNQuickHubRoutesParams) values() url.Values {
 	return q
 }
 
+// VPNRemoveDevicesRequest is a request body, or part of one, of the RMS API.
+type VPNRemoveDevicesRequest struct {
+	DeviceID []int64 `json:"device_id"`
+}
+
 // VPNToggleHubRequest is a request body, or part of one, of the RMS API.
 type VPNToggleHubRequest struct {
 	Enabled  *bool  `json:"enabled,omitempty"`
@@ -6577,10 +6841,18 @@ type WANPlexAddDevicesRequest struct {
 
 // WANPlexAddDevicesRequestData is a request body, or part of one, of the RMS API.
 type WANPlexAddDevicesRequestData struct {
-	DeviceID                   int64                                     `json:"device_id"`
-	PrioritizeParentConnection *bool                                     `json:"prioritize_parent_connection,omitempty"`
-	DNSList                    []json.RawMessage                         `json:"dns_list,omitzero"`
-	Endpoints                  []WANPlexUpdateDevicesRequestDataEndpoint `json:"endpoints"`
+	DeviceID                   int64                                  `json:"device_id"`
+	PrioritizeParentConnection *bool                                  `json:"prioritize_parent_connection,omitempty"`
+	DNSList                    []json.RawMessage                      `json:"dns_list,omitzero"`
+	Endpoints                  []WANPlexAddDevicesRequestDataEndpoint `json:"endpoints"`
+}
+
+// WANPlexAddDevicesRequestDataEndpoint is a request body, or part of one, of the RMS API.
+type WANPlexAddDevicesRequestDataEndpoint struct {
+	ID     int64  `json:"id"`
+	Name   string `json:"name"`
+	Weight int64  `json:"weight"`
+	Type   string `json:"type"`
 }
 
 // WANPlexAssignedInterfacesItem is an object of the RMS API.
@@ -7041,6 +7313,16 @@ type WANPlexMoveDevicesRequestData struct {
 	Reason      *string `json:"reason,omitempty"`
 }
 
+// WANPlexRemoveDevicesRequest is a request body, or part of one, of the RMS API.
+type WANPlexRemoveDevicesRequest struct {
+	DeviceID []int64 `json:"device_id"`
+}
+
+// WANPlexResyncDevicesRequest is a request body, or part of one, of the RMS API.
+type WANPlexResyncDevicesRequest struct {
+	DeviceID []int64 `json:"device_id"`
+}
+
 // WANPlexSetDevicesDNSRequest is a request body, or part of one, of the RMS API.
 type WANPlexSetDevicesDNSRequest struct {
 	Data []WANPlexSetDevicesDNSRequestData `json:"data"`
@@ -7065,6 +7347,11 @@ type WANPlexSetDevicesLicenseRequest struct {
 	LicenseTypeID     *int64  `json:"license_type_id,omitempty"`
 	LicenseAutoExtend *bool   `json:"license_auto_extend,omitempty"`
 	CompanyID         *int64  `json:"company_id,omitempty"`
+}
+
+// WANPlexSetDevicesStateRequest is a request body, or part of one, of the RMS API.
+type WANPlexSetDevicesStateRequest struct {
+	DeviceID []int64 `json:"device_id"`
 }
 
 // WANPlexUpdateDevicesRequest is a request body, or part of one, of the RMS API.

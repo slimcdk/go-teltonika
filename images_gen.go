@@ -45,7 +45,7 @@ func (s *ImagesService) Thumbnail(ctx context.Context, id int64, opts ...Request
 }
 
 // Update calls PUT /images/{id} (operation updateImageInformation).
-func (s *ImagesService) Update(ctx context.Context, id int64, body *FilesUpdateRequest, opts ...RequestOption) error {
+func (s *ImagesService) Update(ctx context.Context, id int64, body *ImagesUpdateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/images/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)

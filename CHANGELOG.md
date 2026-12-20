@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this module are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the module uses
+[semantic versioning](https://semver.org/); until v1.0.0 any release may change the API.
+
+## [Unreleased]
+
+### Added
+
+- A client for every operation of the RMS API, in 26 services that follow the RMS API
+  reference, generated from Teltonika's OpenAPI document.
+- Background jobs (`Job`, `Job.Wait`, `StatusReport`) that follow RMS's status channels,
+  which RMS serves from its own host.
+- Lists as pages (`Page`) and as iterators over every page.
+- `Error` with `errors.Is` support, retries for 429 and, for GET, PUT and DELETE, for
+  502, 503, 504 and failed connections, and the request quota (`Client.RateLimit`).
+- Decoding that accepts the JSON types RMS actually sends where its document says
+  otherwise, and keeps each answer's raw JSON in `Raw`.
+- `FormatTime` and `ParseTime` for RMS's timestamp format.
+- `Client.Do` for endpoints without a method, and request options (`WithHeader`,
+  `WithQuery`, `WithResponse`) on every method.

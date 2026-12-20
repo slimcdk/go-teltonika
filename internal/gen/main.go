@@ -9,7 +9,8 @@
 //
 // -fetch downloads the document to .cache/ and records its address, size and SHA-256
 // in spec.lock; a plain run checks the cached document against spec.lock, so the
-// generated code always matches the recorded document.
+// generated code always matches the recorded document. -docs docs.lock records the
+// developer pages the client follows, by the SHA-256 of their text.
 package main
 
 import (
@@ -49,8 +50,16 @@ func main() {
 		out     = flag.String("out", ".", "directory of the generated package")
 		table   = flag.Bool("table", false, "print the operation table instead of generating")
 		surface = flag.String("surface", "api-surface.txt", "path of the API surface listing (empty to skip)")
+		docs    = flag.String("docs", "", "update this lock file of the developer pages' text, and do nothing else")
 	)
 	flag.Parse()
+	if *docs != "" {
+		if err := updateDocs(*docs); err != nil {
+			fmt.Fprintln(os.Stderr, "gen:", err)
+			os.Exit(1)
+		}
+		return
+	}
 	if err := run(*fetch, *spec, *lock, *out, *surface, *table); err != nil {
 		fmt.Fprintln(os.Stderr, "gen:", err)
 		os.Exit(1)
@@ -152,7 +161,7 @@ func download(spec, lockPath string) error {
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("GET %s: %s", SpecURL, resp.Status)
 	}

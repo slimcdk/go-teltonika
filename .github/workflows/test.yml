@@ -1,0 +1,187 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# No job in this workflow writes to the repository.
+permissions:
+  contents: read
+
+# One run per ref: a new push cancels the older, still-running one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      # go-version-file installs the toolchain line of go.mod.
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Verify dependencies
+        run: go mod verify
+
+      - name: Vet
+        run: |
+          go vet ./...
+          go vet -tags live ./...
+
+      - name: Run tests
+        run: go test -race -coverprofile=coverage.out -covermode=atomic ./...
+
+      - name: Coverage
+        run: go tool cover -func=coverage.out | tail -1
+
+  test-32bit:
+    name: Test (32-bit)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      # IDs and byte counts are int64; a 32-bit int must never hold them.
+      - name: Run tests on linux/386
+        env:
+          GOARCH: "386"
+        run: go test ./...
+
+      - name: Install qemu-user
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-user
+
+      # Teltonika's routers run 32-bit MIPS without an FPU, so the client may run on the
+      # router itself.
+      - name: Run tests on linux/mipsle (softfloat) under qemu
+        env:
+          GOARCH: mipsle
+          GOMIPS: softfloat
+        run: go test -exec qemu-mipsel ./...
+
+  test-oldest-go:
+    name: Test (oldest supported Go)
+    runs-on: ubuntu-latest
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.26.0'
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Run tests
+        run: go test ./...
+
+  generated:
+    name: Generated code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      # The generated code must match the document spec.lock records. When Teltonika has
+      # published a newer document, the check is left to the upstream workflow.
+      - name: Regenerate from the recorded document
+        run: |
+          url=$(jq -r .url spec.lock)
+          want=$(jq -r .sha256 spec.lock)
+          mkdir -p .cache
+          curl -fsSL "$url" -o .cache/rms-openapi.yaml
+          got=$(sha256sum .cache/rms-openapi.yaml | cut -d' ' -f1)
+          if [ "$got" != "$want" ]; then
+            echo "::notice::Teltonika's document changed since spec.lock; the upstream workflow regenerates it."
+            exit 0
+          fi
+          go run ./internal/gen
+          git diff --exit-code
+
+  tidy:
+    name: Tidy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Check go mod tidy
+        run: go mod tidy -diff
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Run golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.16.0
+          args: --timeout=5m
+
+  live:
+    name: Live (read-only)
+    runs-on: ubuntu-latest
+    # Runs when the repository has a TELTONIKA_RMS_TOKEN secret; use a token with read
+    # scopes only. Pull requests from forks get no secrets and skip it.
+    if: github.event_name != 'pull_request'
+    env:
+      TELTONIKA_RMS_TOKEN: ${{ secrets.TELTONIKA_RMS_TOKEN }}
+    steps:
+      - name: Check out code
+        if: env.TELTONIKA_RMS_TOKEN != ''
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        if: env.TELTONIKA_RMS_TOKEN != ''
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Read every list endpoint of the account
+        if: env.TELTONIKA_RMS_TOKEN != ''
+        run: go test -tags live -run TestLiveReadOnly -v .

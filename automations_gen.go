@@ -131,7 +131,7 @@ func (s *AutomationsService) Logs(ctx context.Context, id int64, opts ...Request
 }
 
 // OverwriteDeviceAutomations calls PUT /devices/automations/overwrite (operation deviceAutomationsOverwrite).
-func (s *AutomationsService) OverwriteDeviceAutomations(ctx context.Context, body *AutomationsOverwriteDevicesRequest, opts ...RequestOption) error {
+func (s *AutomationsService) OverwriteDeviceAutomations(ctx context.Context, body *AutomationsOverwriteDeviceAutomationsRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/devices/automations/overwrite", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)
@@ -180,7 +180,7 @@ func (s *AutomationsService) SetDevicesActive(ctx context.Context, id int64, opt
 }
 
 // UnassignDevices calls PUT /automations/devices/unassign (operation unassignAutomationDevices).
-func (s *AutomationsService) UnassignDevices(ctx context.Context, body *AutomationsAssignDevicesRequest, opts ...RequestOption) error {
+func (s *AutomationsService) UnassignDevices(ctx context.Context, body *AutomationsUnassignDevicesRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/automations/devices/unassign", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)
@@ -194,7 +194,7 @@ func (s *AutomationsService) UnassignDevices(ctx context.Context, body *Automati
 }
 
 // Update calls PUT /automations/{id} (operation putAutomation).
-func (s *AutomationsService) Update(ctx context.Context, id int64, body *AutomationsCreateRequest, opts ...RequestOption) error {
+func (s *AutomationsService) Update(ctx context.Context, id int64, body *AutomationsUpdateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/automations/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)

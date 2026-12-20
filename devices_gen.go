@@ -94,7 +94,7 @@ func (s *DevicesService) CheckESIMBootstrap(ctx context.Context, id int64, opts 
 // Delete calls DELETE /devices (operation deleteDevices).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *DevicesService) Delete(ctx context.Context, body *DataCollectUnassignConfigRequest, opts ...RequestOption) (*Job, error) {
+func (s *DevicesService) Delete(ctx context.Context, body *DevicesDeleteRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/devices", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)
@@ -370,7 +370,7 @@ func (s *DevicesService) Move(ctx context.Context, body *DevicesMoveRequest, opt
 }
 
 // OverwriteTags calls PUT /devices/tags/overwrite (operation overwriteDeviceTags).
-func (s *DevicesService) OverwriteTags(ctx context.Context, body *DevicesAssignTagsRequest, opts ...RequestOption) error {
+func (s *DevicesService) OverwriteTags(ctx context.Context, body *DevicesOverwriteTagsRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/devices/tags/overwrite", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)

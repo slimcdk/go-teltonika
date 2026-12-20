@@ -51,6 +51,13 @@ linters:
       - linters:
           - lll
         path: (.*)?_gen\.go
+      # The generator is a development tool: it reads the paths it is given and writes
+      # source files that must stay readable for git (0644), and its naming tables hold
+      # operation paths such as /devices/passwords, not credentials.
+      - linters:
+          - gosec
+        path: internal/gen/
+        text: "G101|G301|G304|G306"
     paths:
       - third_party$
       - builtin$

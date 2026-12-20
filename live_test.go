@@ -11,6 +11,7 @@ package rms_test
 import (
 	"context"
 	"errors"
+	"net/http"
 	"os"
 	"strconv"
 	"testing"
@@ -36,7 +37,7 @@ func skipUnavailable(t *testing.T, err error) {
 		t.Skipf("not available to this account: %v", err)
 	}
 	var e *rms.Error
-	if errors.As(err, &e) && e.StatusCode == 400 {
+	if errors.As(err, &e) && e.StatusCode == http.StatusBadRequest {
 		t.Skipf("the endpoint needs parameters this test does not send: %v", err)
 	}
 }

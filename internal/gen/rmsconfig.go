@@ -406,6 +406,8 @@ func rmsConfig() *Config {
 			"GET /wanplex/devices":                        "WANPlexDevice",
 		},
 		Requests: map[string]string{
+			"POST /devices/{id}/connect/webui": "AccessLinkRequest",
+			"POST /devices/{id}/connect/cli":   "AccessLinkRequest",
 			"POST /devices":                    "NewDevice",
 			"PUT /devices/tags/assign":         "TagAssignment",
 			"PUT /devices/tags/unassign":       "TagAssignment",

@@ -1,0 +1,42 @@
+# Dependabot updates go.mod and the uses: lines of the workflows. It does not see a
+# version in a run step or an action input, so move these by hand:
+#   - the golangci-lint version (version: input of golangci-lint-action, test.yml)
+#   - the govulncheck pin (go install ...@vX.Y.Z in security.yml)
+#   - the Go versions in security.yml and the oldest-Go job of test.yml
+version: 2
+
+updates:
+  - package-ecosystem: "gomod"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Copenhagen"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "go"
+    groups:
+      go-dependencies:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Copenhagen"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "ci"
+    groups:
+      github-actions:
+        patterns:
+          - "*"

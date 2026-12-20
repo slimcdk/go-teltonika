@@ -293,13 +293,14 @@ func method(b *strings.Builder, s *Service, m *Method) {
 			call = "s.core.callUnwrapped(ctx, r, &out)"
 		}
 		b.WriteString("\t" + decl + "\n")
-		if m.Result.Job {
+		switch {
+		case m.Result.Job:
 			fmt.Fprintf(b, "\tmeta, err := %s\n\tif err != nil {\n\t\treturn %s\n\t}\n", call, zeroResults(m))
 			fmt.Fprintf(b, "\treturn %s, s.core.job(meta), nil\n", ret)
-		} else if m.Partial {
+		case m.Partial:
 			fmt.Fprintf(b, "\t_, err := %s\n\tif !partial(err) {\n\t\treturn %s\n\t}\n", call, zeroResults(m))
 			fmt.Fprintf(b, "\treturn %s, err\n", ret)
-		} else {
+		default:
 			fmt.Fprintf(b, "\tif _, err := %s; err != nil {\n\t\treturn %s\n\t}\n", call, zeroResults(m))
 			fmt.Fprintf(b, "\treturn %s, nil\n", ret)
 		}
@@ -360,7 +361,7 @@ func docNotes(m *Method) []string {
 func wrap(s string, width int) []string {
 	var lines []string
 	var cur string
-	for _, w := range strings.Fields(s) {
+	for w := range strings.FieldsSeq(s) {
 		if cur != "" && len(cur)+1+len(w) > width {
 			lines = append(lines, cur)
 			cur = w

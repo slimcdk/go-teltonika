@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -201,12 +202,9 @@ func (b *Builder) serviceFor(key, tag string) *Service {
 		b.service[field] = s
 		b.api.Services = append(b.api.Services, s)
 	}
-	for _, t := range s.Tags {
-		if t == tag {
-			return s
-		}
+	if !slices.Contains(s.Tags, tag) {
+		s.Tags = append(s.Tags, tag)
 	}
-	s.Tags = append(s.Tags, tag)
 	return s
 }
 
@@ -310,8 +308,8 @@ func (b *Builder) paramsType(name string, ps []*Parameter) *TypeDef {
 			s = &Schema{Type: "string"}
 		}
 		f := &Field{Name: exported(p.Name), JSON: p.Name, Doc: enumDoc(s)}
-		if strings.HasPrefix(p.Name, "ne:") {
-			f.Name = "Not" + exported(strings.TrimPrefix(p.Name, "ne:"))
+		if rest, ok := strings.CutPrefix(p.Name, "ne:"); ok {
+			f.Name = "Not" + exported(rest)
 		}
 		for seen[f.Name] {
 			f.Name += "_"
@@ -518,7 +516,9 @@ func (b *Builder) goType(s *Schema, name string, request, required bool) string 
 // renaming a clash.
 func (b *Builder) addType(td *TypeDef) *TypeDef {
 	td.Sig = signature(td)
-	if prev, ok := b.bySig[td.Sig]; ok && !td.Curated && td.Kind == "struct" && prev.Kind == "struct" {
+	// Answers share identical types; request bodies get their own, named after their
+	// method, so a body's name always says what it is for.
+	if prev, ok := b.bySig[td.Sig]; ok && !td.Curated && !td.Request && !prev.Request && td.Kind == "struct" && prev.Kind == "struct" {
 		return prev
 	}
 	base := td.Name

@@ -25,7 +25,7 @@ func (s *DeviceConfigurationsService) ActionLogs(ctx context.Context, id int64, 
 // ApplyTemplate calls POST /devices/configurator/templates/{id}/use (operation sendMultiConfigurationTemplates).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *DeviceConfigurationsService) ApplyTemplate(ctx context.Context, id string, body *DataCollectUnassignConfigRequest, opts ...RequestOption) (*Job, error) {
+func (s *DeviceConfigurationsService) ApplyTemplate(ctx context.Context, id string, body *DeviceConfigurationsApplyTemplateRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/configurator/templates/" + url.PathEscape(id) + "/use", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)

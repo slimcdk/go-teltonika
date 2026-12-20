@@ -239,7 +239,7 @@ func (s *WANPlexService) MoveDevices(ctx context.Context, body *WANPlexMoveDevic
 // RemoveDevices calls DELETE /wanplex/devices (operation wanplexDevicesRemove).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *WANPlexService) RemoveDevices(ctx context.Context, body *DataCollectUnassignConfigRequest, opts ...RequestOption) (*Job, error) {
+func (s *WANPlexService) RemoveDevices(ctx context.Context, body *WANPlexRemoveDevicesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/wanplex/devices", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)
@@ -270,7 +270,7 @@ func (s *WANPlexService) RequestHubDownload(ctx context.Context, id int64, opts 
 // ResyncDevices calls POST /wanplex/devices/resync (operation wanplexDevicesResync).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *WANPlexService) ResyncDevices(ctx context.Context, body *DataCollectUnassignConfigRequest, opts ...RequestOption) (*Job, error) {
+func (s *WANPlexService) ResyncDevices(ctx context.Context, body *WANPlexResyncDevicesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/wanplex/devices/resync", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)
@@ -346,7 +346,7 @@ func (s *WANPlexService) SetDevicesLicense(ctx context.Context, body *WANPlexSet
 // SetDevicesState calls PUT /wanplex/devices/{state} (operation wanplexDevicesSwitchState).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *WANPlexService) SetDevicesState(ctx context.Context, state string, body *DataCollectUnassignConfigRequest, opts ...RequestOption) (*Job, error) {
+func (s *WANPlexService) SetDevicesState(ctx context.Context, state string, body *WANPlexSetDevicesStateRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/wanplex/devices/" + url.PathEscape(state), opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)

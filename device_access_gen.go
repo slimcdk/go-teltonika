@@ -27,7 +27,7 @@ func (s *DeviceAccessService) CloseSession(ctx context.Context, sessionID int64,
 // CreateCLILink calls POST /devices/{id}/connect/cli (operation connectCli).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *DeviceAccessService) CreateCLILink(ctx context.Context, id int64, body *DeviceAccessStartSessionRequest, opts ...RequestOption) (*Job, error) {
+func (s *DeviceAccessService) CreateCLILink(ctx context.Context, id int64, body *AccessLinkRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/connect/cli", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)
@@ -65,7 +65,7 @@ func (s *DeviceAccessService) CreateRemoteAccess(ctx context.Context, body *Devi
 // CreateWebUILink calls POST /devices/{id}/connect/webui (operation connectWebui).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *DeviceAccessService) CreateWebUILink(ctx context.Context, id int64, body *DeviceAccessStartSessionRequest, opts ...RequestOption) (*Job, error) {
+func (s *DeviceAccessService) CreateWebUILink(ctx context.Context, id int64, body *AccessLinkRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/connect/webui", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)
@@ -84,7 +84,7 @@ func (s *DeviceAccessService) CreateWebUILink(ctx context.Context, id int64, bod
 // DeleteRemoteAccess calls DELETE /devices/remote-access (operation deleteDeviceRemoteAccess).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *DeviceAccessService) DeleteRemoteAccess(ctx context.Context, body *DeviceConfigurationsDeleteTemplatesRequest, opts ...RequestOption) (*Job, error) {
+func (s *DeviceAccessService) DeleteRemoteAccess(ctx context.Context, body *DeviceAccessDeleteRemoteAccessRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/devices/remote-access", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)
@@ -140,7 +140,7 @@ func (s *DeviceAccessService) RemoteAccessAction(ctx context.Context, deviceID i
 // RestartSession calls POST /rms-connect/restart (operation restartRmsSession).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *DeviceAccessService) RestartSession(ctx context.Context, body *DeviceConfigurationsSpecificationResult, opts ...RequestOption) (*Job, error) {
+func (s *DeviceAccessService) RestartSession(ctx context.Context, body *DeviceAccessRestartSessionRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/rms-connect/restart", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)
@@ -224,7 +224,7 @@ func (s *DeviceAccessService) SessionLogsAll(ctx context.Context, startDate stri
 // SessionStatus calls POST /devices/connect/status (operation rmsConnectStatus).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *DeviceAccessService) SessionStatus(ctx context.Context, body *DeviceConfigurationsDeleteTemplatesRequest, opts ...RequestOption) (*Job, error) {
+func (s *DeviceAccessService) SessionStatus(ctx context.Context, body *DeviceAccessSessionStatusRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/connect/status", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)

@@ -15,7 +15,7 @@ import (
 // AddDevices calls POST /vpn/hubs/{id}/devices (operation addDeviceToVPNHubs).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *VPNService) AddDevices(ctx context.Context, id int64, body *DataCollectUnassignConfigRequest, opts ...RequestOption) (*Job, error) {
+func (s *VPNService) AddDevices(ctx context.Context, id int64, body *VPNAddDevicesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/devices", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)
@@ -141,7 +141,7 @@ func (s *VPNService) DHCPOptions(ctx context.Context, id int64, opts ...RequestO
 // DeleteDHCPOptions calls DELETE /vpn/hubs/{id}/dhcp (operation deleteVPNDhcpOptions).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *VPNService) DeleteDHCPOptions(ctx context.Context, id int64, body *VPNCreateDHCPOptionsRequest, opts ...RequestOption) (*Job, error) {
+func (s *VPNService) DeleteDHCPOptions(ctx context.Context, id int64, body *VPNDeleteDHCPOptionsRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/dhcp", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)
@@ -160,7 +160,7 @@ func (s *VPNService) DeleteDHCPOptions(ctx context.Context, id int64, body *VPNC
 // DeleteHubs calls DELETE /vpn/hubs (operation deleteVPNhubs).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *VPNService) DeleteHubs(ctx context.Context, body *DeviceConfigurationsDeleteTemplatesRequest, opts ...RequestOption) (*Job, error) {
+func (s *VPNService) DeleteHubs(ctx context.Context, body *VPNDeleteHubsRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/vpn/hubs", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)
@@ -441,7 +441,7 @@ func (s *VPNService) QuickHubUserConfig(ctx context.Context, id int64, opts ...R
 // RemoveDevices calls DELETE /vpn/hubs/{id}/devices (operation deleteDeviceToVPNHubs).
 //
 // RMS runs the action in the background: follow it with the returned Job.
-func (s *VPNService) RemoveDevices(ctx context.Context, id int64, body *DataCollectUnassignConfigRequest, opts ...RequestOption) (*Job, error) {
+func (s *VPNService) RemoveDevices(ctx context.Context, id int64, body *VPNRemoveDevicesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/devices", opts: opts}
 	if body != nil {
 		b, err := transport.JSON(body)
