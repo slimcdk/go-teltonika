@@ -1,0 +1,4979 @@
+# The RMS API's operations, parameters and fields, as the recorded OpenAPI
+# document lists them. Written by internal/gen; do not edit.
+GET /alerts  (alertsAll)
+  tags alerts
+  param query alerts_configs_id integer
+  param query company_id integer
+  param query device_id integer
+  param query fields string
+  param query fields_only boolean
+  param query id string
+  param query limit integer
+  param query offset integer
+  param query q string
+  param query type string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].device_id integer
+    data[].message string
+    data[].alert_type string
+    data[].alert_subtype string
+    data[].alert_type_id integer
+    data[].alert_subtype_id integer
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+GET /alerts-configurations  (alertsConfigurationsGetAll)
+  tags alerts configurations
+  param query company_id integer
+  param query device_id integer
+  param query fields string
+  param query fields_only boolean
+  param query limit integer
+  param query offset integer
+  param query q string
+  param query type string
+  param query user_id integer
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].device_id integer
+    data[].receiver string
+    data[].message string
+    data[].enable boolean
+    data[].type string
+    data[].subtype string
+    data[].user_id integer
+    data[].alert_type_id integer
+    data[].alert_subtype_id integer
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+GET /alerts-configurations/{id}  (alertsConfigurationsGetSingle)
+  tags alerts configurations
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.device_id integer
+    data.company_id integer
+    data.alert_type_id integer
+    data.alert_subtype_id integer
+    data.smtp_config_id string
+    data.email_to string
+    data.subject string
+    data.message string
+    data.email_type boolean
+    data.enable boolean
+    data.redundancy_enable boolean
+    data.redundancy_interval integer
+    data.type string
+    data.user_id integer
+    data.created_at string
+    data.updated_at string
+  answer 401 application/json
+  answer 404 application/json
+PUT /alerts-configurations/{id}  (alertsConfigurationsEdit)
+  tags alerts configurations
+  param path id integer required
+  body application/json
+    subject string
+    message string
+    enable boolean
+    redundancy_enable boolean
+    redundancy_interval integer
+    smtp_config_id integer
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+POST /alerts/token  (alertsTokenAdd)
+  tags alerts
+  body application/json
+    token string required
+  answer 201 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+GET /alerts/{id}  (alertsGetSingle)
+  tags alerts
+  param path id integer required
+  param query fields string
+  param query fields_only boolean
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].alerts_configs_id integer
+    data[].device_id integer
+    data[].message string
+    data[].created_at string
+  answer 401 application/json
+  answer 404 application/json
+DELETE /alerts/{id}  (alertsDelete)
+  tags alerts
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 404 application/json
+GET /automations  (getAutomations)
+  tags automations
+  param query company_id integer
+  param query limit integer
+  param query offset integer
+  param query q string
+  param query sort string
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.name string
+    data.description string
+    data.data_group string
+    data.company_id integer
+    data.user_id integer
+    data.cooldown_duration integer
+    data.cooldown_enabled boolean
+    data.delay_enabled boolean
+    data.delay_repetitions_count integer
+    data.delay_duration integer
+    data.automation_version string
+    data.conditions_body_version string
+    data.total_triggered_count integer
+    data.period_triggered_count integer
+    data.period_trigger_limit integer
+    data.enabled boolean
+    data.devices_count integer
+    data.active_devices_count integer
+    data.period_latest_reset string
+    data.created_at string
+    data.conditions_body array of object
+    data.conditions_body[].type string [if]
+    data.conditions_body[].expression array of object
+    data.conditions_body[].expression[].parameter string
+    data.conditions_body[].expression[].operator string
+    data.conditions_body[].expression[].value any
+    data.conditions_body[].expression[].joins_with string
+    data.conditions_body[].actions array of object
+    data.conditions_body[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions_body[].actions[].options object
+    data.conditions_body[].actions[].options.smtp_config_id integer
+    data.conditions_body[].actions[].options.subject string
+    data.conditions_body[].actions[].options.message string
+    data.conditions_body[].actions[].options.receiving_emails array of string
+    data.conditions_body[].actions[].tag string
+    data.conditions_body[].tag string
+    data.conditions_body[].conditions array of object
+    data.conditions_body[].conditions[].type string [if|else]
+    data.conditions_body[].conditions[].expression array of object
+    data.conditions_body[].conditions[].expression[].parameter string
+    data.conditions_body[].conditions[].expression[].operator string
+    data.conditions_body[].conditions[].expression[].value any
+    data.conditions_body[].conditions[].expression[].joins_with string
+    data.conditions_body[].conditions[].actions array of object
+    data.conditions_body[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions_body[].conditions[].actions[].options object
+    data.conditions_body[].conditions[].actions[].options.smtp_config_id integer
+    data.conditions_body[].conditions[].actions[].options.subject string
+    data.conditions_body[].conditions[].actions[].options.message string
+    data.conditions_body[].conditions[].actions[].options.receiving_emails array of string
+    data.conditions_body[].conditions[].actions[].tag string
+    data.conditions_body[].conditions[].tag string
+    data.conditions_body[].conditions[].conditions array of object
+    data.conditions_body[].conditions[].conditions[].type string [if|else]
+    data.conditions_body[].conditions[].conditions[].expression array of object
+    data.conditions_body[].conditions[].conditions[].expression[].parameter string
+    data.conditions_body[].conditions[].conditions[].expression[].operator string
+    data.conditions_body[].conditions[].conditions[].expression[].value any
+    data.conditions_body[].conditions[].conditions[].expression[].joins_with string
+    data.conditions_body[].conditions[].conditions[].actions array of object
+    data.conditions_body[].conditions[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions_body[].conditions[].conditions[].actions[].options object
+    data.conditions_body[].conditions[].conditions[].actions[].options.smtp_config_id integer
+    data.conditions_body[].conditions[].conditions[].actions[].options.subject string
+    data.conditions_body[].conditions[].conditions[].actions[].options.message string
+    data.conditions_body[].conditions[].conditions[].actions[].options.receiving_emails array of string
+    data.conditions_body[].conditions[].conditions[].actions[].tag string
+    data.conditions_body[].conditions[].conditions[].tag string
+  answer 400 application/json
+  answer 401 application/json
+  answer 403 application/json
+POST /automations  (createAutomation)
+  tags automations
+  body application/json
+    name string
+    description string
+    company_id integer
+    cooldown_duration integer
+    cooldown_enabled boolean
+    delay_enabled boolean
+    delay_repetitions_count integer
+    delay_duration integer
+    enabled boolean
+    conditions_body array of object
+    conditions_body[].type string [if]
+    conditions_body[].expression array of object
+    conditions_body[].expression[].parameter string
+    conditions_body[].expression[].operator string
+    conditions_body[].expression[].value any
+    conditions_body[].expression[].joins_with string
+    conditions_body[].actions array of object
+    conditions_body[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    conditions_body[].actions[].options any
+    conditions_body[].conditions array of object
+    conditions_body[].conditions[].type string [if|else]
+    conditions_body[].conditions[].expression array of object
+    conditions_body[].conditions[].expression[].parameter string
+    conditions_body[].conditions[].expression[].operator string
+    conditions_body[].conditions[].expression[].value any
+    conditions_body[].conditions[].expression[].joins_with string
+    conditions_body[].conditions[].actions array of object
+    conditions_body[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    conditions_body[].conditions[].actions[].options any
+    conditions_body[].conditions[].conditions array of object
+    conditions_body[].conditions[].conditions[].type string [if|else]
+    conditions_body[].conditions[].conditions[].expression array of object
+    conditions_body[].conditions[].conditions[].expression[].parameter string
+    conditions_body[].conditions[].conditions[].expression[].operator string
+    conditions_body[].conditions[].conditions[].expression[].value any
+    conditions_body[].conditions[].conditions[].expression[].joins_with string
+    conditions_body[].conditions[].conditions[].actions array of object
+    conditions_body[].conditions[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    conditions_body[].conditions[].conditions[].actions[].options any
+  answer 200 application/json
+    success boolean
+  answer 400 application/json
+  answer 401 application/json
+  answer 403 application/json
+PUT /automations/activate  (automationActivation)
+  tags automations
+  body application/json
+    [].enable boolean
+    [].automations array of integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+PUT /automations/devices/assign  (assignAutomationDevices)
+  tags automations
+  body application/json
+    data array of object required
+    data[].automation_id integer required
+    data[].device_id array of integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+PUT /automations/devices/overwrite  (automationDevicesOverwrite)
+  tags automations
+  body application/json
+    data array of object required
+    data[].device_id integer required
+    data[].automation_id array of integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+PUT /automations/devices/unassign  (unassignAutomationDevices)
+  tags automations
+  body application/json
+    data array of object required
+    data[].automation_id integer required
+    data[].device_id array of integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+GET /automations/{id}  (getAutomation)
+  tags automations
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.name string
+    data.description string
+    data.data_group string
+    data.company_id integer
+    data.user_id integer
+    data.cooldown_duration integer
+    data.cooldown_enabled boolean
+    data.delay_enabled boolean
+    data.delay_repetitions_count integer
+    data.delay_duration integer
+    data.automation_version string
+    data.conditions_body_version string
+    data.total_triggered_count integer
+    data.period_triggered_count integer
+    data.period_trigger_limit integer
+    data.enabled boolean
+    data.devices_count integer
+    data.active_devices_count integer
+    data.period_latest_reset string
+    data.created_at string
+    data.conditions_body array of object
+    data.conditions_body[].type string [if]
+    data.conditions_body[].expression array of object
+    data.conditions_body[].expression[].parameter string
+    data.conditions_body[].expression[].operator string
+    data.conditions_body[].expression[].value any
+    data.conditions_body[].expression[].joins_with string
+    data.conditions_body[].actions array of object
+    data.conditions_body[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions_body[].actions[].options object
+    data.conditions_body[].actions[].options.smtp_config_id integer
+    data.conditions_body[].actions[].options.subject string
+    data.conditions_body[].actions[].options.message string
+    data.conditions_body[].actions[].options.receiving_emails array of string
+    data.conditions_body[].actions[].tag string
+    data.conditions_body[].tag string
+    data.conditions_body[].conditions array of object
+    data.conditions_body[].conditions[].type string [if|else]
+    data.conditions_body[].conditions[].expression array of object
+    data.conditions_body[].conditions[].expression[].parameter string
+    data.conditions_body[].conditions[].expression[].operator string
+    data.conditions_body[].conditions[].expression[].value any
+    data.conditions_body[].conditions[].expression[].joins_with string
+    data.conditions_body[].conditions[].actions array of object
+    data.conditions_body[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions_body[].conditions[].actions[].options object
+    data.conditions_body[].conditions[].actions[].options.smtp_config_id integer
+    data.conditions_body[].conditions[].actions[].options.subject string
+    data.conditions_body[].conditions[].actions[].options.message string
+    data.conditions_body[].conditions[].actions[].options.receiving_emails array of string
+    data.conditions_body[].conditions[].actions[].tag string
+    data.conditions_body[].conditions[].tag string
+    data.conditions_body[].conditions[].conditions array of object
+    data.conditions_body[].conditions[].conditions[].type string [if|else]
+    data.conditions_body[].conditions[].conditions[].expression array of object
+    data.conditions_body[].conditions[].conditions[].expression[].parameter string
+    data.conditions_body[].conditions[].conditions[].expression[].operator string
+    data.conditions_body[].conditions[].conditions[].expression[].value any
+    data.conditions_body[].conditions[].conditions[].expression[].joins_with string
+    data.conditions_body[].conditions[].conditions[].actions array of object
+    data.conditions_body[].conditions[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions_body[].conditions[].conditions[].actions[].options object
+    data.conditions_body[].conditions[].conditions[].actions[].options.smtp_config_id integer
+    data.conditions_body[].conditions[].conditions[].actions[].options.subject string
+    data.conditions_body[].conditions[].conditions[].actions[].options.message string
+    data.conditions_body[].conditions[].conditions[].actions[].options.receiving_emails array of string
+    data.conditions_body[].conditions[].conditions[].actions[].tag string
+    data.conditions_body[].conditions[].conditions[].tag string
+  answer 400 application/json
+  answer 401 application/json
+  answer 403 application/json
+PUT /automations/{id}  (putAutomation)
+  tags automations
+  param path id integer required
+  body application/json
+    name string
+    description string
+    company_id integer
+    cooldown_duration integer
+    cooldown_enabled boolean
+    delay_enabled boolean
+    delay_repetitions_count integer
+    delay_duration integer
+    enabled boolean
+    conditions_body array of object
+    conditions_body[].type string [if]
+    conditions_body[].expression array of object
+    conditions_body[].expression[].parameter string
+    conditions_body[].expression[].operator string
+    conditions_body[].expression[].value any
+    conditions_body[].expression[].joins_with string
+    conditions_body[].actions array of object
+    conditions_body[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    conditions_body[].actions[].options any
+    conditions_body[].conditions array of object
+    conditions_body[].conditions[].type string [if|else]
+    conditions_body[].conditions[].expression array of object
+    conditions_body[].conditions[].expression[].parameter string
+    conditions_body[].conditions[].expression[].operator string
+    conditions_body[].conditions[].expression[].value any
+    conditions_body[].conditions[].expression[].joins_with string
+    conditions_body[].conditions[].actions array of object
+    conditions_body[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    conditions_body[].conditions[].actions[].options any
+    conditions_body[].conditions[].conditions array of object
+    conditions_body[].conditions[].conditions[].type string [if|else]
+    conditions_body[].conditions[].conditions[].expression array of object
+    conditions_body[].conditions[].conditions[].expression[].parameter string
+    conditions_body[].conditions[].conditions[].expression[].operator string
+    conditions_body[].conditions[].conditions[].expression[].value any
+    conditions_body[].conditions[].conditions[].expression[].joins_with string
+    conditions_body[].conditions[].conditions[].actions array of object
+    conditions_body[].conditions[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    conditions_body[].conditions[].conditions[].actions[].options any
+  answer 200 application/json
+    success boolean
+  answer 400 application/json
+  answer 401 application/json
+  answer 403 application/json
+DELETE /automations/{id}  (deleteAutomation)
+  tags automations
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 400 application/json
+  answer 401 application/json
+  answer 403 application/json
+GET /automations/{id}/devices  (automationDeviceGet)
+  tags automations
+  param path id integer required
+  param query limit integer
+  param query model integer
+  param query offset integer
+  param query q string
+  param query sort string
+  answer 200 application/json
+    success boolean
+    data object
+    data.device_id integer
+    data.automation_id integer
+    data.total_triggered_count integer
+    data.period_triggered_count integer
+    data.period_trigger_limit integer
+    data.period_latest_reset string (date-time)
+    data.last_triggered_at string (date-time)
+    data.created_at string (date-time)
+    data.enabled boolean
+    data.mac string
+    data.serial string
+    data.device_name string
+    data.firmware string
+    data.status boolean
+  answer 401 application/json
+  answer 422 application/json
+PUT /automations/{id}/devices  (automationDeviceUpdate)
+  tags automations
+  param path id integer required
+  body application/json
+    [].devices array of integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+DELETE /automations/{id}/devices  (automationDeviceDelete)
+  tags automations
+  param path id integer required
+  body application/json
+    [].devices array of integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+PUT /automations/{id}/devices/activation  (deviceAutomationActivation)
+  tags automations
+  param path id integer required
+  body application/json
+    [].enable boolean
+    [].devices array of integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+GET /automations/{id}/logs  (automationLogsGet)
+  tags automations
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data object
+    data.company_id integer
+    data.company_name string
+    data.created_at string (date-time)
+    data.device_id integer
+    data.device_name string
+    data.evaluated_conditions array of object
+    data.evaluated_conditions[].key string
+    data.evaluated_conditions[].value boolean
+    data.evaluated_parameters array of object
+    data.evaluated_parameters[].key string
+    data.evaluated_parameters[].value any
+    data.evaluation_id string
+    data.mac string
+    data.overall_status string
+    data.serial string
+    data.conditions_body array of object
+    data.conditions_body[].type string [if]
+    data.conditions_body[].expression array of object
+    data.conditions_body[].expression[].parameter string
+    data.conditions_body[].expression[].operator string
+    data.conditions_body[].expression[].value any
+    data.conditions_body[].expression[].joins_with string
+    data.conditions_body[].actions array of object
+    data.conditions_body[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions_body[].actions[].options object
+    data.conditions_body[].actions[].options.smtp_config_id integer
+    data.conditions_body[].actions[].options.subject string
+    data.conditions_body[].actions[].options.message string
+    data.conditions_body[].actions[].options.receiving_emails array of string
+    data.conditions_body[].actions[].tag string
+    data.conditions_body[].tag string
+    data.conditions_body[].conditions array of object
+    data.conditions_body[].conditions[].type string [if|else]
+    data.conditions_body[].conditions[].expression array of object
+    data.conditions_body[].conditions[].expression[].parameter string
+    data.conditions_body[].conditions[].expression[].operator string
+    data.conditions_body[].conditions[].expression[].value any
+    data.conditions_body[].conditions[].expression[].joins_with string
+    data.conditions_body[].conditions[].actions array of object
+    data.conditions_body[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions_body[].conditions[].actions[].options object
+    data.conditions_body[].conditions[].actions[].options.smtp_config_id integer
+    data.conditions_body[].conditions[].actions[].options.subject string
+    data.conditions_body[].conditions[].actions[].options.message string
+    data.conditions_body[].conditions[].actions[].options.receiving_emails array of string
+    data.conditions_body[].conditions[].actions[].tag string
+    data.conditions_body[].conditions[].tag string
+    data.conditions_body[].conditions[].conditions array of object
+    data.conditions_body[].conditions[].conditions[].type string [if|else]
+    data.conditions_body[].conditions[].conditions[].expression array of object
+    data.conditions_body[].conditions[].conditions[].expression[].parameter string
+    data.conditions_body[].conditions[].conditions[].expression[].operator string
+    data.conditions_body[].conditions[].conditions[].expression[].value any
+    data.conditions_body[].conditions[].conditions[].expression[].joins_with string
+    data.conditions_body[].conditions[].conditions[].actions array of object
+    data.conditions_body[].conditions[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions_body[].conditions[].conditions[].actions[].options object
+    data.conditions_body[].conditions[].conditions[].actions[].options.smtp_config_id integer
+    data.conditions_body[].conditions[].conditions[].actions[].options.subject string
+    data.conditions_body[].conditions[].conditions[].actions[].options.message string
+    data.conditions_body[].conditions[].conditions[].actions[].options.receiving_emails array of string
+    data.conditions_body[].conditions[].conditions[].actions[].tag string
+    data.conditions_body[].conditions[].conditions[].tag string
+  answer 401 application/json
+  answer 422 application/json
+GET /automations/{id}/logs/{evaluation_id}  (automationLogsByEvaluationGet)
+  tags automations
+  param path evaluation_id string required
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data object
+    data.action_status integer
+    data.action_status_message string
+    data.company_id integer
+    data.company_name string
+    data.created_at string (date-time)
+    data.device_id integer
+    data.device_name string
+    data.evaluated_conditions array of object
+    data.evaluated_conditions[].key string
+    data.evaluated_conditions[].value boolean
+    data.evaluated_parameters array of object
+    data.evaluated_parameters[].key string
+    data.evaluated_parameters[].value any
+    data.evaluation_id string
+    data.mac string
+    data.overall_status string
+    data.serial string
+    data.conditions array of object
+    data.conditions[].type string [if]
+    data.conditions[].expression array of object
+    data.conditions[].expression[].parameter string
+    data.conditions[].expression[].operator string
+    data.conditions[].expression[].value any
+    data.conditions[].expression[].joins_with string
+    data.conditions[].actions array of object
+    data.conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions[].actions[].options object
+    data.conditions[].actions[].options.smtp_config_id integer
+    data.conditions[].actions[].options.subject string
+    data.conditions[].actions[].options.message string
+    data.conditions[].actions[].options.receiving_emails array of string
+    data.conditions[].actions[].tag string
+    data.conditions[].tag string
+    data.conditions[].conditions array of object
+    data.conditions[].conditions[].type string [if|else]
+    data.conditions[].conditions[].expression array of object
+    data.conditions[].conditions[].expression[].parameter string
+    data.conditions[].conditions[].expression[].operator string
+    data.conditions[].conditions[].expression[].value any
+    data.conditions[].conditions[].expression[].joins_with string
+    data.conditions[].conditions[].actions array of object
+    data.conditions[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions[].conditions[].actions[].options object
+    data.conditions[].conditions[].actions[].options.smtp_config_id integer
+    data.conditions[].conditions[].actions[].options.subject string
+    data.conditions[].conditions[].actions[].options.message string
+    data.conditions[].conditions[].actions[].options.receiving_emails array of string
+    data.conditions[].conditions[].actions[].tag string
+    data.conditions[].conditions[].tag string
+    data.conditions[].conditions[].conditions array of object
+    data.conditions[].conditions[].conditions[].type string [if|else]
+    data.conditions[].conditions[].conditions[].expression array of object
+    data.conditions[].conditions[].conditions[].expression[].parameter string
+    data.conditions[].conditions[].conditions[].expression[].operator string
+    data.conditions[].conditions[].conditions[].expression[].value any
+    data.conditions[].conditions[].conditions[].expression[].joins_with string
+    data.conditions[].conditions[].conditions[].actions array of object
+    data.conditions[].conditions[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions[].conditions[].conditions[].actions[].options object
+    data.conditions[].conditions[].conditions[].actions[].options.smtp_config_id integer
+    data.conditions[].conditions[].conditions[].actions[].options.subject string
+    data.conditions[].conditions[].conditions[].actions[].options.message string
+    data.conditions[].conditions[].conditions[].actions[].options.receiving_emails array of string
+    data.conditions[].conditions[].conditions[].actions[].tag string
+    data.conditions[].conditions[].conditions[].tag string
+  answer 401 application/json
+  answer 422 application/json
+GET /companies  (companiesGet)
+  tags companies
+  param query fields_only boolean
+  param query id string
+  param query limit integer
+  param query offset integer
+  param query parent_id string
+  param query q string
+  param query sort string [parent_id|crated_at|company_name|device_count]
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].name string
+    data[].level integer
+    data[].parent_id integer
+    data[].parent_name string
+    data[].users_count integer
+    data[].devices_count integer
+    data[].credits_left integer
+    data[].available_resources array of object
+    data[].available_resources[].resource_left integer
+    data[].available_resources[].resource_type string
+    data[].can_use_parent_license integer
+    data[].remaining_data integer
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /companies  (companyCreate)
+  tags companies
+  body application/json
+    name string required
+    parent_id integer required
+  answer 201 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+POST /companies/data  (creditsExchangeToData)
+  tags RMS Connect data exchange
+  body application/json
+    company_id integer required
+    credits integer required
+  answer 200 application/json
+    success boolean
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+GET /companies/data/history  (companyDataPurchaseHistory)
+  tags Company data purchase history
+  param query company_id integer
+  param query end_date string
+  param query limit integer
+  param query offset integer
+  param query q string
+  param query start_date string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].user_id integer
+    data[].data integer
+    data[].credits_used integer
+    data[].company_id integer
+    data[].company string
+    data[].user string
+    data[].email string
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /companies/move  (companyMove)
+  tags companies
+  body application/json
+    source integer required
+    target integer required
+  answer 200 application/json
+    success boolean
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+GET /companies/{id}  (companyGet)
+  tags companies
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.name string
+    data.level integer
+    data.parent_id integer
+    data.parent_name string
+    data.users_count integer
+    data.devices_count integer
+    data.credits_left integer
+    data.created_at string
+  answer 401 application/json
+PUT /companies/{id}  (companyEdit)
+  tags companies
+  param path id integer required
+  body application/json
+    name string required
+    email string (email) required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+DELETE /companies/{id}  (companyDelete)
+  tags companies
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 400 application/json
+  answer 401 application/json
+  answer 403 application/json
+GET /credits  (creditsAll)
+  tags credits
+  param query company_id integer
+  param query limit integer
+  param query offset integer
+  param query q string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].credit_type string [free|paid]
+    data[].credit_type_name string [credit|management_5y|management_10y|management_3y|management_1y|management_6m|data_150GB_10y|management_12m_warranty_12m_a|management_12m_warranty_12m_b|management_12m_warranty_12m_c|management_12m_warranty_12m_d|management_12m_warranty_12m_e|management_12m_warranty_12m_f|management_12m_warranty_12m_g|management_12m_warranty_12m_h|management_3y_warranty_1y_a|management_3y_warranty_1y_b|management_3y_warranty_1y_c|management_3y_warranty_1y_d|management_3y_warranty_1y_e|management_3y_warranty_1y_f|management_3y_warranty_1y_g|management_3y_warranty_1y_h|management_3y_warranty_3y_a|management_3y_warranty_3y_b|management_3y_warranty_3y_c|management_3y_warranty_3y_d|management_3y_warranty_3y_e|management_3y_warranty_3y_f|management_3y_warranty_3y_g|management_3y_warranty_3y_h|management_5y_warranty_3y_a|management_5y_warranty_3y_b|management_5y_warranty_3y_c|management_5y_warranty_3y_d|management_5y_warranty_3y_e|management_5y_warranty_3y_f|management_5y_warranty_3y_g|management_5y_warranty_3y_h]
+    data[].credit_type_id integer
+    data[].credit_price number
+    data[].credit_count integer
+    data[].credit_left integer
+    data[].credit_reserved integer
+    data[].expire_at string
+    data[].assigned_at string
+    data[].company_name string
+    data[].parent_company_name string
+    data[].deleted_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+GET /credits/codes  (creditsTokensAll)
+  tags credits codes
+  param query company_id integer
+  param query limit integer
+  param query offset integer
+  param query q string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].email string
+    data[].code string
+    data[].credits_amount integer
+    data[].is_used boolean
+    data[].used_by_company_id integer
+    data[].credit_type string
+    data[].used_by_company_name string
+    data[].comment string
+    data[].company_name string
+    data[].used_by_user_id integer
+    data[].activated_at string
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 400 application/json
+  answer 401 application/json
+POST /credits/codes  (creditsTokensAdd)
+  tags credits codes
+  body application/json
+    amount integer required
+    comment string
+    company_id integer
+    credit_type_name string [credit|management_6m|management_1y|management_3y|management_5y|management_10y|data_150GB_10y|management_12m_warranty_12m_a|management_12m_warranty_12m_b|management_12m_warranty_12m_c|management_12m_warranty_12m_d|management_12m_warranty_12m_e|management_12m_warranty_12m_f|management_12m_warranty_12m_g|management_12m_warranty_12m_h|management_3y_warranty_1y_a|management_3y_warranty_1y_b|management_3y_warranty_1y_c|management_3y_warranty_1y_d|management_3y_warranty_1y_e|management_3y_warranty_1y_f|management_3y_warranty_1y_g|management_3y_warranty_1y_h|management_3y_warranty_3y_a|management_3y_warranty_3y_b|management_3y_warranty_3y_c|management_3y_warranty_3y_d|management_3y_warranty_3y_e|management_3y_warranty_3y_f|management_3y_warranty_3y_g|management_3y_warranty_3y_h|management_5y_warranty_3y_a|management_5y_warranty_3y_b|management_5y_warranty_3y_c|management_5y_warranty_3y_d|management_5y_warranty_3y_e|management_5y_warranty_3y_f|management_5y_warranty_3y_g|management_5y_warranty_3y_h] required
+  answer 201 application/json
+    success boolean
+    meta object
+    meta.credit_code string
+  answer 401 application/json
+  answer 422 application/json
+POST /credits/codes/activate  (creditsTokensActivate)
+  tags credits codes
+  body application/json
+    code string required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].user_id integer
+    data[].parent_pool_id integer
+    data[].parent_pool_id_company_name string
+    data[].license_type_id integer
+    data[].validity integer
+    data[].licence_type string
+    data[].licence_price number (float)
+    data[].pro_form_nr string
+    data[].licence_count integer
+    data[].licence_left integer
+    data[].licence_reserved integer
+    data[].buy_date string
+    data[].expire_at string
+    data[].created_at string
+    data[].updated_at string
+    data[].deleted_at string
+    meta object
+    meta.amount integer
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+PUT /credits/codes/{id}  (creditsTokensEdit)
+  tags credits codes
+  param path id integer required
+  body application/json
+    comment string
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+DELETE /credits/codes/{id}  (creditsTokensDelete)
+  tags credits codes
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+GET /credits/expiring/export  (creditExpiringExport)
+  tags credits
+  param query company_id integer
+  param query end_date string required
+  param query start_date string required
+  param query type string [management|data] required
+  answer 200 text/csv
+  answer 401 application/json
+  answer 404 application/json
+GET /credits/history  (creditsHistory)
+  tags credits
+  param query device_id integer
+  param query limit integer
+  param query offset integer
+  param query pool_id integer
+  param query q string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].user_id integer
+    data[].company string
+    data[].user string
+    data[].serial string
+    data[].mac string
+    data[].action_type integer
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /credits/move  (creditsMove)
+  tags credits
+  body application/json
+    source integer
+    target integer
+    amount integer required
+    credit_type_name string required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+GET /credits/move/history  (creditsMoveHistory)
+  tags credits
+  param query limit integer
+  param query offset integer
+  param query pool_id integer
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].user_id integer
+    data[].from_company string
+    data[].to_company string
+    data[].user string
+    data[].count integer
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+GET /credits/report  (creditDateReport)
+  tags credits
+  param query company_id integer required
+  param query end_date string required
+  param query start_date string required
+  answer 200 application/pdf
+  answer 401 application/json
+GET /credits/report/json  (creditDateJsonReport)
+  tags credits
+  param query company_id integer required
+  param query end_date string required
+  param query start_date string required
+  answer 200 application/json
+    success boolean
+    data object
+    data.totals object
+    data.totals.child_pools integer
+    data.totals.child_company_credits integer
+    data.totals.pool_logs integer
+    data.totals.credits_for_devices integer
+    data.totals.transfer_codes_credits integer
+    data.totals.data_purchase integer
+    data.child_pools array of object
+    data.child_pools[].count integer
+    data.child_pools[].to_company_id integer
+    data.child_pools[].company_name string
+    data.pool_logs array of object
+    data.pool_logs[].device_mac string
+    data.pool_logs[].device_serial string
+    data.pool_logs[].pool_id integer
+    data.pool_logs[].action string
+    data.pool_logs[].action_id integer
+    data.pool_logs[].created_at string
+    data.pool_logs[].username string
+    data.pool_logs[].email string nullable
+    data.pool_logs[].used_by string
+    data.transfer_codes array of object
+    data.transfer_codes[].amount integer
+    data.transfer_codes[].pool_amount integer
+    data.transfer_codes[].code string
+    data.transfer_codes[].is_used integer
+    data.transfer_codes[].used_by_company_id integer
+    data.transfer_codes[].created_at string
+    data.data_purchase array of object
+    data.data_purchase[].id integer
+    data.data_purchase[].bytes_purchased integer
+    data.data_purchase[].credits_used integer
+    data.data_purchase[].from_pool_id integer
+    data.data_purchase[].company_id integer
+    data.data_purchase[].user_id integer nullable
+    data.data_purchase[].email string nullable
+    data.data_purchase[].purchased_by string
+    data.data_purchase[].created_at string
+  answer 401 application/json
+GET /credits/summary  (creditsSummary)
+  tags credits
+  param query company_id integer
+  answer 200 application/json
+    success boolean
+    data object
+    data.credits object
+    data.credits.left array of object
+    data.credits.left[].credit_type_id integer
+    data.credits.left[].credit_type string [credit|management_5y|management_10y|management_3y|management_1y|management_6m|data_150GB_10y|management_12m_warranty_12m_a|management_12m_warranty_12m_b|management_12m_warranty_12m_c|management_12m_warranty_12m_d|management_12m_warranty_12m_e|management_12m_warranty_12m_f|management_12m_warranty_12m_g|management_12m_warranty_12m_h|management_3y_warranty_1y_a|management_3y_warranty_1y_b|management_3y_warranty_1y_c|management_3y_warranty_1y_d|management_3y_warranty_1y_e|management_3y_warranty_1y_f|management_3y_warranty_1y_g|management_3y_warranty_1y_h|management_3y_warranty_3y_a|management_3y_warranty_3y_b|management_3y_warranty_3y_c|management_3y_warranty_3y_d|management_3y_warranty_3y_e|management_3y_warranty_3y_f|management_3y_warranty_3y_g|management_3y_warranty_3y_h|management_5y_warranty_3y_a|management_5y_warranty_3y_b|management_5y_warranty_3y_c|management_5y_warranty_3y_d|management_5y_warranty_3y_e|management_5y_warranty_3y_f|management_5y_warranty_3y_g|management_5y_warranty_3y_h]
+    data.credits.left[].credits_left integer
+    data.credits.left[].credit_type_name string
+    data.credits.left[].payment_type string [free|paid]
+    data.credits.total array of object
+    data.credits.total[].credit_type string [credit|management_5y|management_10y|management_3y|management_1y|management_6m|data_150GB_10y|management_12m_warranty_12m_a|management_12m_warranty_12m_b|management_12m_warranty_12m_c|management_12m_warranty_12m_d|management_12m_warranty_12m_e|management_12m_warranty_12m_f|management_12m_warranty_12m_g|management_12m_warranty_12m_h|management_3y_warranty_1y_a|management_3y_warranty_1y_b|management_3y_warranty_1y_c|management_3y_warranty_1y_d|management_3y_warranty_1y_e|management_3y_warranty_1y_f|management_3y_warranty_1y_g|management_3y_warranty_1y_h|management_3y_warranty_3y_a|management_3y_warranty_3y_b|management_3y_warranty_3y_c|management_3y_warranty_3y_d|management_3y_warranty_3y_e|management_3y_warranty_3y_f|management_3y_warranty_3y_g|management_3y_warranty_3y_h|management_5y_warranty_3y_a|management_5y_warranty_3y_b|management_5y_warranty_3y_c|management_5y_warranty_3y_d|management_5y_warranty_3y_e|management_5y_warranty_3y_f|management_5y_warranty_3y_g|management_5y_warranty_3y_h]
+    data.credits.total[].credits_count integer
+    data.monitored_device object
+    data.monitored_device.monitored integer
+    data.monitored_device.total integer
+    data.credit_coverage string
+  answer 401 application/json
+GET /credits/{id}/report  (creditReport)
+  tags credits
+  param path id integer required
+  answer 200 application/pdf
+  answer 401 application/json
+GET /data-collect/configs  (getDataCollectList)
+  tags data collect
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].type string [user|system]
+    data[].company_id integer
+    data[].company_name string nullable
+    data[].config object
+    data[].config.id integer
+    data[].config.data array of object
+    data[].config.data[].url string
+    data[].config.data[].variables array of object
+    data[].config.data[].variables[].id string
+    data[].config.data[].variables[].ref string
+    data[].config.data[].variables[].enum array of string
+    data[].config.data[].variables[].type string
+    data[].config.data[].variables[].filter string nullable
+    data[].config.data[].variables[].transform string nullable
+    data[].config.data[].variables[].default string nullable
+    data[].config.data[].url_params object
+    data[].config.data[].query_parameters array of object
+    data[].config.data[].query_parameters[].key string
+    data[].config.data[].query_parameters[].value array of string
+    data[].config.name string
+    data[].config.type string
+    data[].config.version string
+    data[].config.retention string
+    data[].config.api_system string
+    data[].config.api_version string
+    data[].config.data_source string
+    data[].config.description string
+    data[].config.device_documentation_id integer
+    data[].enabled boolean
+    data[].period integer
+    data[].device_count integer
+    data[].created_at string (date-time)
+  answer 400 application/json
+  answer 401 application/json
+POST /data-collect/configs
+  tags data collect
+  body application/json required
+    name string nullable
+    description string nullable
+    company_id integer required
+    api_version string required
+    api_system string nullable [rutos|tswos]
+    period integer required
+    enabled boolean required
+    device_documentation_id integer required
+    data array of object required
+    data[].url string nullable required
+    data[].query_parameters array of object
+    data[].query_parameters[].key string
+    data[].query_parameters[].value array of string
+    data[].search_parameters array of object
+    data[].search_parameters[].path string
+    data[].search_parameters[].search_key string
+    data[].search_parameters[].key string
+    data[].search_parameters[].value string
+  answer 200 application/json
+    success boolean
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+PUT /data-collect/configs/assign  (assignConfigToDevice)
+  tags data collect
+  body application/json required
+    configs array of object
+    configs[].id string required
+    configs[].device_id array of integer required
+    configs[].period integer required
+    configs[].enabled boolean required
+  answer 200 application/json
+    success boolean
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+GET /data-collect/configs/assigned
+  tags data collect
+  param query config_id integer (int64)
+  param query device_id integer (int64)
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].company_id integer
+    data[].device_id integer
+    data[].config_id integer
+    data[].enabled boolean
+    data[].period integer
+    data[].config_name string
+    data[].config_description string nullable
+    data[].config_type string
+    data[].fields_count integer
+    data[].device_name string
+    data[].device_description string nullable
+    data[].editable boolean
+    data[].last_updated_at string (date-time)
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+GET /data-collect/configs/logs  (getDataCollectLogs)
+  tags data collect
+  param query config_id integer (int64)
+  param query device_id integer (int64)
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].log array of string
+    data[].config_id integer
+    data[].device_id integer
+    data[].created_at string (date-time)
+    meta object
+    meta.total integer
+  answer 400 application/json
+  answer 401 application/json
+PUT /data-collect/configs/{id}
+  tags data collect
+  param path id integer (int64) required
+  body application/json required
+    name string nullable
+    description string nullable
+    company_id integer required
+    api_version string required
+    api_system string nullable [rutos|tswos]
+    period integer required
+    enabled boolean required
+    device_documentation_id integer required
+    data array of object required
+    data[].url string nullable
+    data[].query_parameters array of object
+    data[].query_parameters[].key string
+    data[].query_parameters[].value array of string
+    data[].search_parameters array of object
+    data[].search_parameters[].path string
+    data[].search_parameters[].search_key string
+    data[].search_parameters[].key string
+    data[].search_parameters[].value string
+    data[].variables array of object
+    data[].variables[].id string
+    data[].variables[].ref string nullable
+    data[].variables[].filter string nullable
+    data[].variables[].type string [string|number|integer|boolean|array|object]
+    data[].variables[].default string nullable
+    data[].variables[].transform object
+    data[].variables[].transform.evaluator string [bash|lua]
+    data[].variables[].transform.eval_var string
+    data[].variables[].transform.expression string
+    data[].variables[].description string
+    data[].variables[].enum array of string nullable
+  answer 200 application/json
+    success boolean
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+DELETE /data-collect/configs/{id}
+  tags data collect
+  param path id integer (int64) required
+  answer 200 application/json
+    success boolean
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+PUT /data-collect/configs/{id}/unassign  (unassignConfigFromDevice)
+  tags data collect
+  param path id integer (int64) required
+  body application/json required
+    device_id array of integer required
+  answer 200 application/json
+    success boolean
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+GET /data-collect/data/graph  (getDataCollectGraph)
+  tags data collect
+  param query field string required
+  answer 200 application/json
+    success boolean
+    data object
+    data.temperature object
+    data.temperature.10 integer
+    data.temperature.20 integer
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+GET /data-collect/data/values  (getDataCollectValues)
+  tags data collect
+  param query field string required
+  answer 200 application/json
+    success boolean
+    data object
+    data.temperature array of string
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+GET /devices  (devicesGet)
+  tags devices
+  param query company_id integer
+  param query connection_type string [5g|4g|3g|2g|unknown]
+  param query connection_type_2 string [5g|4g|3g|2g|unknown]
+  param query data_credit_type string [data_150GB_10y]
+  param query data_credit_type_id integer
+  param query fields string
+  param query fields_only boolean
+  param query firmware string
+  param query id string
+  param query information_updated string [never_been_updated|less_than_5_minutes_ago|more_than_5_minutes_ago|more_than_1_hour_ago|more_than_1_week_ago]
+  param query limit integer
+  param query mac string
+  param query management_credit_type string [credit|management_5y|management_10y|management_3y|management_1y|management_6m|data_150GB_10y|management_12m_warranty_12m_a|management_12m_warranty_12m_b|management_12m_warranty_12m_c|management_12m_warranty_12m_d|management_12m_warranty_12m_e|management_12m_warranty_12m_f|management_12m_warranty_12m_g|management_12m_warranty_12m_h|management_3y_warranty_1y_a|management_3y_warranty_1y_b|management_3y_warranty_1y_c|management_3y_warranty_1y_d|management_3y_warranty_1y_e|management_3y_warranty_1y_f|management_3y_warranty_1y_g|management_3y_warranty_1y_h|management_3y_warranty_3y_a|management_3y_warranty_3y_b|management_3y_warranty_3y_c|management_3y_warranty_3y_d|management_3y_warranty_3y_e|management_3y_warranty_3y_f|management_3y_warranty_3y_g|management_3y_warranty_3y_h|management_5y_warranty_3y_a|management_5y_warranty_3y_b|management_5y_warranty_3y_c|management_5y_warranty_3y_d|management_5y_warranty_3y_e|management_5y_warranty_3y_f|management_5y_warranty_3y_g|management_5y_warranty_3y_h]
+  param query management_credit_type_id integer
+  param query model string
+  param query modem_firmware string
+  param query modem_firmware_2 string
+  param query modem_manufacturer string
+  param query modem_manufacturer_2 string
+  param query modem_model string
+  param query modem_model_2 string
+  param query monitoring_status string [not_monitored|monitored]
+  param query ne:firmware string
+  param query ne:model string
+  param query ne:modem_firmware string
+  param query ne:modem_firmware_2 string
+  param query ne:operator string
+  param query ne:operator_2 string
+  param query ne:signal string [excellent|average|low|no_signal]
+  param query ne:signal_2 string [excellent|average|low|no_signal]
+  param query ne:status string [online|offline|not_activated]
+  param query ne:tag_id integer
+  param query ne_modem_manufacturer string
+  param query ne_modem_manufacturer_2 string
+  param query network_state string [home|roaming|unknown]
+  param query network_state_2 string [home|roaming|unknown]
+  param query offset integer
+  param query operator string
+  param query operator_2 string
+  param query q string
+  param query signal string [excellent|average|low|no_signal]
+  param query signal_2 string [excellent|average|low|no_signal]
+  param query sort string
+  param query status string [online|offline|not_activated]
+  param query tag_id integer
+  param query task string [no_pending_task|pending_firmware|pending_configuration]
+  param query wan_state string [unknown|mobile|wifi|wired]
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].model string
+    data[].original_model string
+    data[].name string
+    data[].description string
+    data[].serial string
+    data[].mac string
+    data[].wlan_mac string
+    data[].mqtt integer
+    data[].dynamic_monitoring integer
+    data[].static_monitoring integer
+    data[].io_monitoring integer
+    data[].gps_monitoring integer
+    data[].hotspot_monitoring integer
+    data[].wireless_monitoring integer
+    data[].ddns_monitoring integer
+    data[].vpn_monitoring integer
+    data[].vpn_monitoring_instances_state integer
+    data[].last_connection_at string (date-time)
+    data[].activation_status string
+    data[].is_facelift integer [1|0]
+    data[].created_at string
+    data[].updated_at string
+    data[].status integer nullable
+    data[].is_authenticated integer
+    data[].failed_auth_reason integer
+    data[].credit_enabled integer [1|0]
+    data[].credit_activated integer [1|0]
+    data[].credit_expire_date string (date-time)
+    data[].monitoring_enabled integer [1|0]
+    data[].auto_extend_credit integer [1|0]
+    data[].remaining_data integer
+    data[].company_name string
+    data[].temperature integer
+    data[].temperature_2 integer
+    data[].signal integer
+    data[].signal_2 integer
+    data[].firmware string
+    data[].bootloader_version string
+    data[].cell_id string
+    data[].cell_id_2 string
+    data[].connection_type string
+    data[].connection_type_2 string
+    data[].connection_state string
+    data[].connection_state_2 string
+    data[].connection_uptime integer
+    data[].connection_uptime_2 integer
+    data[].iccid string
+    data[].iccid_2 string
+    data[].lac string
+    data[].lac_2 string
+    data[].mcc string
+    data[].mcc_2 string
+    data[].mnc string
+    data[].mnc_2 string
+    data[].sim_slot integer
+    data[].sim_slot_2 integer
+    data[].sim_state string
+    data[].sim_state_2 string
+    data[].pin_state string
+    data[].pin_state_2 string
+    data[].operator string
+    data[].operator_2 string
+    data[].operator_number string
+    data[].operator_number_2 string
+    data[].router_uptime integer
+    data[].wan_state string
+    data[].wan_ip string (ipv4)
+    data[].wan_proto string
+    data[].mobile_ip string (ipv4)
+    data[].mobile_ip_2 string (ipv4)
+    data[].network_state string
+    data[].network_state_2 string
+    data[].sent integer
+    data[].sent_2 integer
+    data[].received integer
+    data[].received_2 integer
+    data[].rscp string
+    data[].rscp_2 string
+    data[].ecio string
+    data[].ecio_2 string
+    data[].rsrp number (float)
+    data[].rsrp_2 number (float)
+    data[].sinr number (float)
+    data[].sinr_2 number (float)
+    data[].rsrq number (float)
+    data[].rsrq_2 number (float)
+    data[].imei string
+    data[].imei_2 string
+    data[].batch_number string
+    data[].product_code string
+    data[].modem_manufacturer string
+    data[].modem_manufacturer_2 string
+    data[].modem_model string
+    data[].modem_model_2 string
+    data[].modem_firmware string
+    data[].modem_firmware_2 string
+    data[].hardware_revision string
+    data[].imsi string
+    data[].imsi_2 string
+    data[].digital_input integer nullable
+    data[].digital_isolated_input integer nullable
+    data[].analog_input string nullable
+    data[].open_collector_output integer nullable
+    data[].relay_output string nullable
+    data[].oc_output_cfg string nullable
+    data[].relay_output_cfg string nullable
+    data[].relay_output_2 integer nullable
+    data[].digital_inout0 integer nullable
+    data[].digital_inout1 integer nullable
+    data[].digital_inout2 integer nullable
+    data[].dry_wet_input0 integer nullable
+    data[].dry_wet_input1 integer nullable
+    data[].digital_non_isolated_input_4pin integer nullable
+    data[].digital_open_collector_output_4pin integer nullable
+    data[].analog_current_loop string nullable
+    data[].fix_status integer nullable
+    data[].satellites integer nullable
+    data[].latitude number nullable
+    data[].longitude number nullable
+    data[].altitude number nullable
+    data[].speed number nullable
+    data[].course number nullable
+    data[].gps_time integer nullable
+    data[].accuracy integer nullable
+    data[].user_set_latitude number nullable
+    data[].user_set_longitude number nullable
+    data[].cell_tower_latitude number nullable
+    data[].cell_tower_latitude_2 number nullable
+    data[].cell_tower_longitude number nullable
+    data[].cell_tower_longitude_2 number nullable
+    data[].cell_tower_accuracy number nullable
+    data[].cell_tower_accuracy_2 number nullable
+    data[].last_update_at string (date-time)
+    data[].management_credit_type string
+    data[].management_credit_type_name string
+    data[].management_credit_type_id integer
+    data[].data_credit_type string
+    data[].data_credit_type_name string
+    data[].data_credit_type_id integer
+    data[].ddns_rules_count integer
+    data[].tags array of object
+    data[].tags[].id integer
+    data[].tags[].name string
+    data[].tags[].description string
+    data[].tags[].user_id integer
+    data[].tags[].company_id integer
+    data[].tags[].color string
+    data[].tags[].actions array of object
+    data[].tags[].actions[].tag_id integer
+    data[].tags[].actions[].action string
+    data[].tags[].actions[].source_id integer
+    data[].tags[].actions[].source_name string
+    data[].tags[].actions[].created_at string
+    data[].tags[].created_at string
+    data[].tags[].updated_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /devices  (addDevice)
+  tags devices
+  body application/json
+    data array of object required
+    data[].company_id integer required
+    data[].device_series string [rut|trb|tcr|tap|tsw|otd|dap|swm|atrm|cap|ebg|teg] required
+    data[].serial string required
+    data[].mac string required
+    data[].imei string required
+    data[].name string
+    data[].firmware_file_id integer
+    data[].config_file_id integer
+    data[].auto_credit_enable boolean
+    data[].password_confirmation string required
+    data[].tag_id array of integer
+  answer 201 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+PUT /devices  (updateDevices)
+  tags devices
+  body application/json
+    data array of object required
+    data[].id integer required
+    data[].name string
+    data[].description string
+    data[].password_confirmation string
+    data[].dynamic_monitoring integer
+    data[].static_monitoring integer
+    data[].hotspot_monitoring integer
+    data[].io_monitoring integer
+    data[].gps_monitoring integer
+    data[].wireless_monitoring integer
+    data[].vpn_monitoring integer
+    data[].user_set_latitude number (float) nullable
+    data[].user_set_longitude number (float) nullable
+    data[].tag_id array of integer
+  answer 201 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+DELETE /devices  (deleteDevices)
+  tags devices
+  body application/json
+    device_id array of integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+POST /devices/actions  (deviceActionExecute)
+  tags device actions
+  body application/json
+    action string [download_troubleshoot|download_eventslog|download_backup|update_metrics_data|reboot] required
+    device_id array of integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+POST /devices/actions/cancel  (cancelAction)
+  tags device update actions
+  body application/json
+    device_id array of integer
+    job_id array of integer
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/actions/logs  (getActionLogs)
+  tags device actions tag
+  param query device_id integer required
+  param query tag_id integer required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].events array of object
+    data[].events[].action string
+    data[].events[].message string
+    data[].events[].created_at string
+    data[].events[].reference_id string nullable
+    data[].action_name string
+    data[].scheduler_id string
+    data[].request_target_state string
+    data[].device_id integer
+    data[].action_initialized_from string
+    data[].additional_information object
+    data[].additional_information.source_id integer
+    data[].additional_information.source_name string
+    data[].device_name string
+    data[].device_serial string nullable
+    data[].action_tag_id integer
+    data[].created_at string (date-time)
+    data[].finished_at string (date-time)
+    data[].expires_at string (date-time) nullable
+    data[].action_tag_name string nullable
+    data[].action_tag_description string nullable
+    meta object
+    meta.total integer
+  answer 400 application/json
+  answer 401 application/json
+  answer 403 application/json
+GET /devices/alerts-configurations  (vpnDeviceAlertsConfigurationsGetChannelForAll)
+  tags alerts configurations
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+POST /devices/alerts-configurations  (alertsConfigurationsAdd)
+  tags alerts configurations
+  body application/json
+    data array of object required
+    data[].device_id integer required
+    data[].alert_type_id integer required
+    data[].alert_subtype_id integer required
+    data[].action integer [1|2|3] required
+    data[].subject string
+    data[].message string required
+    data[].email string (email)
+    data[].smtp_config_id integer
+    data[].delivery_retry boolean
+    data[].retry_interval integer
+    data[].retry_count integer
+    data[].redundancy_interval integer required
+    data[].data_limit integer required
+    data[].sim integer [1|2]
+    data[].period string [day|week|month]
+    data[].starts integer
+    data[].phone string
+    data[].longitude number
+    data[].latitude number
+    data[].radius number
+  answer 201 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+PUT /devices/automations/overwrite  (deviceAutomationsOverwrite)
+  tags automations
+  body application/json
+    data array of object required
+    data[].device_id integer required
+    data[].automation_id array of integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/companies/{id}/data  (getCompanyGroupData)
+  tags device graph
+  param path id integer required
+  param query end_date string required
+  param query parameter string required
+  param query start_date string required
+  answer 200 application/json
+    success boolean
+    data object
+    data.Maximum object
+    data.Maximum.serial string
+    data.Maximum.device_id integer
+    data.Maximum.created_at string
+    data.Minimum object
+    data.Minimum.serial string
+    data.Minimum.device_id integer
+    data.Minimum.created_at string
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/companies/{id}/group/data  (getCompanyDetailedGroup)
+  tags device graph
+  param path id integer required
+  param query end_date string required
+  param query parameter string required
+  param query start_date string required
+  answer 200 application/json
+    success boolean
+    data object
+    data.Maximum object
+    data.Maximum.serial string
+    data.Maximum.device_id integer
+    data.Maximum.created_at string
+    data.Minimum object
+    data.Minimum.serial string
+    data.Minimum.device_id integer
+    data.Minimum.created_at string
+  answer 401 application/json
+  answer 422 application/json
+POST /devices/configuration/esim-profile  (esimSet)
+  tags esim
+  body application/json required
+    data array of object required
+    data[].device_id integer required
+    data[].modem string [primary|secondary] required
+    data[].name string required
+    data[].activation_code string required
+    data[].confirmation_code string
+    data[].apn string
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 400 application/json
+  answer 401 application/json
+  answer 409 application/json
+  answer 422 application/json
+PUT /devices/configuration/esim-profile  (esimUpdate)
+  tags esim
+  body application/json required
+    data array of object required
+    data[].device_id integer required
+    data[].esim_id string required
+    data[].name string required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 400 application/json
+  answer 401 application/json
+  answer 409 application/json
+  answer 422 application/json
+DELETE /devices/configuration/esim-profile  (esimDelete)
+  tags esim
+  body application/json required
+    data array of object required
+    data[].device_id integer required
+    data[].esim_id string required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 400 application/json
+  answer 401 application/json
+  answer 409 application/json
+  answer 422 application/json
+POST /devices/configuration/esim-profile/import  (esimImport)
+  tags esim
+  body multipart/form-data required
+    file string (binary) required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+POST /devices/configurator/configuration  (getDeviceConfigurationValues)
+  tags device multi configuration
+  body application/json
+    device_id integer required
+    endpoints array of object
+    endpoints[].path string
+    endpoints[].query_parameters array of object
+    endpoints[].query_parameters[].key string
+    endpoints[].query_parameters[].value string
+    endpoints[].search_elements array of object
+    endpoints[].search_elements[].search_key string
+    endpoints[].search_elements[].path string
+    endpoints[].search_elements[].elements array of object
+    endpoints[].search_elements[].elements[].key string
+    endpoints[].search_elements[].elements[].value string
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+POST /devices/configurator/configure  (sendConfigurationTodevice)
+  tags device multi configuration
+  body application/json
+    configuration array of object
+    configuration[].device_id array of integer
+    configuration[].path string
+    configuration[].method string
+    configuration[].content_type string
+    configuration[].query_parameters array of object
+    configuration[].query_parameters[].key string
+    configuration[].query_parameters[].value string
+    configuration[].search_elements array of object
+    configuration[].search_elements[].search_key string
+    configuration[].search_elements[].path string
+    configuration[].search_elements[].elements array of object
+    configuration[].search_elements[].elements[].key string
+    configuration[].search_elements[].elements[].value string
+    configuration[].request_data array of string
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+GET /devices/configurator/specification  (getAvailableParametersToConfiguration)
+  tags device multi configuration
+  param query device_id string required
+  answer 200 application/json
+    url string
+    success boolean
+  answer 401 application/json
+GET /devices/configurator/templates  (getMultiConfigurationTemplates)
+  tags device multi configuration templates
+  param query company_id string
+  param query fields string
+  param query fields_only boolean
+  param query firmware string
+  param query folder_id string
+  param query limit integer
+  param query offset integer
+  param query q string
+  param query sort string
+  param query system string [rutos|tswos]
+  param query version string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].name string
+    data[].version string
+    data[].firmware string
+    data[].system string [rutos|tswos]
+    data[].company_name string
+    data[].folder_id integer nullable
+    data[].folder_name string nullable
+    data[].parameters_count integer
+    data[].template string
+    data[].created_at string
+    data[].updated_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /devices/configurator/templates  (createMultiConfigurationTemplates)
+  tags device multi configuration templates
+  body application/json
+    company_id integer required
+    name string required
+    version string required
+    folder_id integer nullable
+    template array of object required
+    template[].path string
+    template[].method string
+    template[].content_type string
+    template[].request_data object
+  answer 201 application/json
+    success boolean
+  answer 401 application/json
+DELETE /devices/configurator/templates  (deleteMultipleMultiConfigurationTemplates)
+  tags device multi configuration templates
+  body application/json required
+    id array of integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/configurator/templates/folders  (getMultiConfigurationTemplateFolders)
+  tags device multi configuration templates
+  param query company_id string
+  param query fields string
+  param query fields_only boolean
+  param query limit integer
+  param query offset integer
+  param query q string
+  param query sort string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].company_name string
+    data[].name string
+    data[].created_at string
+    data[].updated_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /devices/configurator/templates/folders  (createMultiConfigurationTemplateFolder)
+  tags device multi configuration templates
+  body application/json required
+    company_id integer required
+    name string required
+  answer 201 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+PUT /devices/configurator/templates/folders/{id}  (updateMultiConfigurationTemplateFolder)
+  tags device multi configuration templates
+  param path id integer required
+  body application/json required
+    name string required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+DELETE /devices/configurator/templates/folders/{id}  (deleteMultiConfigurationTemplateFolder)
+  tags device multi configuration templates
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+POST /devices/configurator/templates/{id}/use  (sendMultiConfigurationTemplates)
+  tags device multi configuration templates
+  param path id string required
+  body application/json
+    device_id array of integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+GET /devices/connect/logs  (rmsConnectLogs)
+  tags device access
+  param query active string [true|false]
+  param query end_date string required
+  param query limit integer
+  param query offset integer
+  param query sort string [start_date|end_date|company_name|input_data|output_data]
+  param query start_date string required
+  param query type string [webui|lan-webui|cli]
+  param query user_id integer
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.total integer
+    data array of object
+    data[].id integer
+    data[].type string
+    data[].start_time string (date-time)
+    data[].end_time string (date-time)
+    data[].input_data integer
+    data[].output_data integer
+    data[].username string
+    data[].company_name string
+  answer 401 application/json
+DELETE /devices/connect/sessions/{session_id}  (closeRmsConnectSession)
+  tags device access
+  param path session_id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 404 application/json
+POST /devices/connect/status  (rmsConnectStatus)
+  tags device access
+  body application/json
+    id array of integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+POST /devices/connect/{access_id}  (rmsConnect)
+  tags device access
+  param path access_id integer required
+  body application/json
+    duration integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/connect/{access_id}/sessions  (rmsConnectLinks)
+  tags device access
+  param path access_id integer required
+  param query active string [true|false]
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.start_time integer
+    data.end_time integer
+    data.input_data integer
+    data.output_data integer
+    data.username string
+    data.company_name string
+    data.url string
+    data.ttl integer
+  answer 401 application/json
+  answer 404 application/json
+PUT /devices/credit  (deviceCreditCreate)
+  tags device credits
+  body application/json
+    data array of object required
+    data[].device_id integer
+    data[].auto_extend_credit integer [1|0]
+    data[].credit_enabled integer [1|0]
+    data[].credit_type_id integer
+  answer 201 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/data/fields  (getDataCollectFields)
+  tags data collect
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].name string
+    data[].fields array of object
+    data[].fields[].id string
+    data[].fields[].url string
+    data[].fields[].description string nullable
+  answer 400 application/json
+  answer 401 application/json
+GET /devices/device-vpn-status  (deviceVpnStatus)
+  tags device vpn status
+  param query device_id integer
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].device_id integer
+    data[].data array of object
+    data[].data[].ip string
+    data[].data[].name string
+    data[].data[].type string
+    data[].data[].is_enabled boolean
+    data[].data[].is_running boolean
+    data[].updated_at string (date-time)
+  answer 401 application/json
+GET /devices/export/csv  (devicesExport)
+  tags devices
+  param query company_id integer
+  param query connection_type string [5g|4g|3g|2g|unknown]
+  param query credit_type string [free|paid]
+  param query fields string
+  param query fields_only boolean
+  param query firmware string
+  param query information_updated string [never_been_updated|less_than_5_minutes_ago|more_than_5_minutes_ago|more_than_1_hour_ago|more_than_1_week_ago]
+  param query limit integer
+  param query model string
+  param query modem_firmware string
+  param query modem_manufacturer string
+  param query modem_model string
+  param query monitoring_status string [not_monitored|monitored]
+  param query network_state string [home|roaming|unknown]
+  param query offset integer
+  param query operator string
+  param query q string
+  param query signal string [excellent|average|low|no_signal]
+  param query sort string
+  param query status string [online|offline|not_activated]
+  param query task string [no_pending_task|pending_firmware|pending_configuration]
+  param query wan_state string [unknown|mobile|wifi|wired]
+  answer 200 text/csv; charset=utf-8
+    success boolean
+    data object
+    data.id integer
+    data.company_id integer
+    data.model string
+    data.name string
+    data.description string
+    data.serial string
+    data.mac string
+    data.wlan_mac string
+    data.mqtt integer
+    data.dynamic_monitoring integer
+    data.static_monitoring integer
+    data.io_monitoring integer
+    data.gps_monitoring integer
+    data.hotspot_monitoring integer
+    data.wireless_monitoring integer
+    data.last_connection_at string (date-time)
+    data.activation_status string
+    data.is_facelift integer [1|0]
+    data.created_at string
+    data.updated_at string
+    data.status boolean
+    data.is_authenticated integer
+    data.failed_auth_reason integer
+    data.is_esim_bootstrap boolean nullable
+    data.credit_enabled integer [1|0]
+    data.credit_activated integer [1|0]
+    data.credit_expire_date string (date-time)
+    data.monitoring_enabled integer [1|0]
+    data.auto_extend_credit integer [1|0]
+    data.company_name string
+    data.temperature integer
+    data.signal integer
+    data.firmware string
+    data.bootloader_version string
+    data.cell_id string
+    data.connection_type string
+    data.connection_state string
+    data.connection_uptime integer
+    data.iccid string
+    data.lac string
+    data.mcc string
+    data.mnc string
+    data.sim_slot integer
+    data.sim_state string
+    data.pin_state string
+    data.operator_number string
+    data.router_uptime integer
+    data.wan_state string
+    data.wan_ip string (ipv4)
+    data.mobile_ip string (ipv4)
+    data.network_state string
+    data.imei string
+    data.batch_number string
+    data.product_code string
+    data.modem_manufacturer string
+    data.modem_model string
+    data.modem_firmware string
+    data.hardware_revision string
+    data.imsi string
+    data.digital_input integer nullable
+    data.digital_isolated_input integer nullable
+    data.analog_input string nullable
+    data.open_collector_output integer nullable
+    data.relay_output string nullable
+    data.oc_output_cfg string nullable
+    data.relay_output_cfg string nullable
+    data.fix_status integer nullable
+    data.satellites integer nullable
+    data.latitude number nullable
+    data.longitude number nullable
+    data.speed number nullable
+    data.course number nullable
+    data.gps_time integer nullable
+    data.accuracy integer nullable
+    data.last_update_at string (date-time)
+    data.credit_type string [Paid|Free]
+    data.tags array of object
+    data.tags[].id integer
+    data.tags[].name string
+    data.tags[].description string
+    data.tags[].user_id integer
+    data.tags[].company_id integer
+    data.tags[].created_at string
+    data.tags[].updated_at string
+  answer 401 application/json
+POST /devices/import  (importDevicesCsv)
+  tags devices
+  body multipart/form-data
+    type string [csv|xls] required
+    device_series string [rut|trb|tcr|tap|tsw|otd|dap|swm|atrm|cap|ebg|teg]
+    company_id integer required
+    auto_credit_enable integer [0|1] required
+    firmware_file_id integer
+    firmware_file_alias string [latest|stable]
+    config_file_id integer
+    file string (binary) required
+    tag_id array of integer
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+  answer 503 application/json
+GET /devices/logs  (getAllDevicesLogs)
+  tags device logs
+  param query fields_only boolean
+  param query limit integer
+  param query offset integer
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].user_id integer
+    data[].serial string
+    data[].type string
+    data[].status boolean
+    data[].log string
+    data[].user_agent string
+    data[].ip string (ipv4)
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+PUT /devices/monitoring  (devicesMoniotring)
+  tags devices
+  body application/json
+    data array of object required
+    data[].device_id integer
+    data[].monitoring_enabled integer
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+POST /devices/move/  (moveDevice)
+  tags devices
+  body application/json
+    device_id array of integer required
+    company_id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+POST /devices/passwords/generate  (generateDevicePassword)
+  tags device passwords
+  body application/json
+    data array of object
+    data[].id integer
+    data[].length integer
+    data[].use_special integer [0|1]
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/passwords/generated/tasks  (getDevicePasswordsTasksList)
+  tags device passwords
+  param query limit integer
+  param query offset integer
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id string
+    data[].company_id integer
+    data[].created_at string
+    data[].updated_at string
+    data[].deleted_at string
+    data[].company_name string
+    data[].completed integer
+    data[].total integer
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /devices/passwords/set  (setDevicePassword)
+  tags device passwords
+  body application/json
+    data array of object
+    data[].id integer
+    data[].password string
+    data[].password_confirmation string
+    data[].show_password boolean
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+POST /devices/passwords/upload  (uploadDevicePasswords)
+  tags device passwords
+  body multipart/form-data
+    file string (binary) required
+    show_password boolean
+  answer 201 application/json
+    success boolean
+    data array of integer
+    meta object
+    meta.channel string
+  answer 207 application/json
+    success boolean
+    data array of integer
+    errors array of object
+    errors[].code string
+    errors[].source string nullable
+    errors[].message string
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 409 application/json
+  answer 422 application/json
+GET /devices/remote-access  (getDeviceRemoteAccess)
+  tags device access
+  param query device_id string
+  param query fields string
+  param query fields_only boolean
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].device_id integer
+    data[].name string
+    data[].destination_ip string (ipv4)
+    data[].destination_port integer
+    data[].protocol string
+    data[].is_main boolean
+    data[].credentials_required boolean
+    data[].mqtt number
+    data[].device_name string
+    data[].device_description string
+    data[].is_esim_bootstrap boolean nullable
+    data[].tags array of object
+    data[].tags[].id integer
+    data[].tags[].name string
+    data[].company_name string
+    data[].created_at string (date-time)
+  answer 401 application/json
+POST /devices/remote-access  (postDeviceRemoteAccess)
+  tags device access
+  body application/json
+    data array of object required
+    data[].device_id integer
+    data[].name string
+    data[].destination_ip string (ipv4)
+    data[].destination_port integer
+    data[].protocol string [http|https|ssh|rdp|vnc]
+    data[].credentials_required boolean
+  answer 201 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+DELETE /devices/remote-access  (deleteDeviceRemoteAccess)
+  tags device access
+  body application/json
+    id array of integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+PUT /devices/remote-access/{access_id}  (deviceAccessUpdate)
+  tags device access
+  param path access_id integer required
+  body application/json
+    device_id integer
+    name string
+    destination_ip string (ipv4)
+    destination_port integer
+    protocol string [http|https|ssh|rdp|vnc]
+    credentials_required boolean
+    tag_id array of integer
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/statistics  (aggregatedDevicehStats)
+  tags statistics
+  param query charts string [model|status|firmware|network_state|network_state_2|signal|signal_2|connection_type|connection_type_2|wan_state|operator|operator_2|information_updated|modem_manufacturer|modem_manufacturer_2|modem_firmware|modem_firmware_2|modem_model|modem_model_2|task] required
+  param query connection_type string
+  param query connection_type_2 string
+  param query firmware string
+  param query information_updated string
+  param query model string
+  param query modem_firmware string
+  param query modem_firmware_2 string
+  param query modem_manufacturer string
+  param query modem_manufacturer_2 string
+  param query modem_model string
+  param query modem_model_2 string
+  param query network_state string
+  param query network_state_2 string
+  param query operator string
+  param query operator_2 string
+  param query q string
+  param query signal string
+  param query signal_2 string
+  param query status string
+  param query task string
+  param query wan_state string
+  answer 200 application/json
+    success boolean
+    data object
+    data.status object
+    data.model object
+    data.firmware object
+    data.connection_type object
+    data.connection_type_2 object
+    data.network_state object
+    data.network_state_2 object
+    data.wan_state object
+    data.signal object
+    data.signal_2 object
+    data.information_updated object
+    data.task object
+    data.modem_model object
+    data.modem_model_2 object
+    data.modem_manufacturer object
+    data.modem_manufacturer_2 object
+    data.modem_firmware object
+    data.modem_firmware_2 object
+    data.operator object
+    data.operator_2 object
+  answer 401 application/json
+  answer 422 application/json
+POST /devices/tags  (fileSetDeviceTags)
+  tags device tags
+  body multipart/form-data
+    file string (binary) required
+    first_parameter string [mac|serial] required
+    tag_id array of integer required
+    ttl integer
+  answer 200 application/json
+    success boolean
+    data array of integer
+  answer 207 application/json
+    success boolean
+    data array of integer
+    errors array of object
+    errors[].code string
+    errors[].source string nullable
+    errors[].message string
+  answer 401 application/json
+  answer 422 application/json
+PUT /devices/tags/assign  (assignDeviceTags)
+  tags device tags
+  body application/json
+    data array of object required
+    data[].device_id integer required
+    data[].tag_id array of integer required
+    ttl integer
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+PUT /devices/tags/overwrite  (overwriteDeviceTags)
+  tags device tags
+  body application/json
+    data array of object required
+    data[].device_id integer required
+    data[].tag_id array of integer required
+    ttl integer
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+PUT /devices/tags/unassign  (unassignDeviceTags)
+  tags device tags
+  body application/json
+    data array of object required
+    data[].device_id integer required
+    data[].tag_id array of integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/tags/{id}/data  (getTagGroupData)
+  tags device graph
+  param path id integer required
+  param query end_date string required
+  param query parameter string required
+  param query start_date string required
+  answer 200 application/json
+    success boolean
+    data object
+    data.Maximum object
+    data.Maximum.serial string
+    data.Maximum.device_id integer
+    data.Maximum.created_at string
+    data.Minimum object
+    data.Minimum.serial string
+    data.Minimum.device_id integer
+    data.Minimum.created_at string
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/tags/{id}/group/data  (getTagDetailedGroup)
+  tags device graph
+  param path id integer required
+  param query end_date string required
+  param query parameter string required
+  param query start_date string required
+  answer 200 application/json
+    success boolean
+    data object
+    data.Maximum object
+    data.Maximum.serial string
+    data.Maximum.device_id integer
+    data.Maximum.created_at string
+    data.Minimum object
+    data.Minimum.serial string
+    data.Minimum.device_id integer
+    data.Minimum.created_at string
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/tasks  (deviceTaskAll)
+  tags device tasks
+  param query company_id integer
+  param query fields string
+  param query fields_only boolean
+  param query group_id integer
+  param query limit integer
+  param query offset integer
+  param query sort string
+  param query type string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].group_name string
+    data[].group_id integer
+    data[].company_id integer
+    data[].order integer
+    data[].type string
+    data[].name string
+    data[].data object
+    data[].data.command string
+    data[].data.acceptable_codes array of integer
+    data[].data.file_id integer
+    data[].data.target_path string
+    data[].data.file string
+    data[].timeout integer
+    data[].stop_on_failure boolean
+    data[].created_at string
+    data[].updated_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+GET /devices/tasks/groups  (deviceTaskGroupAll)
+  tags device task groups
+  param query company_id integer
+  param query fields string
+  param query fields_only boolean
+  param query limit integer
+  param query name string
+  param query offset integer
+  param query sort string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].name string
+    data[].company_id integer
+    data[].created_at string
+    data[].updated_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /devices/tasks/groups  (deviceTaskGroupCreate)
+  tags device task groups
+  body application/json
+    name string required
+    failed_tag_id array of integer
+    success_tag_id array of integer
+    tasks array of object required
+    tasks[].name string required
+    tasks[].order integer required
+    tasks[].stop_on_failure boolean
+    tasks[].type string [command|upload_file|download_file] required
+    tasks[].timeout integer required
+    tasks[].data object required
+    tasks[].data.command string
+    tasks[].data.acceptable_codes array of integer
+    tasks[].data.file_id integer
+    tasks[].data.target_path string
+    tasks[].data.file string
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+GET /devices/tasks/groups/logs  (deviceTaskGroupLogsAll)
+  tags device task group logs
+  param query device_id integer
+  param query fields string
+  param query limit integer
+  param query offset integer
+  param query sort string
+  param query status string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].device_id integer
+    data[].name string
+    data[].status string [processing|completed|failed]
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+GET /devices/tasks/groups/logs/{id}  (deviceTaskGroupLogGetSingle)
+  tags device task group logs
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.device_id integer
+    data.name string
+    data.status string [processing|completed|failed]
+    data.created_at string
+  answer 401 application/json
+  answer 404 application/json
+GET /devices/tasks/groups/{id}  (deviceTaskGroupSingleGet)
+  tags device task groups
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.name string
+    data.company_id integer
+    data.created_at string
+    data.updated_at string
+  answer 401 application/json
+  answer 404 application/json
+POST /devices/tasks/groups/{id}  (deviceTaskGroupExecute)
+  tags device task groups
+  param path id integer required
+  body application/json
+    device_id array of integer required
+    tasks array of object
+    tasks[].task_id integer
+    tasks[].variables array of object
+    tasks[].variables[].name string
+    tasks[].variables[].value string
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 404 application/json
+  answer 422 application/json
+PUT /devices/tasks/groups/{id}  (deviceTaskGroupEdit)
+  tags device task groups
+  param path id integer required
+  body application/json
+    name string
+    tasks array of object
+    tasks[].name string required
+    tasks[].order integer required
+    tasks[].stop_on_failure boolean
+    tasks[].type string [command|upload_file|download_file] required
+    tasks[].timeout integer required
+    tasks[].data object required
+    tasks[].data.command string
+    tasks[].data.acceptable_codes array of integer
+    tasks[].data.file_id integer
+    tasks[].data.target_path string
+    tasks[].data.file string
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 404 application/json
+  answer 422 application/json
+DELETE /devices/tasks/groups/{id}  (deviceTaskGroupDelete)
+  tags device task groups
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 404 application/json
+GET /devices/tasks/logs  (deviceTaskLogsGetAll)
+  tags device task logs
+  param query fields string
+  param query group_log_id integer
+  param query limit integer
+  param query offset integer
+  param query sort string
+  param query type string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].group_log_name string
+    data[].group_log_id integer
+    data[].type string [command|upload_file|download_file]
+    data[].name string
+    data[].data object
+    data[].result object
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+GET /devices/tasks/logs/{id}  (deviceTaskLogGetSingle)
+  tags device task logs
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.group_log_name string
+    data.group_log_id integer
+    data.type string
+    data.name string
+    data.data object
+    data.result object
+    data.created_at string
+  answer 401 application/json
+  answer 404 application/json
+PUT /devices/tasks/{id}  (deviceTaskEdit)
+  tags device tasks
+  param path id integer required
+  body application/json
+    name string required
+    order integer required
+    stop_on_failure boolean required
+    timeout integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 404 application/json
+  answer 422 application/json
+DELETE /devices/tasks/{id}  (deviceTaskDelete)
+  tags device tasks
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 404 application/json
+POST /devices/updates/cancel  (cancelUpates)
+  tags device update actions
+  body application/json
+    data array of object required
+    data[].id integer required
+    data[].job_id array of integer required
+  answer 200 application/json
+    success boolean
+    data array of integer
+  answer 207 application/json
+    success boolean
+    data array of integer
+    errors array of object
+    errors[].code string
+    errors[].source string nullable
+    errors[].message string
+  answer 401 application/json
+  answer 409 application/json
+  answer 422 application/json
+GET /devices/updates/pending  (pendingUpdates)
+  tags device update actions
+  param query limit integer
+  param query offset integer
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].job_type integer
+    data[].name string
+    data[].serial string
+    data[].device_id integer
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /devices/updates/set  (setUpates)
+  tags device update actions
+  body application/json
+    data array of object required
+    data[].id integer required
+    data[].action string [upload_backup|update_firmware] required
+    data[].file_id integer required
+    data[].offline boolean required
+    data[].keep_settings boolean
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+DELETE /devices/{device_id}/alerts-configurations/{alert_id}  (alertsConfigurationsDelete)
+  tags alerts configurations
+  param path alert_id integer required
+  param path device_id integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+POST /devices/{device_id}/remote-access/{action}  (actionRemoteAccess)
+  tags device access
+  param path action string [check|unblock] required
+  param path device_id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+GET /devices/{device_id}/wireless  (wirelessGetDevice)
+  tags wireless
+  param path device_id integer required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].device_id integer
+    data[].wlan_id string
+    data[].ssid string
+    data[].active integer
+    data[].received integer
+    data[].sent integer
+    data[].clients_count integer
+    data[].updated_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/{device_id}/wireless/graph  (wirelessGraph)
+  tags wireless
+  param path device_id integer required
+  param query wlan string required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].hotspot1 array of object
+    data[].hotspot1[].interval string
+    data[].hotspot1[].clients_count integer
+    data[].hotspot1[].received integer
+    data[].hotspot1[].sent integer
+    data[].hotspot1[].created_at string
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/{id}  (deviceGet)
+  tags devices
+  param path id integer required
+  param query fields string
+  param query fields_only boolean
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.company_id integer
+    data.model string
+    data.original_model string
+    data.name string
+    data.description string
+    data.serial string
+    data.mac string
+    data.wlan_mac string
+    data.mqtt integer
+    data.dynamic_monitoring integer
+    data.static_monitoring integer
+    data.io_monitoring integer
+    data.gps_monitoring integer
+    data.hotspot_monitoring integer
+    data.wireless_monitoring integer
+    data.ddns_monitoring integer
+    data.vpn_monitoring integer
+    data.vpn_monitoring_instances_state integer
+    data.last_connection_at string (date-time)
+    data.activation_status string
+    data.is_facelift integer [1|0]
+    data.created_at string
+    data.updated_at string
+    data.status integer nullable
+    data.is_authenticated integer
+    data.failed_auth_reason integer
+    data.credit_enabled integer [1|0]
+    data.credit_activated integer [1|0]
+    data.credit_expire_date string (date-time)
+    data.monitoring_enabled integer [1|0]
+    data.auto_extend_credit integer [1|0]
+    data.remaining_data integer
+    data.company_name string
+    data.temperature integer
+    data.temperature_2 integer
+    data.signal integer
+    data.signal_2 integer
+    data.firmware string
+    data.bootloader_version string
+    data.cell_id string
+    data.cell_id_2 string
+    data.connection_type string
+    data.connection_type_2 string
+    data.connection_state string
+    data.connection_state_2 string
+    data.connection_uptime integer
+    data.connection_uptime_2 integer
+    data.iccid string
+    data.iccid_2 string
+    data.lac string
+    data.lac_2 string
+    data.mcc string
+    data.mcc_2 string
+    data.mnc string
+    data.mnc_2 string
+    data.sim_slot integer
+    data.sim_slot_2 integer
+    data.sim_state string
+    data.sim_state_2 string
+    data.pin_state string
+    data.pin_state_2 string
+    data.operator string
+    data.operator_2 string
+    data.operator_number string
+    data.operator_number_2 string
+    data.router_uptime integer
+    data.wan_state string
+    data.wan_ip string (ipv4)
+    data.wan_proto string
+    data.mobile_ip string (ipv4)
+    data.mobile_ip_2 string (ipv4)
+    data.network_state string
+    data.network_state_2 string
+    data.sent integer
+    data.sent_2 integer
+    data.received integer
+    data.received_2 integer
+    data.rscp string
+    data.rscp_2 string
+    data.ecio string
+    data.ecio_2 string
+    data.rsrp number (float)
+    data.rsrp_2 number (float)
+    data.sinr number (float)
+    data.sinr_2 number (float)
+    data.rsrq number (float)
+    data.rsrq_2 number (float)
+    data.imei string
+    data.imei_2 string
+    data.batch_number string
+    data.product_code string
+    data.modem_manufacturer string
+    data.modem_manufacturer_2 string
+    data.modem_model string
+    data.modem_model_2 string
+    data.modem_firmware string
+    data.modem_firmware_2 string
+    data.hardware_revision string
+    data.imsi string
+    data.imsi_2 string
+    data.digital_input integer nullable
+    data.digital_isolated_input integer nullable
+    data.analog_input string nullable
+    data.open_collector_output integer nullable
+    data.relay_output string nullable
+    data.oc_output_cfg string nullable
+    data.relay_output_cfg string nullable
+    data.relay_output_2 integer nullable
+    data.digital_inout0 integer nullable
+    data.digital_inout1 integer nullable
+    data.digital_inout2 integer nullable
+    data.dry_wet_input0 integer nullable
+    data.dry_wet_input1 integer nullable
+    data.digital_non_isolated_input_4pin integer nullable
+    data.digital_open_collector_output_4pin integer nullable
+    data.analog_current_loop string nullable
+    data.fix_status integer nullable
+    data.satellites integer nullable
+    data.latitude number nullable
+    data.longitude number nullable
+    data.altitude number nullable
+    data.speed number nullable
+    data.course number nullable
+    data.gps_time integer nullable
+    data.accuracy integer nullable
+    data.user_set_latitude number nullable
+    data.user_set_longitude number nullable
+    data.cell_tower_latitude number nullable
+    data.cell_tower_latitude_2 number nullable
+    data.cell_tower_longitude number nullable
+    data.cell_tower_longitude_2 number nullable
+    data.cell_tower_accuracy number nullable
+    data.cell_tower_accuracy_2 number nullable
+    data.last_update_at string (date-time)
+    data.management_credit_type string
+    data.management_credit_type_name string
+    data.management_credit_type_id integer
+    data.data_credit_type string
+    data.data_credit_type_name string
+    data.data_credit_type_id integer
+    data.ddns_rules_count integer
+    data.tags array of object
+    data.tags[].id integer
+    data.tags[].name string
+    data.tags[].description string
+    data.tags[].user_id integer
+    data.tags[].company_id integer
+    data.tags[].color string
+    data.tags[].actions array of object
+    data.tags[].actions[].tag_id integer
+    data.tags[].actions[].action string
+    data.tags[].actions[].source_id integer
+    data.tags[].actions[].source_name string
+    data.tags[].actions[].created_at string
+    data.tags[].created_at string
+    data.tags[].updated_at string
+PUT /devices/{id}  (updateDevice)
+  tags devices
+  param path id integer required
+  body application/json
+    name string
+    description string
+    dynamic_monitoring integer
+    static_monitoring integer
+    hotspot_monitoring integer
+    io_monitoring integer
+    gps_monitoring integer
+    wireless_monitoring integer
+    vpn_monitoring integer
+    user_set_latitude number (float) nullable
+    user_set_longitude number (float) nullable
+    tag_id array of integer
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/{id}/automations  (getDeviceAutomations)
+  tags automations
+  param path id integer required
+  param query limit integer
+  param query offset integer
+  param query sort string
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.name string
+    data.description string
+    data.data_group string
+    data.company_id integer
+    data.user_id integer
+    data.cooldown_duration integer
+    data.cooldown_enabled boolean
+    data.delay_enabled boolean
+    data.delay_repetitions_count integer
+    data.delay_duration integer
+    data.automation_version string
+    data.conditions_body_version string
+    data.total_triggered_count integer
+    data.period_triggered_count integer
+    data.period_trigger_limit integer
+    data.enabled boolean
+    data.devices_count integer
+    data.active_devices_count integer
+    data.period_latest_reset string
+    data.created_at string
+    data.conditions_body array of object
+    data.conditions_body[].type string [if]
+    data.conditions_body[].expression array of object
+    data.conditions_body[].expression[].parameter string
+    data.conditions_body[].expression[].operator string
+    data.conditions_body[].expression[].value any
+    data.conditions_body[].expression[].joins_with string
+    data.conditions_body[].actions array of object
+    data.conditions_body[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions_body[].actions[].options object
+    data.conditions_body[].actions[].options.smtp_config_id integer
+    data.conditions_body[].actions[].options.subject string
+    data.conditions_body[].actions[].options.message string
+    data.conditions_body[].actions[].options.receiving_emails array of string
+    data.conditions_body[].actions[].tag string
+    data.conditions_body[].tag string
+    data.conditions_body[].conditions array of object
+    data.conditions_body[].conditions[].type string [if|else]
+    data.conditions_body[].conditions[].expression array of object
+    data.conditions_body[].conditions[].expression[].parameter string
+    data.conditions_body[].conditions[].expression[].operator string
+    data.conditions_body[].conditions[].expression[].value any
+    data.conditions_body[].conditions[].expression[].joins_with string
+    data.conditions_body[].conditions[].actions array of object
+    data.conditions_body[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions_body[].conditions[].actions[].options object
+    data.conditions_body[].conditions[].actions[].options.smtp_config_id integer
+    data.conditions_body[].conditions[].actions[].options.subject string
+    data.conditions_body[].conditions[].actions[].options.message string
+    data.conditions_body[].conditions[].actions[].options.receiving_emails array of string
+    data.conditions_body[].conditions[].actions[].tag string
+    data.conditions_body[].conditions[].tag string
+    data.conditions_body[].conditions[].conditions array of object
+    data.conditions_body[].conditions[].conditions[].type string [if|else]
+    data.conditions_body[].conditions[].conditions[].expression array of object
+    data.conditions_body[].conditions[].conditions[].expression[].parameter string
+    data.conditions_body[].conditions[].conditions[].expression[].operator string
+    data.conditions_body[].conditions[].conditions[].expression[].value any
+    data.conditions_body[].conditions[].conditions[].expression[].joins_with string
+    data.conditions_body[].conditions[].conditions[].actions array of object
+    data.conditions_body[].conditions[].conditions[].actions[].name string [SendEmail|ExportBackup|ExportTroubleshoot|ExportEventsLog|Reboot|TaskManagerAction|SendNotification]
+    data.conditions_body[].conditions[].conditions[].actions[].options object
+    data.conditions_body[].conditions[].conditions[].actions[].options.smtp_config_id integer
+    data.conditions_body[].conditions[].conditions[].actions[].options.subject string
+    data.conditions_body[].conditions[].conditions[].actions[].options.message string
+    data.conditions_body[].conditions[].conditions[].actions[].options.receiving_emails array of string
+    data.conditions_body[].conditions[].conditions[].actions[].tag string
+    data.conditions_body[].conditions[].conditions[].tag string
+  answer 400 application/json
+  answer 401 application/json
+  answer 403 application/json
+GET /devices/{id}/check/esim-bootstrap  (getEsimBootstrapStatus)
+  tags devices
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+POST /devices/{id}/command  (devicesCommandExecute)
+  tags device commands
+  param path id integer required
+  body application/json
+    command string required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 404 application/json
+  answer 422 application/json
+GET /devices/{id}/configurator/logs  (getConfigurationLogList)
+  tags device multi configuration logs
+  param path id integer required
+  answer 200 application/json
+    data array of object
+    data[].device_id integer
+    data[].action_name string
+    data[].method string
+    data[].route string
+    data[].request_message string
+    data[].response_message string
+    data[].response_code integer
+    data[].request_state string
+    data[].duration number
+    data[].execution_duration number
+    data[].additional_information string
+    data[].created_at string (date-time)
+    data[].updated_at string (date-time)
+    data[].display_name string
+    data[].request_hidden integer
+    data[].request_id integer
+  answer 401 application/json
+GET /devices/{id}/configurator/logs/{action_name}  (getConfigurationLogSingle)
+  tags device multi configuration logs
+  param path action_name integer required
+  param path id integer required
+  answer 200 application/json
+    data array of object
+    data[].device_id integer
+    data[].action_name string
+    data[].method string
+    data[].route string
+    data[].request_message string
+    data[].response_message string
+    data[].response_code integer
+    data[].request_state string
+    data[].duration number
+    data[].execution_duration number
+    data[].additional_information string
+    data[].created_at string (date-time)
+    data[].updated_at string (date-time)
+    data[].display_name string
+    data[].request_hidden integer
+    data[].request_id integer
+  answer 401 application/json
+GET /devices/{id}/connect-auto-scan/  (getRmsConnectPortsInformation)
+  tags device access
+  param path id integer required
+  param path ports string required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+POST /devices/{id}/connect/cli  (connectCli)
+  tags device access
+  param path id integer required
+  body application/json
+    duration integer required
+  answer 201 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+POST /devices/{id}/connect/webui  (connectWebui)
+  tags device access
+  param path id integer required
+  body application/json
+    duration integer required
+  answer 201 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/{id}/custom-data  (getDataCollectAll)
+  tags data collect
+  param path id integer (int64) required
+  param query config_id integer (int64)
+  param query end_date string required
+  param query start_date string required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].data object
+    data[].data./system/device/usage/status object
+    data[].data./system/device/usage/status.ram_total integer
+    data[].created_at string (date-time)
+    meta object
+    meta.total integer
+  answer 400 application/json
+  answer 401 application/json
+GET /devices/{id}/data-usage  (getDeviceDataUsage)
+  tags data usage
+  param path id integer required
+  param query end_date string required
+  param query start_date string required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].date string
+    data[].modems array of object
+    data[].modems[].modem_id string
+    data[].modems[].sims array of object
+    data[].modems[].sims[].sim_id integer
+    data[].modems[].sims[].data object
+    data[].modems[].sims[].data.rx integer
+    data[].modems[].sims[].data.tx integer
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/{id}/hotspots  (deviceHotspotsA)
+  tags hotspots
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].status boolean
+    data[].ssid string
+    data[].hotspot_ip integer
+    data[].online_users integer
+    data[].auth_type string
+    data[].hotspot_index string
+    data[].updated_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+GET /devices/{id}/hotspots/{index}/users  (hotspotUsers)
+  tags hotspots
+  param path id integer required
+  param path index integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 404 application/json
+POST /devices/{id}/hotspots/{index}/users  (hotspotUsersAdd)
+  tags hotspots
+  param path id integer required
+  param path index integer required
+  body application/json
+    username string required
+    password string (password) required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 404 application/json
+  answer 422 application/json
+DELETE /devices/{id}/hotspots/{index}/users  (hotspotUsersDelete)
+  tags hotspots
+  param path id integer required
+  param path index integer required
+  param query username string required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 404 application/json
+  answer 422 application/json
+GET /devices/{id}/hotspots/{index}/users/active  (hotspotActiveUsers)
+  tags hotspots
+  param path id integer required
+  param path index integer required
+  answer 200 application/json
+    code integer
+    hotspots_active_users array of object
+    hotspots_active_users[].id integer
+    hotspots_active_users[].device_id integer
+    hotspots_active_users[].ssid string
+    hotspots_active_users[].username string
+    hotspots_active_users[].mac string
+    hotspots_active_users[].ip string
+    hotspots_active_users[].start_time string
+    hotspots_active_users[].use_time string
+    hotspots_active_users[].download string
+    hotspots_active_users[].upload string
+    hotspots_active_users[].created_at string
+    hotspots_active_users[].updated_at string
+  answer 401 application/json
+GET /devices/{id}/information-history  (getInformationHistory)
+  tags information history
+  param path id integer required
+  param query datetime string (date-time) required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].device_id integer
+    data[].firmware string
+    data[].sim_state string
+    data[].pin_state string
+    data[].sim_slot integer
+    data[].network_state string
+    data[].mobile_ip string
+    data[].signal integer
+    data[].operator string
+    data[].operator_number integer
+    data[].connection_state string
+    data[].connection_type string
+    data[].temperature integer
+    data[].router_uptime integer
+    data[].connection_uptime integer
+    data[].wan_state string
+    data[].wan_ip string
+    data[].cell_id string
+    data[].mcc string
+    data[].mnc string
+    data[].lac string
+    data[].iccid string
+    data[].rx_day string
+    data[].rx_week string
+    data[].rx_month string
+    data[].tx_day string
+    data[].tx_week string
+    data[].tx_month string
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/{id}/information-history/datetimes  (getDatetimesInformationHistory)
+  tags information history
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].date string (date)
+    data[].times array of string
+  answer 401 application/json
+GET /devices/{id}/information-history/parameter  (getParameterInformationHistory)
+  tags information history
+  param path id integer required
+  param query datetime string (date-time) required
+  param query parameter string [firmware|sim_state|pin_state|sim_slot|network_state|mobile_ip|signal|operator|operator_number|connection_state|connection_type|temperature|router_uptime|connection_uptime|wan_state|wan_ip|cell_id|mcc|mnc|lac|iccid|rx_day|rx_week|rx_month|tx_day|tx_week|tx_month|period|sent|received] required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/{id}/information/{type}  (getDeviceGraphData)
+  tags device graph
+  param path id integer required
+  param path type string [dynamic|io|gps] required
+  param query end_date string required
+  param query start_date string required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].signal integer nullable
+    data[].signal_2 integer nullable
+    data[].temperature integer nullable
+    data[].temperature_2 integer nullable
+    data[].sim1_sent integer nullable
+    data[].sim1_received integer nullable
+    data[].sim2_sent integer nullable
+    data[].sim2_received integer nullable
+    data[].network_state string nullable
+    data[].network_state_2 string nullable
+    data[].sim_slot integer nullable
+    data[].sim_slot_2 integer nullable
+    data[].operator string nullable
+    data[].operator_2 string nullable
+    data[].connection_type string nullable
+    data[].connection_type_2 string nullable
+    data[].wan_ip string nullable
+    data[].mobile_ip string nullable
+    data[].mobile_ip_2 string nullable
+    data[].created_at string
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/{id}/links  (getLinks)
+  tags device access
+  param path id integer required
+  param query type string [webui|cli] required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].link_id integer
+    data[].url string (uri)
+    data[].ttl integer
+    data[].active integer
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+  answer 422 application/json
+GET /devices/{id}/locations  (deviceLocationInformation)
+  tags device locations
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data object
+    data.user_set_latitude number
+    data.user_set_longitude number
+    data.cell_tower_latitude number
+    data.cell_tower_longitude number
+    data.cell_tower_accuracy number
+    data.cell_tower_latitude_2 number
+    data.cell_tower_longitude_2 number
+    data.cell_tower_accuracy_2 number
+    data.cell_tower_updated_at string
+    data.cell_tower_2_updated_at string
+    data.user_set_updated_at string
+  answer 401 application/json
+GET /devices/{id}/locations/history  (deviceLocationHistory)
+  tags device locations
+  param path id integer required
+  param query end_date string required
+  param query start_date string required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].latitude number
+    data[].longitude number
+    data[].altitude number
+    data[].created_at string
+  answer 401 application/json
+GET /devices/{id}/logs  (getDevicesLogsAll)
+  tags device logs
+  param path id integer required
+  param query limit integer
+  param query offset integer
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].user_id integer
+    data[].serial string
+    data[].type string
+    data[].status boolean
+    data[].log string
+    data[].user_agent string
+    data[].ip string (ipv4)
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+GET /devices/{id}/port-scan/  (getPortsInformation)
+  tags device access
+  param path id integer required
+  param query type string [ethernet] required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+GET /email-configurations  (emailConfigurationsGetAll)
+  tags email configurations
+  param query company_id integer
+  param query fields string
+  param query fields_only boolean
+  param query limit integer
+  param query offset integer
+  param query q string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].email string
+    data[].name string
+    data[].host string
+    data[].port integer
+    data[].username string
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /email-configurations  (emaidlConfigurationsAdd)
+  tags email configurations
+  body application/json
+    name string required
+    host string required
+    port integer required
+    email string required
+    username string required
+    password string (password) required
+  answer 201 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+PUT /email-configurations/{id}  (emailConfigurationsEdit)
+  tags email configurations
+  param path id integer required
+  param query fields string
+  param query fields_only boolean
+  body application/json
+    name string
+    host string
+    port integer
+    email string
+    username string
+    password string (password)
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+DELETE /email-configurations/{id}  (emailConfigurationsDelete)
+  tags email configurations
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 400 application/json
+  answer 401 application/json
+  answer 409 application/json
+  answer 422 application/json
+GET /files  (filesGetAll)
+  tags files
+  param query device_id integer
+  param query limit integer
+  param query offset integer
+  param query q string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].device_id integer
+    data[].company_id integer
+    data[].description string
+    data[].device_model string
+    data[].version string
+    data[].company_name string
+    data[].file_size integer
+    data[].type string [config|custom_file|device_task_manager_file|eventslog|firmware|global_firmware|periodic_backup|troubleshoot]
+    data[].name string
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /files  (filesAdd)
+  tags files
+  body multipart/form-data
+    type string [config|firmware|device_task_manager_file] required
+    description string
+    company_id integer
+    file string (binary) required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.id integer
+  answer 400 application/json
+  answer 401 application/json
+  answer 409 application/json
+POST /files/download/zip  (filesDownloadZip)
+  tags files
+  body application/json
+    files array of integer required
+  answer 200 application/zip
+  answer 401 application/json
+  answer 422 application/json
+POST /files/move  (filesMove)
+  tags files
+  body application/json
+    files array of integer required
+    company_id integer required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+  answer 207 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    errors array of object
+    errors[].code string
+    errors[].source string nullable
+    errors[].message string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+GET /files/{id}  (getFileInformation)
+  tags files
+  param path id string required
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.device_id integer
+    data.company_id integer
+    data.description string
+    data.device_model string
+    data.version string
+    data.company_name string
+    data.file_size integer
+    data.type string [config|custom_file|device_task_manager_file|eventslog|firmware|global_firmware|periodic_backup|troubleshoot]
+    data.name string
+    data.created_at string
+  answer 401 application/json
+  answer 422 application/json
+PUT /files/{id}  (filesEdit)
+  tags files
+  param path id string required
+  body application/json
+    description string required
+  answer 200 application/json
+    success boolean
+  answer 400 application/json
+  answer 401 application/json
+  answer 409 application/json
+  answer 422 application/json
+DELETE /files/{id}  (filesDelete)
+  tags files
+  param path id string required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+GET /files/{id}/download  (fileDownload)
+  tags files
+  param path id string required
+  answer 200 application/octet-stream
+  answer 401 application/json
+  answer 422 application/json
+GET /hotspots  (hotspotsAll)
+  tags hotspots
+  param query company_id integer
+  param query fields_only boolean
+  param query firmware string
+  param query limit integer
+  param query model string
+  param query offset integer
+  param query q string
+  param query ssid_names string
+  param query status string [online|offline|not_activated]
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].model string
+    data[].company_id integer
+    data[].name string
+    data[].description string
+    data[].firmware string
+    data[].status string
+    data[].is_esim_bootstrap boolean nullable
+    data[].online_users integer
+    data[].ssid_names string
+    data[].updated_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+GET /images  (imagesAll)
+  tags images
+  answer 200 application/json
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].user_id integer
+    data[].name string
+    data[].description string
+    data[].size integer
+    data[].original_width integer
+    data[].original_height integer
+    data[].type string
+    data[].updated_at string (date-time)
+    data[].created_at string (date-time)
+    success boolean
+    meta object
+    meta.total integer
+  answer 400 application/json
+  answer 401 application/json
+POST /images  (imagesStore)
+  tags images
+  body multipart/form-data required
+    image string (binary) required
+    company_id integer required
+    type string [device_dashboard] required
+    description string
+  answer 201 application/json
+    success boolean
+GET /images/{id}  (getImage)
+  tags images
+  param path id integer required
+  answer 200 image/jpeg, image/png
+  answer 401 application/json
+  answer 404 application/json
+PUT /images/{id}  (updateImageInformation)
+  tags images
+  param path id integer required
+  body application/json required
+    description string required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 404 application/json
+DELETE /images/{id}  (deleteImage)
+  tags images
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 404 application/json
+GET /images/{id}/thumbnail  (getThumbnailImage)
+  tags images
+  param path id integer required
+  answer 200 image/jpeg, image/png
+  answer 401 application/json
+  answer 404 application/json
+GET /reports  (reportsAll)
+  tags reports
+  param query applied_by string
+  param query company_id integer
+  param query limit integer
+  param query offset integer
+  param query period string [single|periodic]
+  param query q string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].name string
+    data[].description string
+    data[].type string [single|periodic]
+    data[].period string [day|week|month|custom]
+    data[].parameters array of integer
+    data[].applied_by string [device|company|tag]
+    data[].apply_list array of integer
+    data[].is_active integer
+    data[].generated_at string
+    data[].start_date string
+    data[].end_date string
+    data[].created_at string
+    data[].updated_at string
+    data[].company_name string
+    data[].apply_list_names array of string
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /reports  (reportAdd)
+  tags reports
+  body application/json
+    name string
+    description string
+    company_id integer
+    type string [single|periodic] required
+    period string [day|week|month|custom] required
+    parameters array of string required
+    applied_by string [device|company|tag] required
+    apply_list array of integer required
+    start_date string
+    end_date string
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+GET /reports/generated  (generatedReportsAll)
+  tags generated reports
+  param query company_id integer
+  param query limit integer
+  param query offset integer
+  param query q string
+  param query report_template_id integer
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].name string
+    data[].description string
+    data[].company_name string
+    data[].report_template_id integer
+    data[].report_template_name string
+    data[].type string [single|periodic]
+    data[].company_id integer
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+GET /reports/generated/{id}  (generatedReportGet)
+  tags generated reports
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data object
+    data.all object
+    data.all.max_signal object
+    data.all.max_signal.mac string
+    data.all.max_signal.name string
+    data.all.max_signal.value integer
+    data.all.max_signal.serial string
+    data.all.max_signal.router_id integer
+    data.all.min_signal object
+    data.all.min_signal.mac string
+    data.all.min_signal.name string
+    data.all.min_signal.value integer
+    data.all.min_signal.serial string
+    data.all.min_signal.router_id integer
+    data.all.mobile_data object
+    data.all.mobile_data.sent integer
+    data.all.mobile_data.received integer
+    data.all.mobile_data.total integer
+    data.all.average_values object
+    data.all.average_values.signal integer
+    data.all.average_values.temperature integer
+    data.all.average_values.router_uptime integer
+    data.all.average_values.connection_uptime integer
+    data.all.max_temperature object
+    data.all.max_temperature.mac string
+    data.all.max_temperature.name string
+    data.all.max_temperature.value integer
+    data.all.max_temperature.serial string
+    data.all.max_temperature.router_id integer
+    data.all.min_temperature object
+    data.all.min_temperature.mac string
+    data.all.min_temperature.name string
+    data.all.min_temperature.value integer
+    data.all.min_temperature.serial string
+    data.all.min_temperature.router_id integer
+    data.all.max_router_uptime object
+    data.all.max_router_uptime.mac string
+    data.all.max_router_uptime.name string
+    data.all.max_router_uptime.value integer
+    data.all.max_router_uptime.serial string
+    data.all.max_router_uptime.router_id integer
+    data.all.min_router_uptime object
+    data.all.min_router_uptime.mac string
+    data.all.min_router_uptime.name string
+    data.all.min_router_uptime.value integer
+    data.all.min_router_uptime.serial string
+    data.all.min_router_uptime.router_id integer
+    data.all.max_connection_uptime object
+    data.all.max_connection_uptime.mac string
+    data.all.max_connection_uptime.name string
+    data.all.max_connection_uptime.value integer
+    data.all.max_connection_uptime.serial string
+    data.all.max_connection_uptime.router_id integer
+    data.all.min_connection_uptime object
+    data.all.min_connection_uptime.mac string
+    data.all.min_connection_uptime.name string
+    data.all.min_connection_uptime.value integer
+    data.all.min_connection_uptime.serial string
+    data.all.min_connection_uptime.router_id integer
+    data.params object
+    data.params.type string
+    data.params.company integer
+    data.params.apply_to string
+    data.params.end_date string
+    data.params.parameters string
+    data.params.start_date string
+    data.params.period_type string
+    data.params.report_name string
+    data.params.generation_date integer
+    data.params.report_description string
+    data.devices array of object
+    data.devices[].mac string
+    data.devices[].name string
+    data.devices[].sent integer
+    data.devices[].serial string
+    data.devices[].operator string
+    data.devices[].received integer
+    data.devices[].router_id integer
+    data.devices[].sent_sim1 integer
+    data.devices[].sent_sim2 integer
+    data.devices[].received_sim1 integer
+    data.devices[].received_sim2 integer
+    data.devices[].max_signal integer
+    data.devices[].min_signal integer
+    data.devices[].router_uptime integer
+    data.devices[].connection_type string
+    data.devices[].max_temperature integer
+    data.devices[].min_temperature integer
+    data.devices[].connection_uptime integer
+    data.operator_stats array of object
+    data.operator_stats[].name string
+    data.operator_stats[].value integer
+    data.connection_type_stats array of object
+    data.connection_type_stats[].name string
+    data.connection_type_stats[].value integer
+    meta object
+    meta.max_router_uptime string
+    meta.max_connection_uptime string
+  answer 401 application/json
+PUT /reports/generated/{id}  (generatedReportEdit)
+  tags generated reports
+  param path id integer required
+  body application/json
+    name string required
+    description string required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+DELETE /reports/generated/{id}  (generatedReportDelete)
+  tags generated reports
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+GET /reports/generated/{id}/pdf  (generatedReportPdf)
+  tags generated reports
+  param path id integer required
+  answer 200 application/pdf
+  answer 401 application/json
+PUT /reports/{id}  (reportUpdate)
+  tags reports
+  param path id integer required
+  body application/json
+    name string
+    description string
+    type string [single|periodic]
+    period string [day|week|month|custom]
+    parameters array of string
+    applied_by string [device|company|tag]
+    is_active boolean
+    apply_list array of integer
+    start_date string
+    end_date string
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+DELETE /reports/{id}  (reportDelete)
+  tags reports
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+POST /reports/{id}/generate  (reportGenerate)
+  tags reports
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+POST /rms-connect/restart  (restartRmsSession)
+  tags device access
+  body application/json
+    url string required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 422 application/json
+GET /roles  (getRolesAll)
+  tags roles
+  param query company_id integer
+  param query q string
+  param query type string [default|custom]
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].title string
+    data[].name string
+    data[].company_name string|null
+    data[].company_id integer|null
+    data[].description string
+    data[].permissions_count integer
+    data[].updated_at string (date-time)
+    data[].created_at string (date-time)
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /roles  (createRole)
+  tags roles
+  body multipart/form-data
+    title string required
+    description string
+    company_id array of integer required
+    permission_id array of integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+PUT /roles/permissions  (updateRolesPermissions)
+  tags roles
+  body application/json
+    role_id array of integer required
+    permission_id array of integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 403 application/json
+  answer 404 application/json
+GET /roles/{id}  (getRole)
+  tags roles
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.title string
+    data.name string
+    data.company_name string|null
+    data.company_id integer|null
+    data.description string
+    data.permissions_count integer
+    data.updated_at string (date-time)
+    data.created_at string (date-time)
+  answer 401 application/json
+  answer 403 application/json
+  answer 404 application/json
+PUT /roles/{id}  (updateRole)
+  tags roles
+  param path id integer required
+  body application/json
+    id integer required
+    title string
+    description string
+    permission_id array of integer
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 404 application/json
+  answer 422 application/json
+DELETE /roles/{id}  (deleteRole)
+  tags roles
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+GET /roles/{id}/permissions  (getRolePermissions)
+  tags roles
+  param path id integer required
+  param query q string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].title string
+    data[].description string
+    data[].name string
+    data[].category string
+    data[].created_at string (date-time)
+  answer 401 application/json
+  answer 403 application/json
+  answer 404 application/json
+GET /statistics/devices/online  (getStatisticsOfOnlineDevices)
+  tags statistics
+  param query company_id integer required
+  param query end_date string (date-time) required
+  param query include_child_companies boolean
+  param query start_date string (date-time) required
+  answer 200 application/json
+    success boolean
+    data object
+    data.query_period object
+    data.query_period.start_date string
+    data.query_period.end_date string
+    data.companies array of object
+    data.companies[].devices object
+    data.companies[].devices.offline integer
+    data.companies[].devices.online integer
+    data.companies[].company_id integer
+    data.companies[].company_name string
+    data.companies[].sub_companies array of object
+    data.companies[].sub_companies[].devices object
+    data.companies[].sub_companies[].devices.offline integer
+    data.companies[].sub_companies[].devices.online integer
+    data.companies[].sub_companies[].company_id integer
+    data.companies[].sub_companies[].company_name string
+    data.companies[].sub_companies[].sub_companies array of object
+    data.companies[].sub_companies[].sub_companies[].devices object
+    data.companies[].sub_companies[].sub_companies[].devices.offline integer
+    data.companies[].sub_companies[].sub_companies[].devices.online integer
+    data.companies[].sub_companies[].sub_companies[].company_id integer
+    data.companies[].sub_companies[].sub_companies[].company_name string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+GET /tags  (tagsGet)
+  tags tags
+  param query company_id integer
+  param query id string
+  param query limit integer
+  param query offset integer
+  param query q string
+  param query sort string [id|device_count]
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].company_name string
+    data[].name string
+    data[].description string
+    data[].devices_count integer
+    data[].color string
+    data[].actions array of object
+    data[].actions[].tag_id integer
+    data[].actions[].action string
+    data[].actions[].source_id integer
+    data[].actions[].source_name string
+    data[].actions[].created_at string
+    data[].created_at string
+    data[].updated_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /tags  (tagCreate)
+  tags tags
+  body application/json
+    name string required
+    company_id integer required
+    description string required
+    color string
+    actions array of object
+    actions[].action string [firmware_upload|config_upload|execute_tasks_group|execute_mulficonfig_template]
+    actions[].source_id integer
+  answer 201 application/json
+    success boolean
+  answer 401 application/json
+  answer 409 application/json
+  answer 422 application/json
+GET /tags/{id}  (tagReturn)
+  tags tags
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.name string
+    data.description string
+    data.color string
+    data.created_at string
+    data.updated_at string
+  answer 401 application/json
+PUT /tags/{id}  (tagEdit)
+  tags tags
+  param path id integer required
+  body application/json
+    name string
+    description string
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 422 application/json
+DELETE /tags/{id}  (tagDelete)
+  tags tags
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+GET /tasks/{id}/devices  (getTaskDevices)
+  tags device passwords
+  param path id string required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].name string
+    data[].serial string
+    data[].mac string
+    data[].description string
+    data[].status string
+    data[].created_at string
+  answer 401 application/json
+POST /tasks/{id}/download/passwords  (downloadDevicePasswords)
+  tags device passwords
+  param path id string required
+  body application/json required
+    password string required
+  answer 200 application/zip
+  answer 400 application/json
+  answer 401 application/json
+  answer 422 application/json
+GET /user  (currentUser)
+  tags users
+  answer 200 application/json
+    success boolean
+    id integer
+    first_name string nullable
+    last_name string nullable
+    avatar_path string nullable
+    username string nullable
+    email string
+    mfa_type string nullable [email|teltonika_id|totp]
+    terms_conditions boolean
+    last_login_at string
+    email_verified boolean
+    company object
+    company.id integer
+    company.name string nullable
+    company.parent_id integer
+    company.level integer
+    role object
+    role.id integer
+    role.name string nullable
+    role.title string
+    token object
+    token.jti string
+    token.iss string
+    token.iat integer
+    token.nbf integer
+    token.exp integer
+    token.sub string
+    token.client_id string
+    token.first_party boolean
+    scope array of string
+    permissions array of string
+    features array of string
+  answer 401 application/json
+GET /users  (usersAll)
+  tags users
+  param query company_id string
+  param query id string
+  param query limit integer
+  param query offset integer
+  param query q string
+  param query role string
+  param query sort string [id|username]
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].username string
+    data[].email string (email)
+    data[].role integer
+    data[].company_id integer
+    data[].company_name string
+    data[].created_at string
+    data[].updated_at string
+    meta object
+    meta._total integer
+  answer 401 application/json
+GET /users/invitations  (invitesAll)
+  tags user invites
+  param query company_id string
+  param query fields string
+  param query fields_only boolean
+  param query limit integer
+  param query offset integer
+  param query q string
+  param query role string
+  param query sort string [email|created_at]
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].email string (email)
+    data[].role_id integer
+    data[].role string
+    data[].role_title string
+    data[].bounce_status string
+    data[].company_id integer
+    data[].company_name string
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+DELETE /users/invitations/{id}  (inviteDelete)
+  tags user invites
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+POST /users/invite  (inviteUser)
+  tags user invites
+  body application/json
+    role string [admin|end_user|read_only] required
+    email string (email) required
+    company_id integer required
+  answer 201 application/json
+    success boolean
+  answer 401 application/json
+  answer 403 application/json
+GET /users/{id}  (userGet)
+  tags users
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data object
+    data.id integer
+    data.username string
+    data.email string (email)
+    data.role_id integer
+    data.role string
+    data.company_id integer
+    data.company_name string
+    data.company_level integer
+    data.company_parent_id integer
+    data.created_at string
+    data.updated_at string
+  answer 401 application/json
+  answer 404 application/json
+  answer 422 application/json
+PUT /users/{id}  (userUpdate)
+  tags users
+  param path id integer required
+  body application/json
+    role string
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 404 application/json
+  answer 422 application/json
+DELETE /users/{id}  (userDelete)
+  tags users
+  param path id integer required
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+  answer 403 application/json
+GET /vpn/hubs  (getVPNhubs)
+  tags vpn
+  param path company_id integer required
+  param path enabled integer required
+  param path quick_hub integer required
+  param path tag_id integer required
+  param query limit integer
+  param query offset integer
+  param query q string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].name string
+    data[].quick_hub integer
+    data[].description string
+    data[].bytes_used integer
+    data[].enabled integer
+    data[].company_id integer
+    data[].company_name integer
+    data[].port integer
+    data[].disabled_on_company_data_used integer
+    data[].disabled_for_inactive integer
+    data[].disabled_for_inactive_without_users integer
+    data[].disabled_because_expired integer
+    data[].start_time integer
+    data[].end_time integer
+    data[].ca_crt_expire_at string nullable
+    data[].server_crt_expire_at string nullable
+    data[].updated_at string
+    data[].created_at string
+    data[].tags array of object
+    data[].tags[].id integer
+    data[].tags[].name string
+    data[].tags[].description string
+    data[].tags[].user_id integer
+    data[].tags[].company_id integer
+    data[].tags[].created_at string
+    data[].tags[].updated_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+POST /vpn/hubs  (createVPNhubs)
+  tags vpn
+  body application/json
+    name string required
+    company_id integer
+    description string
+    hub_zone string [frankfurt-1|bahrain-1] required
+    vpn_type string [tap|tun]
+    tag_id array of integer
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+DELETE /vpn/hubs  (deleteVPNhubs)
+  tags vpn
+  body application/json
+    id array of integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+POST /vpn/hubs/connect  (createQuickVPNHubs)
+  tags vpn
+  body application/json
+    company_id integer required
+    hub_name string required
+    description string
+    hub_zone string [frankfurt-1|bahrain-1] required
+    endpoint array of object required
+    endpoint[].device_id integer
+    endpoint[].routes array of object
+    endpoint[].routes[].ip string
+    endpoint[].routes[].name string
+    endpoint[].routes[].netmask string
+    tag_id array of integer
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+GET /vpn/hubs/routes  (getVPNHubsRoutes)
+  tags vpn hub routes
+  param path vpn_hub_id integer required
+  param path vpn_hub_user_id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+POST /vpn/hubs/routes  (createVPNHubsRoutes)
+  tags vpn hub routes
+  body application/json
+    vpn_hub_id integer required
+    ip_address string required
+    netmask string required
+    vpn_hub_user_id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+DELETE /vpn/hubs/routes/{id}  (deleteVPNHubsRoutes)
+  tags vpn hub routes
+  param path id integer required
+  body application/json
+    ip_address string required
+    netmask string required
+    vpn_hub_user_id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+GET /vpn/hubs/users  (getVPNhubsUsers)
+  tags vpn users
+  param path company_id integer required
+  param query limit integer
+  param query offset integer
+  param query q string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].name string
+    data[].type string
+    data[].object_id integer
+    data[].ip string
+    data[].enabled integer
+    data[].company_id integer
+    data[].company_name string
+    data[].vpn_hub_id integer
+    data[].model string
+    data[].is_facelift integer
+    data[].status integer
+    data[].is_esim_bootstrap boolean nullable
+  answer 401 application/json
+POST /vpn/hubs/users  (createVPNhubsUsers)
+  tags vpn users
+  body application/json
+    vpn_hub_id integer required
+    user_id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+GET /vpn/hubs/users/config  (createVPNhubsCustomUsers)
+  tags vpn users
+  param path vpn_hub_users string required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+POST /vpn/hubs/users/custom  (createVPNhubsUsersConfig)
+  tags vpn users
+  body application/json
+    vpn_hub_id integer required
+    username string required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+POST /vpn/hubs/users/{id}  (setVPNhubsUsersConfig)
+  tags vpn users
+  param path id integer required
+  body application/json
+    mode string [static|dhcp] required
+    ip_address string
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+DELETE /vpn/hubs/users/{id}  (deleteVPNhubsUsersConfig)
+  tags vpn users
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+PUT /vpn/hubs/users/{id}/renew-cert  (renewVPNUserCertificate)
+  tags vpn users
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+POST /vpn/hubs/users/{id}/toggle  (toggleVPNUsers)
+  tags vpn users
+  param path id integer required
+  body application/json
+    enabled boolean required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+GET /vpn/hubs/zones  (getVPNHubsZones)
+  tags vpn
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].name string
+    data[].visual_name string
+    data[].latitude number (float)
+    data[].longitude number (float)
+  answer 401 application/json
+PUT /vpn/hubs/{id}  (updateVPNhubs)
+  tags vpn
+  param path id integer required
+  body application/json
+    tag_id array of integer
+    description string
+  answer 200 application/json
+    success boolean
+  answer 401 application/json
+POST /vpn/hubs/{id}/devices  (addDeviceToVPNHubs)
+  tags vpn
+  param path id integer required
+  body application/json
+    device_id array of integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+DELETE /vpn/hubs/{id}/devices  (deleteDeviceToVPNHubs)
+  tags vpn
+  param path id integer required
+  body application/json
+    device_id array of integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+GET /vpn/hubs/{id}/devices/rules  (getVPNHubsDevicesForwardingRules)
+  tags vpn
+  param path device_id string required
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+POST /vpn/hubs/{id}/devices/{device_id}/rules  (changeDeviceToVPNHubsRules)
+  tags vpn
+  param path device_id string required
+  param path id integer required
+  body application/json
+    network string [wan|lan] required
+    status boolean required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+POST /vpn/hubs/{id}/devices/{device_id}/sync  (syncVPNConfigToDevice)
+  tags vpn
+  param path device_id string required
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+GET /vpn/hubs/{id}/dhcp  (getVPNDhcpOptions)
+  tags vpn hub dhcp
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+POST /vpn/hubs/{id}/dhcp  (createVPNDhcpOptions)
+  tags vpn hub dhcp
+  param path id integer required
+  body application/json
+    ip_address string required
+    type string [DNS|WINS] required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+DELETE /vpn/hubs/{id}/dhcp  (deleteVPNDhcpOptions)
+  tags vpn hub dhcp
+  param path id integer required
+  body application/json
+    ip_address string required
+    type string [DNS|WINS] required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+GET /vpn/hubs/{id}/info  (getVPNHubsInfo)
+  tags vpn
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+GET /vpn/hubs/{id}/logs  (getVPNhubLogs)
+  tags vpn
+  param path id integer required
+  param query end_date string required
+  param query start_date string required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].hub_id integer
+    data[].session_bytes_send integer
+    data[].session_bytes_received integer
+    data[].total_data_used integer
+    data[].created_at string
+  answer 401 application/json
+GET /vpn/hubs/{id}/logs/user-connections  (getVPNHubConnectionLogs)
+  tags vpn
+  param path id integer required
+  param query limit integer
+  param query offset integer
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.total integer
+    data array of object
+    data[].vpn_hub_id integer
+    data[].vpn_user_id integer
+    data[].name string
+    data[].visual_name string
+    data[].ip string
+    data[].type string
+    data[].connected_at string
+  answer 401 application/json
+GET /vpn/hubs/{id}/sessions  (getVPNHubsSession)
+  tags vpn
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+PUT /vpn/hubs/{id}/settings  (settingVPNhubs)
+  tags vpn
+  param path id integer required
+  body application/json
+    netmask string required
+    ip string required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+PUT /vpn/hubs/{id}/toggle  (toggleVPNhubs)
+  tags vpn
+  param path id integer required
+  body application/json
+    enabled boolean
+    duration integer
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+GET /vpn/hubs/{id}/users/{hub_user_id}/logs  (getVPNhubUserLogs)
+  tags vpn
+  param path hub_user_id integer required
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].hub_id integer
+    data[].session_bytes_send integer
+    data[].session_bytes_received integer
+    data[].created_at string
+  answer 401 application/json
+GET /vpn/quick-hubs/{id}/routes  (getQuickVPNHubsRoutes)
+  tags vpn hub routes
+  param path id integer required
+  param query limit integer
+  param query offset integer
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].name string
+    data[].hub_id integer
+    data[].ip string
+    data[].netmask string
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+GET /vpn/quick-hubs/{id}/users/config  (createQuickVPNHubsCustomUsers)
+  tags vpn users
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+GET /wanplex/devices  (wanplexDevicesGet)
+  tags wanplex
+  param query company_id string
+  param query device_resync_needed string [true|false]
+  param query device_state string [enabled|disabled|revoked|not-synced]
+  param query device_status string [connected|disconnected]
+  param query device_type string [device]
+  param query fields string
+  param query fields_only boolean
+  param query hub_id string
+  param query licensed string [true|false]
+  param query limit integer
+  param query offset integer
+  param query prioritize_parent_connection string [true|false]
+  param query q string
+  param query sort string [device_id|-device_id]
+  param query status string
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].hub_id integer
+    data[].name string
+    data[].model string
+    data[].status integer
+    data[].device_type string [device]
+    data[].device_id integer
+    data[].device_state string [enabled|disabled|revoked|not-synced]
+    data[].connection_status string [connected|disconnected]
+    data[].device_resync_needed boolean
+    data[].prioritize_parent_connection boolean
+    data[].dns_list array of string nullable
+    data[].connection_start string nullable
+    data[].session_rx_bytes integer (int64) nullable
+    data[].session_tx_bytes integer (int64) nullable
+    data[].current_hub_id integer nullable
+    data[].connection_interfaces array of string nullable
+    data[].management_credit_type string nullable
+    data[].management_credit_type_name string nullable
+    data[].management_credit_type_id integer nullable
+    data[].credit_expire_date string nullable
+    data[].auto_extend_credit integer nullable [1|0]
+    data[].device_serial string
+    data[].licensed boolean
+    data[].bonding_credit_type_id integer nullable
+    data[].bonding_credit_type_name string nullable
+    data[].bonding_credit_type_type string nullable
+    data[].bonding_credit_activated_at string nullable
+    data[].bonding_credit_expires_at string nullable
+    data[].bonding_credit_auto_extend boolean nullable
+    data[].created_at string
+    data[].updated_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+PUT /wanplex/devices  (wanplexDevicesUpdate)
+  tags wanplex
+  body application/json
+    data array of object required
+    data[].device_id integer required
+    data[].endpoints array of object required
+    data[].endpoints[].id integer required
+    data[].endpoints[].name string required
+    data[].endpoints[].weight integer required
+    data[].endpoints[].type string required
+  answer 201 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+DELETE /wanplex/devices  (wanplexDevicesRemove)
+  tags wanplex
+  body application/json
+    device_id array of integer required
+  answer 201 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+PUT /wanplex/devices/dns  (wanplexDevicesDns)
+  tags wanplex
+  body application/json
+    data array of object required
+    data[].device_id integer required
+    data[].dns_list array of string nullable required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+PUT /wanplex/devices/failback  (wanplexDevicesFailback)
+  tags wanplex
+  body application/json
+    device_id array of integer required
+    prioritize_parent_connection boolean required
+    reason string
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+GET /wanplex/devices/interfaces  (wanplexDeviceInterfacesGet)
+  tags wanplex
+  param query device_id string required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+GET /wanplex/devices/interfaces/assigned  (wanplexDeviceAssignedInterfacesGet)
+  tags wanplex
+  param query device_id string
+  param query fields string
+  param query fields_only boolean
+  param query hub_id string
+  param query limit integer
+  param query offset integer
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].interface_id integer
+    data[].company_id integer
+    data[].bonding_device_id integer
+    data[].device_id integer
+    data[].hub_id integer
+    data[].interface_name string
+    data[].interface_visual_name string nullable
+    data[].interface_type string
+    data[].interface_priority integer
+    data[].created_at string
+    data[].updated_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+PUT /wanplex/devices/license  (wanplexDevicesLicense)
+  tags wanplex
+  body application/json
+    device_id array of integer required
+    license_type_id integer
+    license_auto_extend boolean
+    company_id integer
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+POST /wanplex/devices/move  (wanplexDevicesMove)
+  tags wanplex
+  body application/json
+    data array of object required
+    data[].device_id integer required
+    data[].hub_id integer required
+    data[].target_hub_id integer required
+    data[].reason string
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+POST /wanplex/devices/resync  (wanplexDevicesResync)
+  tags wanplex
+  body application/json
+    device_id array of integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+PUT /wanplex/devices/{state}  (wanplexDevicesSwitchState)
+  tags wanplex
+  param path state string [enable|disable] required
+  body application/json
+    device_id array of integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+GET /wanplex/hubs  (wanplexHubsGet)
+  tags wanplex
+  param query company_id string
+  param query fields string
+  param query fields_only boolean
+  param query hub_state string [enabled|disabled|revoked]
+  param query hub_status string [connected|disconnected]
+  param query id string
+  param query limit integer
+  param query offset integer
+  param query pair_state string [unpaired|paired]
+  param query parent_id string
+  param query q string
+  param query server_id string
+  param query sort string [created_at|-created_at]
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].company_id integer
+    data[].company_name string
+    data[].ip_address string nullable
+    data[].port string nullable
+    data[].hub_name string
+    data[].hub_description string nullable
+    data[].parent_id integer nullable
+    data[].parent_hub_name string nullable
+    data[].parent_hub_description string nullable
+    data[].pair_state string [unpaired|paired]
+    data[].hub_state string [enabled|disabled|revoked]
+    data[].hub_status string [connected|disconnected]
+    data[].last_connection_at string nullable
+    data[].rx_bytes integer (int64) nullable
+    data[].tx_bytes integer (int64) nullable
+    data[].created_at string
+    data[].updated_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+POST /wanplex/hubs  (wanplexHubCreate)
+  tags wanplex
+  body application/json
+    hub_name string required
+    hub_description string
+    company_id integer required
+    ip_address string (ip)
+    port integer
+    host_pinned boolean
+    parent_id integer nullable
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+GET /wanplex/hubs/connection-logs  (wanplexConnectionLogsGet)
+  tags wanplex
+  param query fields string
+  param query fields_only boolean
+  param query limit integer
+  param query object_id string
+  param query object_type string
+  param query offset integer
+  param query sort string [created_at|-created_at]
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].reason string nullable
+    data[].message string nullable
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json
+  answer 403 application/json
+GET /wanplex/hubs/files/{id}/download  (wanplexServerFileDownload)
+  tags wanplex
+  param path id integer required
+  answer 200 application/gzip
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+POST /wanplex/hubs/{hub_id}/devices  (wanplexDevicesAdd)
+  tags wanplex
+  param path hub_id integer required
+  body application/json
+    data array of object required
+    data[].device_id integer required
+    data[].prioritize_parent_connection boolean
+    data[].dns_list array of string nullable
+    data[].endpoints array of object required
+    data[].endpoints[].id integer required
+    data[].endpoints[].name string required
+    data[].endpoints[].weight integer required
+    data[].endpoints[].type string required
+  answer 201 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+PUT /wanplex/hubs/{id}  (wanplexHubEdit)
+  tags wanplex
+  param path id integer required
+  body application/json
+    hub_name string
+    hub_description string nullable
+    ip_address string (ip)
+    port integer
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+DELETE /wanplex/hubs/{id}  (wanplexHubDelete)
+  tags wanplex
+  param path id integer required
+  body application/json
+    delete_tree boolean
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+GET /wanplex/hubs/{id}/download  (wanplexHubDownloadRequest)
+  tags wanplex
+  param path id integer required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+PUT /wanplex/hubs/{id}/{state}  (wanplexHubSwitchState)
+  tags wanplex
+  param path id integer required
+  param path state string [enable|disable] required
+  answer 200 application/json
+    success boolean
+    meta object
+    meta.channel string
+  answer 401 application/json
+  answer 403 application/json
+  answer 422 application/json
+GET /wireless  (wirelessGetAll)
+  tags wireless
+  param query limit integer
+  param query offset integer
+  param query q string
+  param query wireless_id integer required
+  answer 200 application/json
+    success boolean
+    data array of object
+    data[].id integer
+    data[].name string
+    data[].model string
+    data[].description string
+    data[].firmware string
+    data[].received string
+    data[].status string
+    data[].sent string
+    data[].clients_count string
+    data[].created_at string
+    meta object
+    meta.total integer
+  answer 401 application/json

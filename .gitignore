@@ -1,0 +1,19 @@
+# Binaries and build output
+/go-teltonika
+*.exe
+*.test
+*.out
+/dist/
+
+# Teltonika's API specifications are fetched here, never committed: they carry no license.
+/.cache/
+
+# Local secrets
+.env
+*.token
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+/gen
