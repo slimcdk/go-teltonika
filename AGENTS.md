@@ -23,7 +23,10 @@ know belongs in the godoc of the exported identifier, not only in README.md.
 - `internal/transport`: request bodies, the response envelope, Retry-After and backoff.
 - `internal/lenient`: JSON decoding that forgives the API's type mismatches.
 - `spec.lock` records the OpenAPI document the code was generated from; `docs.lock`
-  records the developer pages the client follows, by the hash of their text.
+  records the developer pages the client follows, by the hash of their text;
+  `device-docs.lock` records the newest device API document of each firmware line
+  (`go run ./internal/gen -device-docs device-docs.lock`). When it changes, check that
+  every endpoint the package device uses is still in the new document.
 
 ## Teltonika's documents
 

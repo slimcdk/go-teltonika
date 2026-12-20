@@ -1,8 +1,8 @@
 name: Upstream API
 
-# Every day: fetch Teltonika's RMS API document and the developer pages the client
-# follows, regenerate the client, and open or update a pull request when anything
-# changed. The repository records the document by its hash and the pages by the hash of
+# Every day: fetch Teltonika's RMS API document, the developer pages the client follows
+# and the index of device API documents, regenerate the client, and open or update a pull
+# request when anything changed. The repository records the document by its hash and the pages by the hash of
 # their text; neither is copied into it.
 on:
   schedule:
@@ -30,10 +30,11 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: Fetch the document and pages, regenerate
+      - name: Fetch the documents and pages, regenerate
         run: |
           go run ./internal/gen -fetch
           go run ./internal/gen -docs docs.lock
+          go run ./internal/gen -device-docs device-docs.lock
 
       - name: Build and test the regenerated client
         id: build
@@ -54,7 +55,7 @@ jobs:
           fi
           branch=upstream/rms-api
           {
-            echo "Teltonika changed the RMS API's OpenAPI document or the developer pages the client follows."
+            echo "Teltonika changed the RMS API's OpenAPI document, the developer pages the client follows, or the device API documents."
             echo
             echo "Build and tests of the regenerated client: **${BUILD}**."
             echo
@@ -66,6 +67,14 @@ jobs:
               echo "These developer pages changed; read them before merging:"
               git diff -U0 -- docs.lock | grep '^-.*"url"' | sed 's/.*"url": "\(.*\)".*/- \1/' || true
               git diff -U0 -- docs.lock | grep '^+.*"url"' | sed 's/.*"url": "\(.*\)".*/- \1/' || true
+            fi
+            if ! git diff --quiet -- device-docs.lock; then
+              echo
+              echo "Teltonika published a new device API document; check the package device against it:"
+              echo
+              echo '```diff'
+              git diff -U0 -- device-docs.lock | grep -E '^[-+] ' || true
+              echo '```'
             fi
             if ! git diff --quiet -- api-surface.txt; then
               echo

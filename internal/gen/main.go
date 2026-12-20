@@ -10,7 +10,8 @@
 // -fetch downloads the document to .cache/ and records its address, size and SHA-256
 // in spec.lock; a plain run checks the cached document against spec.lock, so the
 // generated code always matches the recorded document. -docs docs.lock records the
-// developer pages the client follows, by the SHA-256 of their text.
+// developer pages the client follows, by the SHA-256 of their text, and -device-docs
+// device-docs.lock the newest device API document of each firmware line.
 package main
 
 import (
@@ -51,8 +52,16 @@ func main() {
 		table   = flag.Bool("table", false, "print the operation table instead of generating")
 		surface = flag.String("surface", "api-surface.txt", "path of the API surface listing (empty to skip)")
 		docs    = flag.String("docs", "", "update this lock file of the developer pages' text, and do nothing else")
+		devDocs = flag.String("device-docs", "", "update this lock file of the newest device API documents, and do nothing else")
 	)
 	flag.Parse()
+	if *devDocs != "" {
+		if err := updateDeviceDocs(*devDocs); err != nil {
+			fmt.Fprintln(os.Stderr, "gen:", err)
+			os.Exit(1)
+		}
+		return
+	}
 	if *docs != "" {
 		if err := updateDocs(*docs); err != nil {
 			fmt.Fprintln(os.Stderr, "gen:", err)

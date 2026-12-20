@@ -157,9 +157,11 @@ token.
 
 ## A device's own API
 
-The `device` package talks to the local web API of a device that runs RutOS 7 or later,
-at `https://<device>/api`, without RMS: on the bench, at installation, or where RMS is not
-used.
+The `device` package talks to the local web API of a device at `https://<device>/api`,
+without RMS: on the bench, at installation, or where RMS is not used. It works with
+routers, gateways and access points on RutOS 7 and with the TSW and SWM switches; every
+endpoint it uses is in Teltonika's documents of RutOS 7.24.12 and 7.27.1 and of the
+switches' firmware 1.11.3.
 
 ```go
 import "github.com/slimcdk/go-teltonika-rms/device"
@@ -227,8 +229,10 @@ it is not part of this repository: `go run ./internal/gen -fetch` downloads it, 
 [`spec.lock`](spec.lock) records which version the code was generated from.
 [`api-surface.txt`](api-surface.txt) lists its operations, parameters and fields.
 
-A daily workflow fetches the document and the developer pages, regenerates the client, and
-opens a pull request when anything changed.
+A daily workflow fetches the document, the developer pages and the index of device API
+documents, regenerates the client, and opens a pull request when anything changed:
+[`docs.lock`](docs.lock) records the pages by the hash of their text, and
+[`device-docs.lock`](device-docs.lock) the newest device API document of each firmware line.
 
 ## Tests
 
