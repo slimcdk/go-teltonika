@@ -55,7 +55,7 @@ URL, such as /devices/1234567. -d takes a JSON body, or @file to read one.`,
 			if data != "" {
 				b := []byte(data)
 				if name, ok := strings.CutPrefix(data, "@"); ok {
-					if b, err = os.ReadFile(name); err != nil {
+					if b, err = os.ReadFile(name); err != nil { //nolint:gosec // the user names the file to send
 						return err
 					}
 				}
