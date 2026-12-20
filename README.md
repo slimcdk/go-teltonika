@@ -58,7 +58,8 @@ func main() {
 ```
 
 Every method takes a context first and request options last. Optional query parameters
-come in a params struct, where `nil` means none.
+come in a params struct, where `nil` means none. Fields with a fixed set of values have
+constants, such as `rms.DevicesListParamsStatusOnline` or `rms.NewTaskGroupTaskTypeCommand`.
 
 ## Services
 

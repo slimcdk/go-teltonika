@@ -92,7 +92,8 @@ type Field struct {
 	Tag      string
 	Doc      string
 	Required bool
-	Kind     string // params and multipart: how to encode
+	Kind     string   // params and multipart: how to encode
+	Enum     []string // allowed text values, for constants
 }
 
 // Builder turns a document into the model, following an API's naming configuration.
@@ -307,7 +308,7 @@ func (b *Builder) paramsType(name string, ps []*Parameter) *TypeDef {
 		if s == nil {
 			s = &Schema{Type: "string"}
 		}
-		f := &Field{Name: exported(p.Name), JSON: p.Name, Doc: enumDoc(s)}
+		f := &Field{Name: exported(p.Name), JSON: p.Name, Doc: enumDoc(s), Enum: enumStrings(s)}
 		if rest, ok := strings.CutPrefix(p.Name, "ne:"); ok {
 			f.Name = "Not" + exported(rest)
 		}
@@ -350,7 +351,7 @@ func (b *Builder) requestBody(m *Method, key string, op *Operation) error {
 		s := b.doc.flatten(mt.Schema)
 		for _, name := range s.orderedProperties() {
 			ps := b.doc.flatten(s.Properties[name])
-			f := &Field{Name: exported(name), JSON: name, Required: s.isRequired(name), Doc: enumDoc(ps)}
+			f := &Field{Name: exported(name), JSON: name, Required: s.isRequired(name), Doc: enumDoc(ps), Enum: enumStrings(ps)}
 			switch {
 			case ps.Type == "string" && ps.FormatString() == "binary":
 				f.Type, f.Kind = "io.Reader", "file"
@@ -435,7 +436,7 @@ func (b *Builder) structType(s *Schema, name string, request bool, entry string)
 		} else {
 			t = b.goType(ps, childName, request, req)
 		}
-		f := &Field{Name: exported(pname), JSON: pname, Type: t, Required: req, Doc: enumDoc(ps)}
+		f := &Field{Name: exported(pname), JSON: pname, Type: t, Required: req, Doc: enumDoc(ps), Enum: enumStrings(ps)}
 		if request && !req {
 			switch {
 			case strings.HasPrefix(t, "[]") || strings.HasPrefix(t, "map[") || t == "json.RawMessage":
@@ -723,5 +724,26 @@ func unwrapped(s *Schema) *Schema {
 		return nil
 	}
 	out.Required = s.Required
+	return out
+}
+
+// enumStrings returns the allowed values of a text schema, or of the entries of a list
+// of text.
+func enumStrings(s *Schema) []string {
+	if s == nil {
+		return nil
+	}
+	if s.Type == "array" && s.Items != nil {
+		s = s.Items
+	}
+	if s.Type != "string" {
+		return nil
+	}
+	var out []string
+	for _, v := range s.Enum {
+		if t, ok := v.(string); ok && t != "" {
+			out = append(out, t)
+		}
+	}
 	return out
 }

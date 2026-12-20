@@ -449,6 +449,9 @@ func typesFile(api *API) string {
 		default:
 			structType(&b, t)
 		}
+		if t.Request || t.Kind != "struct" {
+			enumConsts(&b, t)
+		}
 	}
 	return file(b.String())
 }
@@ -557,3 +560,28 @@ func multipartType(b *strings.Builder, t *TypeDef) {
 }
 
 var _ = bytes.MinRead
+
+// enumConsts writes constants for the allowed values of a request type's text fields,
+// named after the type, the field and the value.
+func enumConsts(b *strings.Builder, t *TypeDef) {
+	for _, f := range t.Fields {
+		if len(f.Enum) == 0 {
+			continue
+		}
+		base := strings.TrimPrefix(strings.TrimPrefix(f.Type, "*"), "[]")
+		if base != "string" {
+			continue
+		}
+		seen := map[string]bool{}
+		var lines []string
+		for _, v := range f.Enum {
+			name := t.Name + f.Name + exported(v)
+			if seen[name] {
+				continue
+			}
+			seen[name] = true
+			lines = append(lines, fmt.Sprintf("\t%s = %q", name, v))
+		}
+		fmt.Fprintf(b, "\n// Values of %s.%s.\nconst (\n%s\n)\n", t.Name, f.Name, strings.Join(lines, "\n"))
+	}
+}

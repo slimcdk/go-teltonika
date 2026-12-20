@@ -13,6 +13,7 @@ All notable changes to this module are recorded here. The format follows
 - Background jobs (`Job`, `Job.Wait`, `StatusReport`) that follow RMS's status channels,
   which RMS serves from its own host.
 - Lists as pages (`Page`) and as iterators over every page.
+- Constants for the allowed values of request and parameter fields.
 - `Error` with `errors.Is` support, retries for 429 and, for GET, PUT and DELETE, for
   502, 503, 504 and failed connections, and the request quota (`Client.RateLimit`).
 - Decoding that accepts the JSON types RMS actually sends where its document says

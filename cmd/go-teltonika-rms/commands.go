@@ -217,7 +217,7 @@ to RMS. Put a command that has options of its own after --, or quote it.`,
 			if err != nil {
 				return err
 			}
-			job, err := c.Devices.ExecuteAction(cmd.Context(), &rms.DevicesExecuteActionRequest{Action: "reboot", DeviceID: ids})
+			job, err := c.Devices.ExecuteAction(cmd.Context(), &rms.DevicesExecuteActionRequest{Action: rms.DevicesExecuteActionRequestActionReboot, DeviceID: ids})
 			if err != nil {
 				return err
 			}
@@ -392,7 +392,7 @@ func filesCmd(a *app) *cobra.Command {
 			return a.print(map[string]int64{"id": id})
 		},
 	}
-	upload.Flags().StringVar(&up.Type, "type", "device_task_manager_file", "config, firmware or device_task_manager_file")
+	upload.Flags().StringVar(&up.Type, "type", rms.FileUploadTypeDeviceTaskManagerFile, "config, firmware or device_task_manager_file")
 	upload.Flags().StringVar(&up.Description, "description", "", "description shown in RMS")
 	upload.Flags().Int64Var(&up.CompanyID, "company", 0, "company to store it for (default: the token's)")
 

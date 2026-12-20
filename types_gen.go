@@ -175,6 +175,13 @@ type AlertsCreateConfigurationsRequestData struct {
 	Radius    *float64 `json:"radius,omitempty"`
 }
 
+// Values of AlertsCreateConfigurationsRequestData.Period.
+const (
+	AlertsCreateConfigurationsRequestDataPeriodDay   = "day"
+	AlertsCreateConfigurationsRequestDataPeriodWeek  = "week"
+	AlertsCreateConfigurationsRequestDataPeriodMonth = "month"
+)
+
 // AlertsDeviceConfigurationsParams holds optional query parameters. Zero values are not sent.
 type AlertsDeviceConfigurationsParams struct {
 	// Sent as "id".
@@ -565,12 +572,28 @@ type AutomationsCreateRequestConditionsBody struct {
 	Conditions []AutomationsCreateRequestConditionsBodyCondition  `json:"conditions,omitzero"`
 }
 
+// Values of AutomationsCreateRequestConditionsBody.Type.
+const (
+	AutomationsCreateRequestConditionsBodyTypeIf = "if"
+)
+
 // AutomationsCreateRequestConditionsBodyAction is a request body, or part of one, of the RMS API.
 type AutomationsCreateRequestConditionsBodyAction struct {
 	// One of: SendEmail, ExportBackup, ExportTroubleshoot, ExportEventsLog, Reboot, TaskManagerAction, SendNotification.
 	Name    *string         `json:"name,omitempty"`
 	Options json.RawMessage `json:"options,omitzero"`
 }
+
+// Values of AutomationsCreateRequestConditionsBodyAction.Name.
+const (
+	AutomationsCreateRequestConditionsBodyActionNameSendEmail          = "SendEmail"
+	AutomationsCreateRequestConditionsBodyActionNameExportBackup       = "ExportBackup"
+	AutomationsCreateRequestConditionsBodyActionNameExportTroubleshoot = "ExportTroubleshoot"
+	AutomationsCreateRequestConditionsBodyActionNameExportEventsLog    = "ExportEventsLog"
+	AutomationsCreateRequestConditionsBodyActionNameReboot             = "Reboot"
+	AutomationsCreateRequestConditionsBodyActionNameTaskManagerAction  = "TaskManagerAction"
+	AutomationsCreateRequestConditionsBodyActionNameSendNotification   = "SendNotification"
+)
 
 // AutomationsCreateRequestConditionsBodyCondition is a request body, or part of one, of the RMS API.
 type AutomationsCreateRequestConditionsBodyCondition struct {
@@ -581,12 +604,29 @@ type AutomationsCreateRequestConditionsBodyCondition struct {
 	Conditions []AutomationsCreateRequestConditionsBodyConditionCondition  `json:"conditions,omitzero"`
 }
 
+// Values of AutomationsCreateRequestConditionsBodyCondition.Type.
+const (
+	AutomationsCreateRequestConditionsBodyConditionTypeIf   = "if"
+	AutomationsCreateRequestConditionsBodyConditionTypeElse = "else"
+)
+
 // AutomationsCreateRequestConditionsBodyConditionAction is a request body, or part of one, of the RMS API.
 type AutomationsCreateRequestConditionsBodyConditionAction struct {
 	// One of: SendEmail, ExportBackup, ExportTroubleshoot, ExportEventsLog, Reboot, TaskManagerAction, SendNotification.
 	Name    *string         `json:"name,omitempty"`
 	Options json.RawMessage `json:"options,omitzero"`
 }
+
+// Values of AutomationsCreateRequestConditionsBodyConditionAction.Name.
+const (
+	AutomationsCreateRequestConditionsBodyConditionActionNameSendEmail          = "SendEmail"
+	AutomationsCreateRequestConditionsBodyConditionActionNameExportBackup       = "ExportBackup"
+	AutomationsCreateRequestConditionsBodyConditionActionNameExportTroubleshoot = "ExportTroubleshoot"
+	AutomationsCreateRequestConditionsBodyConditionActionNameExportEventsLog    = "ExportEventsLog"
+	AutomationsCreateRequestConditionsBodyConditionActionNameReboot             = "Reboot"
+	AutomationsCreateRequestConditionsBodyConditionActionNameTaskManagerAction  = "TaskManagerAction"
+	AutomationsCreateRequestConditionsBodyConditionActionNameSendNotification   = "SendNotification"
+)
 
 // AutomationsCreateRequestConditionsBodyConditionCondition is a request body, or part of one, of the RMS API.
 type AutomationsCreateRequestConditionsBodyConditionCondition struct {
@@ -596,12 +636,29 @@ type AutomationsCreateRequestConditionsBodyConditionCondition struct {
 	Actions    []AutomationsCreateRequestConditionsBodyConditionConditionAction     `json:"actions,omitzero"`
 }
 
+// Values of AutomationsCreateRequestConditionsBodyConditionCondition.Type.
+const (
+	AutomationsCreateRequestConditionsBodyConditionConditionTypeIf   = "if"
+	AutomationsCreateRequestConditionsBodyConditionConditionTypeElse = "else"
+)
+
 // AutomationsCreateRequestConditionsBodyConditionConditionAction is a request body, or part of one, of the RMS API.
 type AutomationsCreateRequestConditionsBodyConditionConditionAction struct {
 	// One of: SendEmail, ExportBackup, ExportTroubleshoot, ExportEventsLog, Reboot, TaskManagerAction, SendNotification.
 	Name    *string         `json:"name,omitempty"`
 	Options json.RawMessage `json:"options,omitzero"`
 }
+
+// Values of AutomationsCreateRequestConditionsBodyConditionConditionAction.Name.
+const (
+	AutomationsCreateRequestConditionsBodyConditionConditionActionNameSendEmail          = "SendEmail"
+	AutomationsCreateRequestConditionsBodyConditionConditionActionNameExportBackup       = "ExportBackup"
+	AutomationsCreateRequestConditionsBodyConditionConditionActionNameExportTroubleshoot = "ExportTroubleshoot"
+	AutomationsCreateRequestConditionsBodyConditionConditionActionNameExportEventsLog    = "ExportEventsLog"
+	AutomationsCreateRequestConditionsBodyConditionConditionActionNameReboot             = "Reboot"
+	AutomationsCreateRequestConditionsBodyConditionConditionActionNameTaskManagerAction  = "TaskManagerAction"
+	AutomationsCreateRequestConditionsBodyConditionConditionActionNameSendNotification   = "SendNotification"
+)
 
 // AutomationsCreateRequestConditionsBodyConditionConditionExpression is a request body, or part of one, of the RMS API.
 type AutomationsCreateRequestConditionsBodyConditionConditionExpression struct {
@@ -936,12 +993,28 @@ type AutomationsUpdateRequestConditionsBody struct {
 	Conditions []AutomationsUpdateRequestConditionsBodyCondition  `json:"conditions,omitzero"`
 }
 
+// Values of AutomationsUpdateRequestConditionsBody.Type.
+const (
+	AutomationsUpdateRequestConditionsBodyTypeIf = "if"
+)
+
 // AutomationsUpdateRequestConditionsBodyAction is a request body, or part of one, of the RMS API.
 type AutomationsUpdateRequestConditionsBodyAction struct {
 	// One of: SendEmail, ExportBackup, ExportTroubleshoot, ExportEventsLog, Reboot, TaskManagerAction, SendNotification.
 	Name    *string         `json:"name,omitempty"`
 	Options json.RawMessage `json:"options,omitzero"`
 }
+
+// Values of AutomationsUpdateRequestConditionsBodyAction.Name.
+const (
+	AutomationsUpdateRequestConditionsBodyActionNameSendEmail          = "SendEmail"
+	AutomationsUpdateRequestConditionsBodyActionNameExportBackup       = "ExportBackup"
+	AutomationsUpdateRequestConditionsBodyActionNameExportTroubleshoot = "ExportTroubleshoot"
+	AutomationsUpdateRequestConditionsBodyActionNameExportEventsLog    = "ExportEventsLog"
+	AutomationsUpdateRequestConditionsBodyActionNameReboot             = "Reboot"
+	AutomationsUpdateRequestConditionsBodyActionNameTaskManagerAction  = "TaskManagerAction"
+	AutomationsUpdateRequestConditionsBodyActionNameSendNotification   = "SendNotification"
+)
 
 // AutomationsUpdateRequestConditionsBodyCondition is a request body, or part of one, of the RMS API.
 type AutomationsUpdateRequestConditionsBodyCondition struct {
@@ -952,12 +1025,29 @@ type AutomationsUpdateRequestConditionsBodyCondition struct {
 	Conditions []AutomationsUpdateRequestConditionsBodyConditionCondition  `json:"conditions,omitzero"`
 }
 
+// Values of AutomationsUpdateRequestConditionsBodyCondition.Type.
+const (
+	AutomationsUpdateRequestConditionsBodyConditionTypeIf   = "if"
+	AutomationsUpdateRequestConditionsBodyConditionTypeElse = "else"
+)
+
 // AutomationsUpdateRequestConditionsBodyConditionAction is a request body, or part of one, of the RMS API.
 type AutomationsUpdateRequestConditionsBodyConditionAction struct {
 	// One of: SendEmail, ExportBackup, ExportTroubleshoot, ExportEventsLog, Reboot, TaskManagerAction, SendNotification.
 	Name    *string         `json:"name,omitempty"`
 	Options json.RawMessage `json:"options,omitzero"`
 }
+
+// Values of AutomationsUpdateRequestConditionsBodyConditionAction.Name.
+const (
+	AutomationsUpdateRequestConditionsBodyConditionActionNameSendEmail          = "SendEmail"
+	AutomationsUpdateRequestConditionsBodyConditionActionNameExportBackup       = "ExportBackup"
+	AutomationsUpdateRequestConditionsBodyConditionActionNameExportTroubleshoot = "ExportTroubleshoot"
+	AutomationsUpdateRequestConditionsBodyConditionActionNameExportEventsLog    = "ExportEventsLog"
+	AutomationsUpdateRequestConditionsBodyConditionActionNameReboot             = "Reboot"
+	AutomationsUpdateRequestConditionsBodyConditionActionNameTaskManagerAction  = "TaskManagerAction"
+	AutomationsUpdateRequestConditionsBodyConditionActionNameSendNotification   = "SendNotification"
+)
 
 // AutomationsUpdateRequestConditionsBodyConditionCondition is a request body, or part of one, of the RMS API.
 type AutomationsUpdateRequestConditionsBodyConditionCondition struct {
@@ -967,12 +1057,29 @@ type AutomationsUpdateRequestConditionsBodyConditionCondition struct {
 	Actions    []AutomationsUpdateRequestConditionsBodyConditionConditionAction     `json:"actions,omitzero"`
 }
 
+// Values of AutomationsUpdateRequestConditionsBodyConditionCondition.Type.
+const (
+	AutomationsUpdateRequestConditionsBodyConditionConditionTypeIf   = "if"
+	AutomationsUpdateRequestConditionsBodyConditionConditionTypeElse = "else"
+)
+
 // AutomationsUpdateRequestConditionsBodyConditionConditionAction is a request body, or part of one, of the RMS API.
 type AutomationsUpdateRequestConditionsBodyConditionConditionAction struct {
 	// One of: SendEmail, ExportBackup, ExportTroubleshoot, ExportEventsLog, Reboot, TaskManagerAction, SendNotification.
 	Name    *string         `json:"name,omitempty"`
 	Options json.RawMessage `json:"options,omitzero"`
 }
+
+// Values of AutomationsUpdateRequestConditionsBodyConditionConditionAction.Name.
+const (
+	AutomationsUpdateRequestConditionsBodyConditionConditionActionNameSendEmail          = "SendEmail"
+	AutomationsUpdateRequestConditionsBodyConditionConditionActionNameExportBackup       = "ExportBackup"
+	AutomationsUpdateRequestConditionsBodyConditionConditionActionNameExportTroubleshoot = "ExportTroubleshoot"
+	AutomationsUpdateRequestConditionsBodyConditionConditionActionNameExportEventsLog    = "ExportEventsLog"
+	AutomationsUpdateRequestConditionsBodyConditionConditionActionNameReboot             = "Reboot"
+	AutomationsUpdateRequestConditionsBodyConditionConditionActionNameTaskManagerAction  = "TaskManagerAction"
+	AutomationsUpdateRequestConditionsBodyConditionConditionActionNameSendNotification   = "SendNotification"
+)
 
 // AutomationsUpdateRequestConditionsBodyConditionConditionExpression is a request body, or part of one, of the RMS API.
 type AutomationsUpdateRequestConditionsBodyConditionConditionExpression struct {
@@ -1108,6 +1215,14 @@ func (p *CompaniesListParams) values() url.Values {
 	}
 	return q
 }
+
+// Values of CompaniesListParams.Sort.
+const (
+	CompaniesListParamsSortParentID    = "parent_id"
+	CompaniesListParamsSortCratedAt    = "crated_at"
+	CompaniesListParamsSortCompanyName = "company_name"
+	CompaniesListParamsSortDeviceCount = "device_count"
+)
 
 // CompaniesMoveRequest is a request body, or part of one, of the RMS API.
 type CompaniesMoveRequest struct {
@@ -1440,6 +1555,49 @@ type CreditsCreateCodeRequest struct {
 	// One of: credit, management_6m, management_1y, management_3y, management_5y, management_10y, data_150GB_10y, management_12m_warranty_12m_a, management_12m_warranty_12m_b, management_12m_warranty_12m_c, management_12m_warranty_12m_d, management_12m_warranty_12m_e, management_12m_warranty_12m_f, management_12m_warranty_12m_g, management_12m_warranty_12m_h, management_3y_warranty_1y_a, management_3y_warranty_1y_b, management_3y_warranty_1y_c, management_3y_warranty_1y_d, management_3y_warranty_1y_e, management_3y_warranty_1y_f, management_3y_warranty_1y_g, management_3y_warranty_1y_h, management_3y_warranty_3y_a, management_3y_warranty_3y_b, management_3y_warranty_3y_c, management_3y_warranty_3y_d, management_3y_warranty_3y_e, management_3y_warranty_3y_f, management_3y_warranty_3y_g, management_3y_warranty_3y_h, management_5y_warranty_3y_a, management_5y_warranty_3y_b, management_5y_warranty_3y_c, management_5y_warranty_3y_d, management_5y_warranty_3y_e, management_5y_warranty_3y_f, management_5y_warranty_3y_g, management_5y_warranty_3y_h.
 	CreditTypeName string `json:"credit_type_name"`
 }
+
+// Values of CreditsCreateCodeRequest.CreditTypeName.
+const (
+	CreditsCreateCodeRequestCreditTypeNameCredit                    = "credit"
+	CreditsCreateCodeRequestCreditTypeNameManagement6m              = "management_6m"
+	CreditsCreateCodeRequestCreditTypeNameManagement1y              = "management_1y"
+	CreditsCreateCodeRequestCreditTypeNameManagement3y              = "management_3y"
+	CreditsCreateCodeRequestCreditTypeNameManagement5y              = "management_5y"
+	CreditsCreateCodeRequestCreditTypeNameManagement10y             = "management_10y"
+	CreditsCreateCodeRequestCreditTypeNameData150Gb10y              = "data_150GB_10y"
+	CreditsCreateCodeRequestCreditTypeNameManagement12mWarranty12mA = "management_12m_warranty_12m_a"
+	CreditsCreateCodeRequestCreditTypeNameManagement12mWarranty12mB = "management_12m_warranty_12m_b"
+	CreditsCreateCodeRequestCreditTypeNameManagement12mWarranty12mC = "management_12m_warranty_12m_c"
+	CreditsCreateCodeRequestCreditTypeNameManagement12mWarranty12mD = "management_12m_warranty_12m_d"
+	CreditsCreateCodeRequestCreditTypeNameManagement12mWarranty12mE = "management_12m_warranty_12m_e"
+	CreditsCreateCodeRequestCreditTypeNameManagement12mWarranty12mF = "management_12m_warranty_12m_f"
+	CreditsCreateCodeRequestCreditTypeNameManagement12mWarranty12mG = "management_12m_warranty_12m_g"
+	CreditsCreateCodeRequestCreditTypeNameManagement12mWarranty12mH = "management_12m_warranty_12m_h"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty1yA   = "management_3y_warranty_1y_a"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty1yB   = "management_3y_warranty_1y_b"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty1yC   = "management_3y_warranty_1y_c"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty1yD   = "management_3y_warranty_1y_d"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty1yE   = "management_3y_warranty_1y_e"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty1yF   = "management_3y_warranty_1y_f"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty1yG   = "management_3y_warranty_1y_g"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty1yH   = "management_3y_warranty_1y_h"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty3yA   = "management_3y_warranty_3y_a"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty3yB   = "management_3y_warranty_3y_b"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty3yC   = "management_3y_warranty_3y_c"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty3yD   = "management_3y_warranty_3y_d"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty3yE   = "management_3y_warranty_3y_e"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty3yF   = "management_3y_warranty_3y_f"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty3yG   = "management_3y_warranty_3y_g"
+	CreditsCreateCodeRequestCreditTypeNameManagement3yWarranty3yH   = "management_3y_warranty_3y_h"
+	CreditsCreateCodeRequestCreditTypeNameManagement5yWarranty3yA   = "management_5y_warranty_3y_a"
+	CreditsCreateCodeRequestCreditTypeNameManagement5yWarranty3yB   = "management_5y_warranty_3y_b"
+	CreditsCreateCodeRequestCreditTypeNameManagement5yWarranty3yC   = "management_5y_warranty_3y_c"
+	CreditsCreateCodeRequestCreditTypeNameManagement5yWarranty3yD   = "management_5y_warranty_3y_d"
+	CreditsCreateCodeRequestCreditTypeNameManagement5yWarranty3yE   = "management_5y_warranty_3y_e"
+	CreditsCreateCodeRequestCreditTypeNameManagement5yWarranty3yF   = "management_5y_warranty_3y_f"
+	CreditsCreateCodeRequestCreditTypeNameManagement5yWarranty3yG   = "management_5y_warranty_3y_g"
+	CreditsCreateCodeRequestCreditTypeNameManagement5yWarranty3yH   = "management_5y_warranty_3y_h"
+)
 
 // CreditsExportExpiringParams holds optional query parameters. Zero values are not sent.
 type CreditsExportExpiringParams struct {
@@ -1948,6 +2106,12 @@ type DataCollectCreateConfigRequest struct {
 	Data                  []DataCollectCreateConfigRequestData `json:"data"`
 }
 
+// Values of DataCollectCreateConfigRequest.APISystem.
+const (
+	DataCollectCreateConfigRequestAPISystemRutos = "rutos"
+	DataCollectCreateConfigRequestAPISystemTswos = "tswos"
+)
+
 // DataCollectCreateConfigRequestData is a request body, or part of one, of the RMS API.
 type DataCollectCreateConfigRequestData struct {
 	URL              string                                              `json:"url"`
@@ -2209,6 +2373,12 @@ type DataCollectUpdateConfigRequest struct {
 	Data                  []DataCollectUpdateConfigRequestData `json:"data"`
 }
 
+// Values of DataCollectUpdateConfigRequest.APISystem.
+const (
+	DataCollectUpdateConfigRequestAPISystemRutos = "rutos"
+	DataCollectUpdateConfigRequestAPISystemTswos = "tswos"
+)
+
 // DataCollectUpdateConfigRequestData is a request body, or part of one, of the RMS API.
 type DataCollectUpdateConfigRequestData struct {
 	URL              *string                                             `json:"url,omitempty"`
@@ -2244,6 +2414,16 @@ type DataCollectUpdateConfigRequestDataVariable struct {
 	Enum        []string                                             `json:"enum,omitzero"`
 }
 
+// Values of DataCollectUpdateConfigRequestDataVariable.Type.
+const (
+	DataCollectUpdateConfigRequestDataVariableTypeString  = "string"
+	DataCollectUpdateConfigRequestDataVariableTypeNumber  = "number"
+	DataCollectUpdateConfigRequestDataVariableTypeInteger = "integer"
+	DataCollectUpdateConfigRequestDataVariableTypeBoolean = "boolean"
+	DataCollectUpdateConfigRequestDataVariableTypeArray   = "array"
+	DataCollectUpdateConfigRequestDataVariableTypeObject  = "object"
+)
+
 // DataCollectUpdateConfigRequestDataVariableTransform is a request body, or part of one, of the RMS API.
 type DataCollectUpdateConfigRequestDataVariableTransform struct {
 	// One of: bash, lua.
@@ -2251,6 +2431,12 @@ type DataCollectUpdateConfigRequestDataVariableTransform struct {
 	EvalVar    *string `json:"eval_var,omitempty"`
 	Expression *string `json:"expression,omitempty"`
 }
+
+// Values of DataCollectUpdateConfigRequestDataVariableTransform.Evaluator.
+const (
+	DataCollectUpdateConfigRequestDataVariableTransformEvaluatorBash = "bash"
+	DataCollectUpdateConfigRequestDataVariableTransformEvaluatorLua  = "lua"
+)
 
 // DataCollectValuesResult is an object of the RMS API.
 type DataCollectValuesResult struct {
@@ -2523,6 +2709,15 @@ type DeviceAccessCreateRemoteAccessRequestData struct {
 	CredentialsRequired *bool   `json:"credentials_required,omitempty"`
 }
 
+// Values of DeviceAccessCreateRemoteAccessRequestData.Protocol.
+const (
+	DeviceAccessCreateRemoteAccessRequestDataProtocolHTTP  = "http"
+	DeviceAccessCreateRemoteAccessRequestDataProtocolHTTPS = "https"
+	DeviceAccessCreateRemoteAccessRequestDataProtocolSSH   = "ssh"
+	DeviceAccessCreateRemoteAccessRequestDataProtocolRdp   = "rdp"
+	DeviceAccessCreateRemoteAccessRequestDataProtocolVnc   = "vnc"
+)
+
 // DeviceAccessDeleteRemoteAccessRequest is a request body, or part of one, of the RMS API.
 type DeviceAccessDeleteRemoteAccessRequest struct {
 	ID []int64 `json:"id"`
@@ -2643,6 +2838,28 @@ func (p *DeviceAccessSessionLogsParams) values() url.Values {
 	return q
 }
 
+// Values of DeviceAccessSessionLogsParams.Active.
+const (
+	DeviceAccessSessionLogsParamsActiveTrue  = "true"
+	DeviceAccessSessionLogsParamsActiveFalse = "false"
+)
+
+// Values of DeviceAccessSessionLogsParams.Type.
+const (
+	DeviceAccessSessionLogsParamsTypeWebUI    = "webui"
+	DeviceAccessSessionLogsParamsTypeLANWebUI = "lan-webui"
+	DeviceAccessSessionLogsParamsTypeCLI      = "cli"
+)
+
+// Values of DeviceAccessSessionLogsParams.Sort.
+const (
+	DeviceAccessSessionLogsParamsSortStartDate   = "start_date"
+	DeviceAccessSessionLogsParamsSortEndDate     = "end_date"
+	DeviceAccessSessionLogsParamsSortCompanyName = "company_name"
+	DeviceAccessSessionLogsParamsSortInputData   = "input_data"
+	DeviceAccessSessionLogsParamsSortOutputData  = "output_data"
+)
+
 // DeviceAccessSessionStatusRequest is a request body, or part of one, of the RMS API.
 type DeviceAccessSessionStatusRequest struct {
 	ID []int64 `json:"id"`
@@ -2672,6 +2889,12 @@ func (p *DeviceAccessSessionsParams) values() url.Values {
 	}
 	return q
 }
+
+// Values of DeviceAccessSessionsParams.Active.
+const (
+	DeviceAccessSessionsParamsActiveTrue  = "true"
+	DeviceAccessSessionsParamsActiveFalse = "false"
+)
 
 // DeviceAccessSessionsResult is an object of the RMS API.
 type DeviceAccessSessionsResult struct {
@@ -2716,6 +2939,15 @@ type DeviceAccessUpdateRemoteAccessRequest struct {
 	CredentialsRequired *bool   `json:"credentials_required,omitempty"`
 	TagID               []int64 `json:"tag_id,omitzero"`
 }
+
+// Values of DeviceAccessUpdateRemoteAccessRequest.Protocol.
+const (
+	DeviceAccessUpdateRemoteAccessRequestProtocolHTTP  = "http"
+	DeviceAccessUpdateRemoteAccessRequestProtocolHTTPS = "https"
+	DeviceAccessUpdateRemoteAccessRequestProtocolSSH   = "ssh"
+	DeviceAccessUpdateRemoteAccessRequestProtocolRdp   = "rdp"
+	DeviceAccessUpdateRemoteAccessRequestProtocolVnc   = "vnc"
+)
 
 // DeviceConfigurationsApplyTemplateRequest is a request body, or part of one, of the RMS API.
 type DeviceConfigurationsApplyTemplateRequest struct {
@@ -2914,6 +3146,12 @@ func (p *DeviceConfigurationsListTemplatesParams) values() url.Values {
 	}
 	return q
 }
+
+// Values of DeviceConfigurationsListTemplatesParams.System.
+const (
+	DeviceConfigurationsListTemplatesParamsSystemRutos = "rutos"
+	DeviceConfigurationsListTemplatesParamsSystemTswos = "tswos"
+)
 
 // DeviceConfigurationsReadValuesRequest is a request body, or part of one, of the RMS API.
 type DeviceConfigurationsReadValuesRequest struct {
@@ -3480,6 +3718,13 @@ type DeviceTasksUpdateGroupRequestTask struct {
 	Data    *DeviceTasksUpdateGroupRequestTaskData `json:"data"`
 }
 
+// Values of DeviceTasksUpdateGroupRequestTask.Type.
+const (
+	DeviceTasksUpdateGroupRequestTaskTypeCommand      = "command"
+	DeviceTasksUpdateGroupRequestTaskTypeUploadFile   = "upload_file"
+	DeviceTasksUpdateGroupRequestTaskTypeDownloadFile = "download_file"
+)
+
 // DeviceTasksUpdateGroupRequestTaskData is a request body, or part of one, of the RMS API.
 type DeviceTasksUpdateGroupRequestTaskData struct {
 	Command         *string `json:"command,omitempty"`
@@ -3559,6 +3804,12 @@ type DeviceUpdatesSetRequestData struct {
 	KeepSettings *bool  `json:"keep_settings,omitempty"`
 }
 
+// Values of DeviceUpdatesSetRequestData.Action.
+const (
+	DeviceUpdatesSetRequestDataActionUploadBackup   = "upload_backup"
+	DeviceUpdatesSetRequestDataActionUpdateFirmware = "update_firmware"
+)
+
 // DeviceVPNStatus is an object of the RMS API.
 type DeviceVPNStatus struct {
 	ID        int64                 `json:"id"`
@@ -3617,6 +3868,15 @@ type DevicesExecuteActionRequest struct {
 	Action   string  `json:"action"`
 	DeviceID []int64 `json:"device_id"`
 }
+
+// Values of DevicesExecuteActionRequest.Action.
+const (
+	DevicesExecuteActionRequestActionDownloadTroubleshoot = "download_troubleshoot"
+	DevicesExecuteActionRequestActionDownloadEventslog    = "download_eventslog"
+	DevicesExecuteActionRequestActionDownloadBackup       = "download_backup"
+	DevicesExecuteActionRequestActionUpdateMetricsData    = "update_metrics_data"
+	DevicesExecuteActionRequestActionReboot               = "reboot"
+)
 
 // DevicesExecuteCommandRequest is a request body, or part of one, of the RMS API.
 type DevicesExecuteCommandRequest struct {
@@ -3754,6 +4014,73 @@ func (p *DevicesExportCSVParams) values() url.Values {
 	return q
 }
 
+// Values of DevicesExportCSVParams.Status.
+const (
+	DevicesExportCSVParamsStatusOnline       = "online"
+	DevicesExportCSVParamsStatusOffline      = "offline"
+	DevicesExportCSVParamsStatusNotActivated = "not_activated"
+)
+
+// Values of DevicesExportCSVParams.Signal.
+const (
+	DevicesExportCSVParamsSignalExcellent = "excellent"
+	DevicesExportCSVParamsSignalAverage   = "average"
+	DevicesExportCSVParamsSignalLow       = "low"
+	DevicesExportCSVParamsSignalNoSignal  = "no_signal"
+)
+
+// Values of DevicesExportCSVParams.NetworkState.
+const (
+	DevicesExportCSVParamsNetworkStateHome    = "home"
+	DevicesExportCSVParamsNetworkStateRoaming = "roaming"
+	DevicesExportCSVParamsNetworkStateUnknown = "unknown"
+)
+
+// Values of DevicesExportCSVParams.ConnectionType.
+const (
+	DevicesExportCSVParamsConnectionTypeN5g     = "5g"
+	DevicesExportCSVParamsConnectionTypeN4g     = "4g"
+	DevicesExportCSVParamsConnectionTypeN3g     = "3g"
+	DevicesExportCSVParamsConnectionTypeN2g     = "2g"
+	DevicesExportCSVParamsConnectionTypeUnknown = "unknown"
+)
+
+// Values of DevicesExportCSVParams.InformationUpdated.
+const (
+	DevicesExportCSVParamsInformationUpdatedNeverBeenUpdated    = "never_been_updated"
+	DevicesExportCSVParamsInformationUpdatedLessThan5MinutesAgo = "less_than_5_minutes_ago"
+	DevicesExportCSVParamsInformationUpdatedMoreThan5MinutesAgo = "more_than_5_minutes_ago"
+	DevicesExportCSVParamsInformationUpdatedMoreThan1HourAgo    = "more_than_1_hour_ago"
+	DevicesExportCSVParamsInformationUpdatedMoreThan1WeekAgo    = "more_than_1_week_ago"
+)
+
+// Values of DevicesExportCSVParams.CreditType.
+const (
+	DevicesExportCSVParamsCreditTypeFree = "free"
+	DevicesExportCSVParamsCreditTypePaid = "paid"
+)
+
+// Values of DevicesExportCSVParams.MonitoringStatus.
+const (
+	DevicesExportCSVParamsMonitoringStatusNotMonitored = "not_monitored"
+	DevicesExportCSVParamsMonitoringStatusMonitored    = "monitored"
+)
+
+// Values of DevicesExportCSVParams.Task.
+const (
+	DevicesExportCSVParamsTaskNoPendingTask        = "no_pending_task"
+	DevicesExportCSVParamsTaskPendingFirmware      = "pending_firmware"
+	DevicesExportCSVParamsTaskPendingConfiguration = "pending_configuration"
+)
+
+// Values of DevicesExportCSVParams.WANState.
+const (
+	DevicesExportCSVParamsWANStateUnknown = "unknown"
+	DevicesExportCSVParamsWANStateMobile  = "mobile"
+	DevicesExportCSVParamsWANStateWiFi    = "wifi"
+	DevicesExportCSVParamsWANStateWired   = "wired"
+)
+
 // DevicesGetParams holds optional query parameters. Zero values are not sent.
 type DevicesGetParams struct {
 	// Sent as "fields".
@@ -3841,6 +4168,34 @@ func (r *DevicesImportRequest) encode() (*transport.Body, error) {
 	}
 	return transport.Multipart(fields, files)
 }
+
+// Values of DevicesImportRequest.Type.
+const (
+	DevicesImportRequestTypeCSV = "csv"
+	DevicesImportRequestTypeXls = "xls"
+)
+
+// Values of DevicesImportRequest.DeviceSeries.
+const (
+	DevicesImportRequestDeviceSeriesRut  = "rut"
+	DevicesImportRequestDeviceSeriesTrb  = "trb"
+	DevicesImportRequestDeviceSeriesTcr  = "tcr"
+	DevicesImportRequestDeviceSeriesTap  = "tap"
+	DevicesImportRequestDeviceSeriesTsw  = "tsw"
+	DevicesImportRequestDeviceSeriesOtd  = "otd"
+	DevicesImportRequestDeviceSeriesDap  = "dap"
+	DevicesImportRequestDeviceSeriesSwm  = "swm"
+	DevicesImportRequestDeviceSeriesAtrm = "atrm"
+	DevicesImportRequestDeviceSeriesCap  = "cap"
+	DevicesImportRequestDeviceSeriesEbg  = "ebg"
+	DevicesImportRequestDeviceSeriesTeg  = "teg"
+)
+
+// Values of DevicesImportRequest.FirmwareFileAlias.
+const (
+	DevicesImportRequestFirmwareFileAliasLatest = "latest"
+	DevicesImportRequestFirmwareFileAliasStable = "stable"
+)
 
 // DevicesInformationHistoryItem is an object of the RMS API.
 type DevicesInformationHistoryItem struct {
@@ -4235,6 +4590,162 @@ func (p *DevicesListParams) values() url.Values {
 	return q
 }
 
+// Values of DevicesListParams.Status.
+const (
+	DevicesListParamsStatusOnline       = "online"
+	DevicesListParamsStatusOffline      = "offline"
+	DevicesListParamsStatusNotActivated = "not_activated"
+)
+
+// Values of DevicesListParams.NotStatus.
+const (
+	DevicesListParamsNotStatusOnline       = "online"
+	DevicesListParamsNotStatusOffline      = "offline"
+	DevicesListParamsNotStatusNotActivated = "not_activated"
+)
+
+// Values of DevicesListParams.Signal.
+const (
+	DevicesListParamsSignalExcellent = "excellent"
+	DevicesListParamsSignalAverage   = "average"
+	DevicesListParamsSignalLow       = "low"
+	DevicesListParamsSignalNoSignal  = "no_signal"
+)
+
+// Values of DevicesListParams.NotSignal.
+const (
+	DevicesListParamsNotSignalExcellent = "excellent"
+	DevicesListParamsNotSignalAverage   = "average"
+	DevicesListParamsNotSignalLow       = "low"
+	DevicesListParamsNotSignalNoSignal  = "no_signal"
+)
+
+// Values of DevicesListParams.Signal2.
+const (
+	DevicesListParamsSignal2Excellent = "excellent"
+	DevicesListParamsSignal2Average   = "average"
+	DevicesListParamsSignal2Low       = "low"
+	DevicesListParamsSignal2NoSignal  = "no_signal"
+)
+
+// Values of DevicesListParams.NotSignal2.
+const (
+	DevicesListParamsNotSignal2Excellent = "excellent"
+	DevicesListParamsNotSignal2Average   = "average"
+	DevicesListParamsNotSignal2Low       = "low"
+	DevicesListParamsNotSignal2NoSignal  = "no_signal"
+)
+
+// Values of DevicesListParams.NetworkState.
+const (
+	DevicesListParamsNetworkStateHome    = "home"
+	DevicesListParamsNetworkStateRoaming = "roaming"
+	DevicesListParamsNetworkStateUnknown = "unknown"
+)
+
+// Values of DevicesListParams.NetworkState2.
+const (
+	DevicesListParamsNetworkState2Home    = "home"
+	DevicesListParamsNetworkState2Roaming = "roaming"
+	DevicesListParamsNetworkState2Unknown = "unknown"
+)
+
+// Values of DevicesListParams.ConnectionType.
+const (
+	DevicesListParamsConnectionTypeN5g     = "5g"
+	DevicesListParamsConnectionTypeN4g     = "4g"
+	DevicesListParamsConnectionTypeN3g     = "3g"
+	DevicesListParamsConnectionTypeN2g     = "2g"
+	DevicesListParamsConnectionTypeUnknown = "unknown"
+)
+
+// Values of DevicesListParams.ConnectionType2.
+const (
+	DevicesListParamsConnectionType2N5g     = "5g"
+	DevicesListParamsConnectionType2N4g     = "4g"
+	DevicesListParamsConnectionType2N3g     = "3g"
+	DevicesListParamsConnectionType2N2g     = "2g"
+	DevicesListParamsConnectionType2Unknown = "unknown"
+)
+
+// Values of DevicesListParams.InformationUpdated.
+const (
+	DevicesListParamsInformationUpdatedNeverBeenUpdated    = "never_been_updated"
+	DevicesListParamsInformationUpdatedLessThan5MinutesAgo = "less_than_5_minutes_ago"
+	DevicesListParamsInformationUpdatedMoreThan5MinutesAgo = "more_than_5_minutes_ago"
+	DevicesListParamsInformationUpdatedMoreThan1HourAgo    = "more_than_1_hour_ago"
+	DevicesListParamsInformationUpdatedMoreThan1WeekAgo    = "more_than_1_week_ago"
+)
+
+// Values of DevicesListParams.MonitoringStatus.
+const (
+	DevicesListParamsMonitoringStatusNotMonitored = "not_monitored"
+	DevicesListParamsMonitoringStatusMonitored    = "monitored"
+)
+
+// Values of DevicesListParams.Task.
+const (
+	DevicesListParamsTaskNoPendingTask        = "no_pending_task"
+	DevicesListParamsTaskPendingFirmware      = "pending_firmware"
+	DevicesListParamsTaskPendingConfiguration = "pending_configuration"
+)
+
+// Values of DevicesListParams.WANState.
+const (
+	DevicesListParamsWANStateUnknown = "unknown"
+	DevicesListParamsWANStateMobile  = "mobile"
+	DevicesListParamsWANStateWiFi    = "wifi"
+	DevicesListParamsWANStateWired   = "wired"
+)
+
+// Values of DevicesListParams.ManagementCreditType.
+const (
+	DevicesListParamsManagementCreditTypeCredit                    = "credit"
+	DevicesListParamsManagementCreditTypeManagement5y              = "management_5y"
+	DevicesListParamsManagementCreditTypeManagement10y             = "management_10y"
+	DevicesListParamsManagementCreditTypeManagement3y              = "management_3y"
+	DevicesListParamsManagementCreditTypeManagement1y              = "management_1y"
+	DevicesListParamsManagementCreditTypeManagement6m              = "management_6m"
+	DevicesListParamsManagementCreditTypeData150Gb10y              = "data_150GB_10y"
+	DevicesListParamsManagementCreditTypeManagement12mWarranty12mA = "management_12m_warranty_12m_a"
+	DevicesListParamsManagementCreditTypeManagement12mWarranty12mB = "management_12m_warranty_12m_b"
+	DevicesListParamsManagementCreditTypeManagement12mWarranty12mC = "management_12m_warranty_12m_c"
+	DevicesListParamsManagementCreditTypeManagement12mWarranty12mD = "management_12m_warranty_12m_d"
+	DevicesListParamsManagementCreditTypeManagement12mWarranty12mE = "management_12m_warranty_12m_e"
+	DevicesListParamsManagementCreditTypeManagement12mWarranty12mF = "management_12m_warranty_12m_f"
+	DevicesListParamsManagementCreditTypeManagement12mWarranty12mG = "management_12m_warranty_12m_g"
+	DevicesListParamsManagementCreditTypeManagement12mWarranty12mH = "management_12m_warranty_12m_h"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty1yA   = "management_3y_warranty_1y_a"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty1yB   = "management_3y_warranty_1y_b"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty1yC   = "management_3y_warranty_1y_c"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty1yD   = "management_3y_warranty_1y_d"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty1yE   = "management_3y_warranty_1y_e"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty1yF   = "management_3y_warranty_1y_f"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty1yG   = "management_3y_warranty_1y_g"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty1yH   = "management_3y_warranty_1y_h"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty3yA   = "management_3y_warranty_3y_a"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty3yB   = "management_3y_warranty_3y_b"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty3yC   = "management_3y_warranty_3y_c"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty3yD   = "management_3y_warranty_3y_d"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty3yE   = "management_3y_warranty_3y_e"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty3yF   = "management_3y_warranty_3y_f"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty3yG   = "management_3y_warranty_3y_g"
+	DevicesListParamsManagementCreditTypeManagement3yWarranty3yH   = "management_3y_warranty_3y_h"
+	DevicesListParamsManagementCreditTypeManagement5yWarranty3yA   = "management_5y_warranty_3y_a"
+	DevicesListParamsManagementCreditTypeManagement5yWarranty3yB   = "management_5y_warranty_3y_b"
+	DevicesListParamsManagementCreditTypeManagement5yWarranty3yC   = "management_5y_warranty_3y_c"
+	DevicesListParamsManagementCreditTypeManagement5yWarranty3yD   = "management_5y_warranty_3y_d"
+	DevicesListParamsManagementCreditTypeManagement5yWarranty3yE   = "management_5y_warranty_3y_e"
+	DevicesListParamsManagementCreditTypeManagement5yWarranty3yF   = "management_5y_warranty_3y_f"
+	DevicesListParamsManagementCreditTypeManagement5yWarranty3yG   = "management_5y_warranty_3y_g"
+	DevicesListParamsManagementCreditTypeManagement5yWarranty3yH   = "management_5y_warranty_3y_h"
+)
+
+// Values of DevicesListParams.DataCreditType.
+const (
+	DevicesListParamsDataCreditTypeData150Gb10y = "data_150GB_10y"
+)
+
 // DevicesLogsParams holds optional query parameters. Zero values are not sent.
 type DevicesLogsParams struct {
 	// Sent as "limit".
@@ -4319,6 +4830,12 @@ func (r *DevicesSetTagsFromFileRequest) encode() (*transport.Body, error) {
 	}
 	return transport.Multipart(fields, files)
 }
+
+// Values of DevicesSetTagsFromFileRequest.FirstParameter.
+const (
+	DevicesSetTagsFromFileRequestFirstParameterMAC    = "mac"
+	DevicesSetTagsFromFileRequestFirstParameterSerial = "serial"
+)
 
 // DevicesUnassignTagsRequest is a request body, or part of one, of the RMS API.
 type DevicesUnassignTagsRequest struct {
@@ -4432,6 +4949,12 @@ type ESIMSetProfileRequestData struct {
 	ConfirmationCode *string `json:"confirmation_code,omitempty"`
 	APN              *string `json:"apn,omitempty"`
 }
+
+// Values of ESIMSetProfileRequestData.Modem.
+const (
+	ESIMSetProfileRequestDataModemPrimary   = "primary"
+	ESIMSetProfileRequestDataModemSecondary = "secondary"
+)
 
 // ESIMUpdateProfileRequest is a request body, or part of one, of the RMS API.
 type ESIMUpdateProfileRequest struct {
@@ -4652,6 +5175,13 @@ func (r *FileUpload) encode() (*transport.Body, error) {
 	}
 	return transport.Multipart(fields, files)
 }
+
+// Values of FileUpload.Type.
+const (
+	FileUploadTypeConfig                = "config"
+	FileUploadTypeFirmware              = "firmware"
+	FileUploadTypeDeviceTaskManagerFile = "device_task_manager_file"
+)
 
 // FilesDownloadZIPRequest is a request body, or part of one, of the RMS API.
 type FilesDownloadZIPRequest struct {
@@ -5002,6 +5532,13 @@ func (p *HotspotsListParams) values() url.Values {
 	return q
 }
 
+// Values of HotspotsListParams.Status.
+const (
+	HotspotsListParamsStatusOnline       = "online"
+	HotspotsListParamsStatusOffline      = "offline"
+	HotspotsListParamsStatusNotActivated = "not_activated"
+)
+
 // Image is an object of the RMS API.
 type Image struct {
 	ID             int64  `json:"id"`
@@ -5068,6 +5605,11 @@ func (r *ImagesUploadRequest) encode() (*transport.Body, error) {
 	return transport.Multipart(fields, files)
 }
 
+// Values of ImagesUploadRequest.Type.
+const (
+	ImagesUploadRequestTypeDeviceDashboard = "device_dashboard"
+)
+
 // Invitation is an object of the RMS API.
 type Invitation struct {
 	ID           int64  `json:"id"`
@@ -5133,6 +5675,22 @@ type NewDevice struct {
 	TagID                []int64 `json:"tag_id,omitzero"`
 }
 
+// Values of NewDevice.DeviceSeries.
+const (
+	NewDeviceDeviceSeriesRut  = "rut"
+	NewDeviceDeviceSeriesTrb  = "trb"
+	NewDeviceDeviceSeriesTcr  = "tcr"
+	NewDeviceDeviceSeriesTap  = "tap"
+	NewDeviceDeviceSeriesTsw  = "tsw"
+	NewDeviceDeviceSeriesOtd  = "otd"
+	NewDeviceDeviceSeriesDap  = "dap"
+	NewDeviceDeviceSeriesSwm  = "swm"
+	NewDeviceDeviceSeriesAtrm = "atrm"
+	NewDeviceDeviceSeriesCap  = "cap"
+	NewDeviceDeviceSeriesEbg  = "ebg"
+	NewDeviceDeviceSeriesTeg  = "teg"
+)
+
 // NewTag is a request body, or part of one, of the RMS API.
 type NewTag struct {
 	Name        string         `json:"name"`
@@ -5148,6 +5706,14 @@ type NewTagAction struct {
 	Action   *string `json:"action,omitempty"`
 	SourceID *int64  `json:"source_id,omitempty"`
 }
+
+// Values of NewTagAction.Action.
+const (
+	NewTagActionActionFirmwareUpload             = "firmware_upload"
+	NewTagActionActionConfigUpload               = "config_upload"
+	NewTagActionActionExecuteTasksGroup          = "execute_tasks_group"
+	NewTagActionActionExecuteMulficonfigTemplate = "execute_mulficonfig_template"
+)
 
 // NewTaskGroup is a request body, or part of one, of the RMS API.
 type NewTaskGroup struct {
@@ -5167,6 +5733,13 @@ type NewTaskGroupTask struct {
 	Timeout int64                 `json:"timeout"`
 	Data    *NewTaskGroupTaskData `json:"data"`
 }
+
+// Values of NewTaskGroupTask.Type.
+const (
+	NewTaskGroupTaskTypeCommand      = "command"
+	NewTaskGroupTaskTypeUploadFile   = "upload_file"
+	NewTaskGroupTaskTypeDownloadFile = "download_file"
+)
 
 // NewTaskGroupTaskData is a request body, or part of one, of the RMS API.
 type NewTaskGroupTaskData struct {
@@ -5440,6 +6013,27 @@ type ReportsCreateRequest struct {
 	EndDate   *string `json:"end_date,omitempty"`
 }
 
+// Values of ReportsCreateRequest.Type.
+const (
+	ReportsCreateRequestTypeSingle   = "single"
+	ReportsCreateRequestTypePeriodic = "periodic"
+)
+
+// Values of ReportsCreateRequest.Period.
+const (
+	ReportsCreateRequestPeriodDay    = "day"
+	ReportsCreateRequestPeriodWeek   = "week"
+	ReportsCreateRequestPeriodMonth  = "month"
+	ReportsCreateRequestPeriodCustom = "custom"
+)
+
+// Values of ReportsCreateRequest.AppliedBy.
+const (
+	ReportsCreateRequestAppliedByDevice  = "device"
+	ReportsCreateRequestAppliedByCompany = "company"
+	ReportsCreateRequestAppliedByTag     = "tag"
+)
+
 // ReportsListGeneratedParams holds optional query parameters. Zero values are not sent.
 type ReportsListGeneratedParams struct {
 	// Sent as "limit".
@@ -5535,6 +6129,12 @@ func (p *ReportsListParams) values() url.Values {
 	return q
 }
 
+// Values of ReportsListParams.Period.
+const (
+	ReportsListParamsPeriodSingle   = "single"
+	ReportsListParamsPeriodPeriodic = "periodic"
+)
+
 // ReportsUpdateGeneratedRequest is a request body, or part of one, of the RMS API.
 type ReportsUpdateGeneratedRequest struct {
 	Name        string `json:"name"`
@@ -5557,6 +6157,27 @@ type ReportsUpdateRequest struct {
 	StartDate *string `json:"start_date,omitempty"`
 	EndDate   *string `json:"end_date,omitempty"`
 }
+
+// Values of ReportsUpdateRequest.Type.
+const (
+	ReportsUpdateRequestTypeSingle   = "single"
+	ReportsUpdateRequestTypePeriodic = "periodic"
+)
+
+// Values of ReportsUpdateRequest.Period.
+const (
+	ReportsUpdateRequestPeriodDay    = "day"
+	ReportsUpdateRequestPeriodWeek   = "week"
+	ReportsUpdateRequestPeriodMonth  = "month"
+	ReportsUpdateRequestPeriodCustom = "custom"
+)
+
+// Values of ReportsUpdateRequest.AppliedBy.
+const (
+	ReportsUpdateRequestAppliedByDevice  = "device"
+	ReportsUpdateRequestAppliedByCompany = "company"
+	ReportsUpdateRequestAppliedByTag     = "tag"
+)
 
 // Role is an object of the RMS API.
 type Role struct {
@@ -5649,6 +6270,12 @@ func (p *RolesListParams) values() url.Values {
 	}
 	return q
 }
+
+// Values of RolesListParams.Type.
+const (
+	RolesListParamsTypeDefault = "default"
+	RolesListParamsTypeCustom  = "custom"
+)
 
 // RolesPermissionsParams holds optional query parameters. Zero values are not sent.
 type RolesPermissionsParams struct {
@@ -5947,6 +6574,12 @@ func (p *TagsListParams) values() url.Values {
 	return q
 }
 
+// Values of TagsListParams.Sort.
+const (
+	TagsListParamsSortID          = "id"
+	TagsListParamsSortDeviceCount = "device_count"
+)
+
 // TagsUpdateRequest is a request body, or part of one, of the RMS API.
 type TagsUpdateRequest struct {
 	Name        *string `json:"name,omitempty"`
@@ -6153,6 +6786,13 @@ type UsersInviteRequest struct {
 	CompanyID int64  `json:"company_id"`
 }
 
+// Values of UsersInviteRequest.Role.
+const (
+	UsersInviteRequestRoleAdmin    = "admin"
+	UsersInviteRequestRoleEndUser  = "end_user"
+	UsersInviteRequestRoleReadOnly = "read_only"
+)
+
 // UsersListInvitationsParams holds optional query parameters. Zero values are not sent.
 type UsersListInvitationsParams struct {
 	// Sent as "limit".
@@ -6213,6 +6853,12 @@ func (p *UsersListInvitationsParams) values() url.Values {
 	return q
 }
 
+// Values of UsersListInvitationsParams.Sort.
+const (
+	UsersListInvitationsParamsSortEmail     = "email"
+	UsersListInvitationsParamsSortCreatedAt = "created_at"
+)
+
 // UsersListParams holds optional query parameters. Zero values are not sent.
 type UsersListParams struct {
 	// Sent as "limit".
@@ -6268,6 +6914,12 @@ func (p *UsersListParams) values() url.Values {
 	return q
 }
 
+// Values of UsersListParams.Sort.
+const (
+	UsersListParamsSortID       = "id"
+	UsersListParamsSortUsername = "username"
+)
+
 // UsersUpdateRequest is a request body, or part of one, of the RMS API.
 type UsersUpdateRequest struct {
 	Role *string `json:"role,omitempty"`
@@ -6291,6 +6943,12 @@ type VPNCreateDHCPOptionsRequest struct {
 	Type string `json:"type"`
 }
 
+// Values of VPNCreateDHCPOptionsRequest.Type.
+const (
+	VPNCreateDHCPOptionsRequestTypeDNS  = "DNS"
+	VPNCreateDHCPOptionsRequestTypeWins = "WINS"
+)
+
 // VPNCreateHubRequest is a request body, or part of one, of the RMS API.
 type VPNCreateHubRequest struct {
 	Name        string  `json:"name"`
@@ -6302,6 +6960,18 @@ type VPNCreateHubRequest struct {
 	VPNType *string `json:"vpn_type,omitempty"`
 	TagID   []int64 `json:"tag_id,omitzero"`
 }
+
+// Values of VPNCreateHubRequest.HubZone.
+const (
+	VPNCreateHubRequestHubZoneFrankfurt1 = "frankfurt-1"
+	VPNCreateHubRequestHubZoneBahrain1   = "bahrain-1"
+)
+
+// Values of VPNCreateHubRequest.VPNType.
+const (
+	VPNCreateHubRequestVPNTypeTap = "tap"
+	VPNCreateHubRequestVPNTypeTun = "tun"
+)
 
 // VPNCreateRoutesRequest is a request body, or part of one, of the RMS API.
 type VPNCreateRoutesRequest struct {
@@ -6323,6 +6993,12 @@ type VPNDeleteDHCPOptionsRequest struct {
 	// One of: DNS, WINS.
 	Type string `json:"type"`
 }
+
+// Values of VPNDeleteDHCPOptionsRequest.Type.
+const (
+	VPNDeleteDHCPOptionsRequestTypeDNS  = "DNS"
+	VPNDeleteDHCPOptionsRequestTypeWins = "WINS"
+)
 
 // VPNDeleteHubsRequest is a request body, or part of one, of the RMS API.
 type VPNDeleteHubsRequest struct {
@@ -6647,6 +7323,12 @@ type VPNQuickConnectRequest struct {
 	TagID    []int64                          `json:"tag_id,omitzero"`
 }
 
+// Values of VPNQuickConnectRequest.HubZone.
+const (
+	VPNQuickConnectRequestHubZoneFrankfurt1 = "frankfurt-1"
+	VPNQuickConnectRequestHubZoneBahrain1   = "bahrain-1"
+)
+
 // VPNQuickConnectRequestEndpoint is a request body, or part of one, of the RMS API.
 type VPNQuickConnectRequestEndpoint struct {
 	DeviceID *int64                                `json:"device_id,omitempty"`
@@ -6737,6 +7419,12 @@ type VPNUpdateDeviceRulesRequest struct {
 	Status  bool   `json:"status"`
 }
 
+// Values of VPNUpdateDeviceRulesRequest.Network.
+const (
+	VPNUpdateDeviceRulesRequestNetworkWAN = "wan"
+	VPNUpdateDeviceRulesRequestNetworkLAN = "lan"
+)
+
 // VPNUpdateHubRequest is a request body, or part of one, of the RMS API.
 type VPNUpdateHubRequest struct {
 	TagID       []int64 `json:"tag_id,omitzero"`
@@ -6755,6 +7443,12 @@ type VPNUpdateUserRequest struct {
 	Mode      string  `json:"mode"`
 	IPAddress *string `json:"ip_address,omitempty"`
 }
+
+// Values of VPNUpdateUserRequest.Mode.
+const (
+	VPNUpdateUserRequestModeStatic = "static"
+	VPNUpdateUserRequestModeDHCP   = "dhcp"
+)
 
 // VPNUser is an object of the RMS API.
 type VPNUser struct {
@@ -7010,6 +7704,11 @@ func (p *WANPlexConnectionLogsParams) values() url.Values {
 	return q
 }
 
+// Values of WANPlexConnectionLogsParams.Sort.
+const (
+	WANPlexConnectionLogsParamsSortCreatedAt = "created_at"
+)
+
 // WANPlexCreateHubRequest is a request body, or part of one, of the RMS API.
 type WANPlexCreateHubRequest struct {
 	HubName        string  `json:"hub_name"`
@@ -7215,6 +7914,48 @@ func (p *WANPlexListDevicesParams) values() url.Values {
 	return q
 }
 
+// Values of WANPlexListDevicesParams.DeviceType.
+const (
+	WANPlexListDevicesParamsDeviceTypeDevice = "device"
+)
+
+// Values of WANPlexListDevicesParams.DeviceState.
+const (
+	WANPlexListDevicesParamsDeviceStateEnabled   = "enabled"
+	WANPlexListDevicesParamsDeviceStateDisabled  = "disabled"
+	WANPlexListDevicesParamsDeviceStateRevoked   = "revoked"
+	WANPlexListDevicesParamsDeviceStateNotSynced = "not-synced"
+)
+
+// Values of WANPlexListDevicesParams.DeviceStatus.
+const (
+	WANPlexListDevicesParamsDeviceStatusConnected    = "connected"
+	WANPlexListDevicesParamsDeviceStatusDisconnected = "disconnected"
+)
+
+// Values of WANPlexListDevicesParams.DeviceResyncNeeded.
+const (
+	WANPlexListDevicesParamsDeviceResyncNeededTrue  = "true"
+	WANPlexListDevicesParamsDeviceResyncNeededFalse = "false"
+)
+
+// Values of WANPlexListDevicesParams.PrioritizeParentConnection.
+const (
+	WANPlexListDevicesParamsPrioritizeParentConnectionTrue  = "true"
+	WANPlexListDevicesParamsPrioritizeParentConnectionFalse = "false"
+)
+
+// Values of WANPlexListDevicesParams.Licensed.
+const (
+	WANPlexListDevicesParamsLicensedTrue  = "true"
+	WANPlexListDevicesParamsLicensedFalse = "false"
+)
+
+// Values of WANPlexListDevicesParams.Sort.
+const (
+	WANPlexListDevicesParamsSortDeviceID = "device_id"
+)
+
 // WANPlexListHubsParams holds optional query parameters. Zero values are not sent.
 type WANPlexListHubsParams struct {
 	// Sent as "limit".
@@ -7299,6 +8040,30 @@ func (p *WANPlexListHubsParams) values() url.Values {
 	}
 	return q
 }
+
+// Values of WANPlexListHubsParams.PairState.
+const (
+	WANPlexListHubsParamsPairStateUnpaired = "unpaired"
+	WANPlexListHubsParamsPairStatePaired   = "paired"
+)
+
+// Values of WANPlexListHubsParams.HubState.
+const (
+	WANPlexListHubsParamsHubStateEnabled  = "enabled"
+	WANPlexListHubsParamsHubStateDisabled = "disabled"
+	WANPlexListHubsParamsHubStateRevoked  = "revoked"
+)
+
+// Values of WANPlexListHubsParams.HubStatus.
+const (
+	WANPlexListHubsParamsHubStatusConnected    = "connected"
+	WANPlexListHubsParamsHubStatusDisconnected = "disconnected"
+)
+
+// Values of WANPlexListHubsParams.Sort.
+const (
+	WANPlexListHubsParamsSortCreatedAt = "created_at"
+)
 
 // WANPlexMoveDevicesRequest is a request body, or part of one, of the RMS API.
 type WANPlexMoveDevicesRequest struct {
