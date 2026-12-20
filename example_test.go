@@ -83,3 +83,15 @@ func ExampleFormatTime() {
 	fmt.Println(rms.FormatTime(time.Date(2026, 12, 20, 22, 0, 0, 0, time.FixedZone("CET", 3600))))
 	// Output: 2026-12-20 21:00:00
 }
+
+func ExampleDevicesService_RunCommand() {
+	client := rms.New(os.Getenv("TELTONIKA_RMS_TOKEN"))
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	out, err := client.Devices.RunCommand(ctx, 1234567, "uptime")
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println(out)
+}

@@ -105,6 +105,12 @@ last, _ := report.Last(id)
 fmt.Println(last.Value)
 ```
 
+For a single command, `RunCommand` does all of this and returns the output:
+
+```go
+out, err := client.Devices.RunCommand(ctx, id, "uptime")
+```
+
 `Wait` polls with a growing interval, up to 10 seconds. Cancelling its context stops the
 waiting, not the action. RMS keeps a channel's messages for 20 minutes; `client.Job(channel)`
 picks a job up again, for example in another process.
@@ -121,6 +127,9 @@ case errors.Is(err, rms.ErrUnauthorized):
 case errors.Is(err, rms.ErrRateLimited):
 }
 ```
+
+`rms.WithLogger(slog.Default())` logs every request at debug level, without tokens,
+queries or bodies.
 
 A request that RMS answers with 429 is retried whatever its method. Answers of 502, 503
 and 504 and failed connections are retried only for GET, PUT and DELETE, so an action is

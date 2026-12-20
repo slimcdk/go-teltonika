@@ -19,6 +19,9 @@ All notable changes to this module are recorded here. The format follows
 - Decoding that accepts the JSON types RMS actually sends where its document says
   otherwise, and keeps each answer's raw JSON in `Raw`.
 - `FormatTime` and `ParseTime` for RMS's timestamp format.
+- `Devices.RunCommand` (run a command and get its output), `Devices.Reboot`, and
+  `Device.Online` and `Device.LastConnection`.
+- `WithLogger` logs every request at debug level, without secrets.
 - `Client.Do` for endpoints without a method, and request options (`WithHeader`,
   `WithQuery`, `WithResponse`) on every method.
 - The `go-teltonika-rms` command: `whoami`, `devices` (list, get, add, tag, untag, command,

@@ -11,7 +11,7 @@ client := rms.New(token)                         // personal access token
 client := rms.New("", rms.WithTokenFunc(fn))     // OAuth 2.0: fn returns the access token
 ```
 
-Options: `WithBaseURL`, `WithStatusURL`, `WithHTTPClient`, `WithUserAgent`,
+Options: `WithBaseURL`, `WithStatusURL`, `WithHTTPClient`, `WithUserAgent`, `WithLogger`,
 `WithRetryPolicy` (default: 2 retries; 429 for every method; 502/503/504 and connection
 errors only for GET, PUT and DELETE).
 
@@ -40,6 +40,8 @@ errors only for GET, PUT and DELETE).
 
 - One object: `*T`. Lists: `*rms.Page[T]` (`Items`, `Total`, `Offset`, `Limit`), with an
   iterator `<Method>All(ctx, ..., params)` returning `iter.Seq2[T, error]`.
+- `client.Devices.RunCommand(ctx, id, "uptime")` runs a command and returns its output;
+  `client.Devices.Reboot(ctx, ids)` reboots. `Device.Online()`, `Device.LastConnection()`.
 - Background actions return `*rms.Job`. `job.Wait(ctx, nil)` returns a
   `rms.StatusReport` (device ID → messages); check `report.Err()` for failed devices and
   `report.Last(id).Value` for output. `client.Job(channel)` resumes a job.

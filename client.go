@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"mime"
 	"net/http"
 	"net/url"
@@ -71,6 +72,12 @@ func WithTokenFunc(fn func(ctx context.Context) (string, error)) Option {
 	return func(c *core) { c.tokenFunc = fn }
 }
 
+// WithLogger logs every request at debug level: method, path, status, attempt and
+// duration. Tokens, query strings and bodies are never logged.
+func WithLogger(l *slog.Logger) Option {
+	return func(c *core) { c.log = l }
+}
+
 // WithUserAgent sets the User-Agent header sent with every request.
 func WithUserAgent(userAgent string) Option {
 	return func(c *core) { c.userAgent = userAgent }
@@ -123,6 +130,7 @@ type core struct {
 	userAgent string
 	retry     RetryPolicy
 	rate      atomic.Pointer[RateLimit]
+	log       *slog.Logger
 }
 
 // New returns a Client that authenticates with token: a personal access token, which
@@ -304,9 +312,19 @@ func (c *core) send(ctx context.Context, r request) (*transport.Response, error)
 		if token != "" {
 			h.Set("Authorization", "Bearer "+token)
 		}
+		start := time.Now()
 		resp, err := transport.Send(ctx, c.hc, r.method, u, h, r.body)
 		if rc.response != nil {
 			rc.response.Attempts = attempt + 1
+		}
+		if c.log != nil {
+			attrs := []any{"method", r.method, "path", r.path, "attempt", attempt + 1, "duration", time.Since(start)}
+			if err != nil {
+				attrs = append(attrs, "error", err.Error())
+			} else {
+				attrs = append(attrs, "status", resp.StatusCode)
+			}
+			c.log.DebugContext(ctx, "rms request", attrs...)
 		}
 		if err != nil {
 			if ctx.Err() == nil && idempotent(r.method) && attempt < c.retry.MaxRetries {

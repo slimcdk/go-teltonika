@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"strconv"
@@ -411,5 +412,65 @@ func TestListAllCopesWithASmallerPageThanAskedFor(t *testing.T) {
 	}
 	if n != total || requests.Load() != 3 {
 		t.Errorf("got %d entries in %d requests, want %d in 3", n, requests.Load(), total)
+	}
+}
+
+func TestRunCommandReturnsTheOutputOrTheDevicesError(t *testing.T) {
+	var calls atomic.Int32
+	c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/devices/7/command", "/devices/8/command":
+			writeJSON(w, 200, `{"success":true,"meta":{"channel":"private-`+strings.Split(r.URL.Path, "/")[2]+`"}}`)
+		case "/status/channel/private-7":
+			calls.Add(1)
+			writeJSON(w, 200, `{"success":true,"data":{"7":[{"status":"completed","type":"text","value":"up 2 days"}]}}`)
+		case "/status/channel/private-8":
+			writeJSON(w, 200, `{"success":true,"data":{"8":[{"status":"warning","type":"text","value":"Failed to find assigned broker.","errorcode":-91}]}}`)
+		default:
+			t.Errorf("unexpected %s", r.URL.Path)
+		}
+	})
+	out, err := c.Devices.RunCommand(context.Background(), 7, "uptime")
+	if err != nil || out != "up 2 days" {
+		t.Fatalf("out %q, err %v", out, err)
+	}
+	if _, err := c.Devices.RunCommand(context.Background(), 8, "uptime"); err == nil || !strings.Contains(err.Error(), "error code -91") {
+		t.Fatalf("err = %v", err)
+	}
+}
+
+func TestDeviceHelpers(t *testing.T) {
+	online, never := int64(1), int64(0)
+	d := rms.Device{Status: &online, LastConnectionAt: "2026-12-20 21:55:47"}
+	if !d.Online() {
+		t.Error("Online() = false")
+	}
+	if ts, ok := d.LastConnection(); !ok || ts.Hour() != 21 {
+		t.Errorf("LastConnection() = %v, %v", ts, ok)
+	}
+	d = rms.Device{Status: &never}
+	if d.Online() {
+		t.Error("Online() = true for an offline device")
+	}
+	if _, ok := d.LastConnection(); ok {
+		t.Error("LastConnection() for a device that never connected")
+	}
+}
+
+func TestLoggerSeesNoSecrets(t *testing.T) {
+	var buf strings.Builder
+	logger := slog.New(slog.NewTextHandler(&buf, &slog.HandlerOptions{Level: slog.LevelDebug}))
+	c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, 200, `{"success":true,"data":[]}`)
+	}, rms.WithLogger(logger))
+	if _, err := c.Tags.List(context.Background(), &rms.TagsListParams{Q: "secret-query"}); err != nil {
+		t.Fatal(err)
+	}
+	logged := buf.String()
+	if !strings.Contains(logged, "path=/tags") || !strings.Contains(logged, "status=200") {
+		t.Errorf("log = %q", logged)
+	}
+	if strings.Contains(logged, "test-token") || strings.Contains(logged, "secret-query") {
+		t.Errorf("the log holds a secret: %q", logged)
 	}
 }
