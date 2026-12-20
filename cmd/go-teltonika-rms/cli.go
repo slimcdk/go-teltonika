@@ -152,7 +152,7 @@ A device on the network
 	root.PersistentFlags().StringVar(&a.token, "token", "", "personal access token (default $TELTONIKA_RMS_TOKEN)")
 	root.PersistentFlags().StringVar(&a.baseURL, "base-url", "", "base URL of the API (default "+rms.DefaultBaseURL+")")
 	root.PersistentFlags().BoolVar(&a.compact, "compact", false, "write JSON on one line")
-	root.AddCommand(apiCmd(a), whoamiCmd(a), devicesCmd(a), jobCmd(a), tagsCmd(a), companiesCmd(a), creditsCmd(a), filesCmd(a), deviceCmd(a))
+	root.AddCommand(apiCmd(a), whoamiCmd(a), devicesCmd(a), jobCmd(a), tagsCmd(a), companiesCmd(a), creditsCmd(a), filesCmd(a), tasksCmd(a), deviceCmd(a))
 	return root
 }
 

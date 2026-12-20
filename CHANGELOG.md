@@ -20,9 +20,10 @@ All notable changes to this module are recorded here. The format follows
 - `FormatTime` and `ParseTime` for RMS's timestamp format.
 - `Client.Do` for endpoints without a method, and request options (`WithHeader`,
   `WithQuery`, `WithResponse`) on every method.
-- The `go-teltonika-rms` command: `whoami`, `devices` (list, get, command, reboot), `job`
-  (status, wait), `tags`, `companies`, `credits`, `files` (list, upload, download), and
-  `api` for any endpoint. Release archives include a build for RutOS routers.
+- The `go-teltonika-rms` command: `whoami`, `devices` (list, get, add, tag, untag, command,
+  reboot), `job` (status, wait), `tasks` (groups, run), `tags`, `companies`, `credits`,
+  `files` (list, upload, download), `device` for a device on the network, and `api` for any
+  endpoint. Release archives include a build for RutOS routers.
 - The `device` package for the local web API of RutOS devices: login with renewal,
   certificate pinning by fingerprint or on first use, HTTP-to-HTTPS redirects, the Package
   Manager, configuration sections, and typed calls for identity, firmware, NTP, interfaces,

@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"testing"
 )
@@ -149,5 +150,33 @@ func TestDeviceStatusWithTrustOnFirstUse(t *testing.T) {
 	}
 	if code := run([]string{"device", "status", "-H", srv.URL}, &out, &errb); code != 1 {
 		t.Error("status without a certificate option succeeded")
+	}
+}
+
+func TestDevicesAddUsesTheTokensCompanyAndThePasswordFile(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		switch r.Method + " " + r.URL.Path {
+		case "GET /user":
+			_, _ = io.WriteString(w, `{"success":true,"id":5,"company":{"id":77}}`)
+		case "POST /devices":
+			b, _ := io.ReadAll(r.Body)
+			want := `{"data":[{"company_id":77,"device_series":"rut","serial":"1100000001","mac":"00:11:22:33:44:55","imei":"","password_confirmation":"from-file","tag_id":[3,4]}]}`
+			if string(b) != want {
+				t.Errorf("body = %s\nwant   %s", b, want)
+			}
+			_, _ = io.WriteString(w, `{"success":true,"meta":{"channel":"private-add"}}`)
+		default:
+			t.Errorf("unexpected %s %s", r.Method, r.URL.Path)
+		}
+	}))
+	defer srv.Close()
+	pw := t.TempDir() + "/pw"
+	if err := os.WriteFile(pw, []byte("from-file\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	code, out, errOut := runCLI(t, srv, "devices", "add", "--serial", "1100000001", "--mac", "00:11:22:33:44:55", "--tag", "3", "--tag", "4", "--password-file", pw, "--compact")
+	if code != 0 || strings.TrimSpace(out) != `{"channel":"private-add"}` {
+		t.Fatalf("code %d, out %q, err %q", code, out, errOut)
 	}
 }

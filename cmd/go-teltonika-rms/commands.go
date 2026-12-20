@@ -227,6 +227,7 @@ to RMS. Put a command that has options of its own after --, or quote it.`,
 	rw.add(reboot)
 
 	cmd.AddCommand(list, get, command, reboot)
+	addDeviceCommands(a, cmd)
 	return cmd
 }
 

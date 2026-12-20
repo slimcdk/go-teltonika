@@ -196,6 +196,9 @@ go-teltonika-rms whoami
 go-teltonika-rms devices list --all
 go-teltonika-rms devices command 1234567 uptime --wait
 go-teltonika-rms devices reboot 1234567 --wait
+go-teltonika-rms devices add --serial 1100000001 --mac 00:11:22:33:44:55 --tag 7 --wait
+go-teltonika-rms devices tag 1234567 --tag 7
+go-teltonika-rms tasks run 140000 1234567 --wait
 go-teltonika-rms files upload package.ipk --type device_task_manager_file
 go-teltonika-rms job wait <channel>
 go-teltonika-rms api GET /devices -q status=online -q limit=100
