@@ -119,3 +119,35 @@ func TestBadDeviceID(t *testing.T) {
 		t.Errorf("code %d, err %q", code, errOut)
 	}
 }
+
+func TestDeviceStatusWithTrustOnFirstUse(t *testing.T) {
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		switch r.URL.Path {
+		case "/api/login":
+			_, _ = io.WriteString(w, `{"success":true,"data":{"token":"t","expires":299}}`)
+		case "/api/system/device/status":
+			if r.Header.Get("Authorization") != "Bearer t" {
+				w.WriteHeader(http.StatusUnauthorized)
+				return
+			}
+			_, _ = io.WriteString(w, `{"success":true,"data":{"mnfinfo":{"serial":"1100000001"},"static":{"fw_version":"RUTE_R_00.07.24.12"}}}`)
+		default:
+			w.WriteHeader(http.StatusNotFound)
+		}
+	}))
+	defer srv.Close()
+	t.Setenv("TELTONIKA_DEVICE_PASSWORD", "pw")
+	var out, errb bytes.Buffer
+	code := run([]string{"device", "status", "-H", srv.URL, "--trust-on-first-use", "--compact"}, &out, &errb)
+	if code != 0 || !strings.Contains(out.String(), `"serial":"1100000001"`) || !strings.Contains(errb.String(), "pass --fingerprint") {
+		t.Fatalf("code %d, out %q, err %q", code, out.String(), errb.String())
+	}
+	out.Reset()
+	if code := run([]string{"device", "fingerprint", "-H", srv.URL, "--compact"}, &out, &errb); code != 0 || !strings.Contains(out.String(), `"fingerprint":"`) {
+		t.Fatalf("fingerprint: code %d, out %q", code, out.String())
+	}
+	if code := run([]string{"device", "status", "-H", srv.URL}, &out, &errb); code != 1 {
+		t.Error("status without a certificate option succeeded")
+	}
+}

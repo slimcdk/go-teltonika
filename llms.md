@@ -62,3 +62,19 @@ errors only for GET, PUT and DELETE).
 - An action on an offline device fails with a "warning" message (error code -91, "Failed
   to find assigned broker"), not with an HTTP error.
 - The quota is 100,000 requests a month; `client.RateLimit()`.
+
+## A device's own API (package device)
+
+```go
+dev, err := device.New("192.168.1.1", device.WithPassword(pw), device.WithFingerprint(fp)) // or WithTrustOnFirstUse()
+```
+
+Methods: `Info` (no login), `SystemStatus` (`Manufacturing.Serial`, `Static.FirmwareVersion`,
+`HasCapability("mobile")`, `Raw`), `Firmware`, `ChangePasswordFirstLogin`, `Reboot`,
+`ResetSettings`, `InstalledPackages`, `UploadPackage`, `InstallPackage`, `RemovePackage`,
+`NTPClient`/`SetNTPClient`, `Interface`/`SetInterface`, `CANGateways`/`CANGateway`/`SetCANGateway`,
+`Modems`, `UnlockSIM`, `Config`/`SetConfig(ctx, section, id, …)`, `Do(ctx, method, path, body, out)`
+with `device.Data(v)` for `{"data": v}` bodies. Options are strings ("1"/"0": `device.Bool`).
+Errors: `*device.Error` (`Errors []{Source, Message, Code}`), `ErrUnauthorized` (wrong password:
+code 120), `ErrNotFound` (also: the model lacks the feature), `ErrInvalid`, `ErrTwoFactorRequired`,
+`*device.FingerprintError`.

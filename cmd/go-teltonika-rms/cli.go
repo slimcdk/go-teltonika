@@ -135,7 +135,11 @@ Background jobs
   channel later; RMS keeps it for 20 minutes.
 
 Anything else
-  "api" sends any request: go-teltonika-rms api GET /devices -q status=online`,
+  "api" sends any request: go-teltonika-rms api GET /devices -q status=online
+
+A device on the network
+  "device" talks to a router's own web API directly, without RMS: see
+  go-teltonika-rms device --help.`,
 		Example: `  go-teltonika-rms whoami
   go-teltonika-rms devices list --all
   go-teltonika-rms devices get 1234567
@@ -148,7 +152,7 @@ Anything else
 	root.PersistentFlags().StringVar(&a.token, "token", "", "personal access token (default $TELTONIKA_RMS_TOKEN)")
 	root.PersistentFlags().StringVar(&a.baseURL, "base-url", "", "base URL of the API (default "+rms.DefaultBaseURL+")")
 	root.PersistentFlags().BoolVar(&a.compact, "compact", false, "write JSON on one line")
-	root.AddCommand(apiCmd(a), whoamiCmd(a), devicesCmd(a), jobCmd(a), tagsCmd(a), companiesCmd(a), creditsCmd(a), filesCmd(a))
+	root.AddCommand(apiCmd(a), whoamiCmd(a), devicesCmd(a), jobCmd(a), tagsCmd(a), companiesCmd(a), creditsCmd(a), filesCmd(a), deviceCmd(a))
 	return root
 }
 

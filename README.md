@@ -4,7 +4,8 @@
 [![Tests](https://github.com/slimcdk/go-teltonika-rms/actions/workflows/test.yml/badge.svg)](https://github.com/slimcdk/go-teltonika-rms/actions/workflows/test.yml)
 
 A Go client for the RMS API, the cloud API of Teltonika's Remote Management System,
-which manages Teltonika routers, gateways, switches and access points.
+which manages Teltonika routers, gateways, switches and access points, and for the local
+web API of the devices themselves.
 
 - Every operation of the RMS API: all 263, in 26 services that follow the RMS API
   reference.
@@ -153,6 +154,37 @@ client := rms.New("", rms.WithTokenFunc(func(ctx context.Context) (string, error
 Or pass the `*http.Client` from `golang.org/x/oauth2` with `rms.WithHTTPClient` and an empty
 token.
 
+## A device's own API
+
+The `device` package talks to the local web API of a device that runs RutOS 7 or later,
+at `https://<device>/api`, without RMS: on the bench, at installation, or where RMS is not
+used.
+
+```go
+import "github.com/slimcdk/go-teltonika-rms/device"
+
+dev, err := device.New("192.168.1.1",
+	device.WithPassword(password),
+	device.WithFingerprint("AB:CD:…"), // or device.WithTrustOnFirstUse()
+)
+status, err := dev.SystemStatus(ctx)
+fmt.Println(status.Manufacturing.Serial, status.Static.FirmwareVersion)
+```
+
+- Logs in by itself and renews the session before its five minutes are up, with one login
+  shared by all goroutines.
+- Pins the device's self-signed certificate by its SHA-256 fingerprint instead of turning
+  verification off. `device.FetchFingerprint` reads it, and trust on first use pins the
+  first one seen.
+- Follows a device that redirects HTTP to HTTPS.
+- Methods for identity, firmware, the first login's password change, reboot and reset,
+  the Package Manager (upload, install, remove), NTP, network interfaces, the CAN gateway
+  and modems. `Config` and `SetConfig` work with any configuration section, and `Do` sends
+  any request.
+
+Which endpoints a device has depends on its model and firmware. A missing one answers 404,
+which matches `device.ErrNotFound`.
+
 ## Command line
 
 `go-teltonika-rms` calls the API from a shell, with the token in `TELTONIKA_RMS_TOKEN`:
@@ -171,7 +203,14 @@ go-teltonika-rms api PUT /devices/1234567 -d '{"name":"Boat 7"}'
 ```
 
 Results go to stdout as JSON, as RMS sent them; messages and errors go to stderr. `api`
-reaches every endpoint. Release archives include a build for Teltonika's own routers
+reaches every endpoint. `device` talks to a device on the network:
+
+```sh
+go-teltonika-rms device fingerprint -H 192.168.1.1
+TELTONIKA_DEVICE_PASSWORD=… go-teltonika-rms device status -H 192.168.1.1 --fingerprint AB:CD:…
+go-teltonika-rms device upload-package package.tar.gz --install -H 192.168.1.1 --fingerprint AB:CD:…
+```
+ Release archives include a build for Teltonika's own routers
 (`linux_mipsle`).
 
 ## How the client is made

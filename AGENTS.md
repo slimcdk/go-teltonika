@@ -12,6 +12,9 @@ know belongs in the godoc of the exported identifier, not only in README.md.
     `errors.go`, `job.go` (background jobs and status channels), `page.go`, `time.go`,
     `doc.go`.
   - Generated, never edited by hand: `*_gen.go`, `api-surface.txt`.
+- `device/`: the client for a device's local web API (RutOS), written by hand. Its API
+  differs by model and firmware, so it types only the common tasks; `Config`, `SetConfig`
+  and `Do` cover the rest. Never disable certificate verification: pin fingerprints.
 - `cmd/go-teltonika-rms`: the CLI (cobra). It uses only the public API of the library;
   results go to stdout as the raw JSON RMS sent, messages to stderr.
 - `internal/gen`: the generator. `rmsconfig.go` holds every naming decision: which tag
