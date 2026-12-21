@@ -152,16 +152,34 @@ func assign(dst reflect.Value, x any, top bool) error {
 			return nil
 		}
 		fields := fieldsOf(dst.Type())
-		for k, v := range obj {
+		// Keys that differ only by case name the same field. The key that equals the
+		// field's name wins, and otherwise the first in sorted order, so that the
+		// result does not depend on the order in which Go walks a map.
+		keys := make([]string, 0, len(obj))
+		for k := range obj {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		chosen := make(map[*field]string, len(keys))
+		for _, k := range keys {
 			f := fields.find(k)
 			if f == nil {
+				continue
+			}
+			if cur, ok := chosen[f]; !ok || (k == f.name && cur != f.name) {
+				chosen[f] = k
+			}
+		}
+		for _, k := range keys {
+			f := fields.find(k)
+			if f == nil || chosen[f] != k {
 				continue
 			}
 			fv, err := fieldByIndex(dst, f.index)
 			if err != nil {
 				return err
 			}
-			if err := assign(fv, v, false); err != nil {
+			if err := assign(fv, obj[k], false); err != nil {
 				return err
 			}
 		}

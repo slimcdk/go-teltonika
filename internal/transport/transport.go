@@ -15,6 +15,7 @@ import (
 	"mime/multipart"
 	"net/http"
 	"net/url"
+	"reflect"
 	"strconv"
 	"strings"
 	"time"
@@ -30,9 +31,13 @@ type Body struct {
 	ContentType string
 }
 
-// JSON encodes v as a JSON request body. A nil v gives a nil body.
+// JSON encodes v as a JSON request body. A nil v gives a nil body, and so does a nil
+// pointer: a request type that was not filled in means no body, not the body "null".
 func JSON(v any) (*Body, error) {
 	if v == nil {
+		return nil, nil
+	}
+	if rv := reflect.ValueOf(v); rv.Kind() == reflect.Pointer && rv.IsNil() {
 		return nil, nil
 	}
 	b, err := json.Marshal(v)

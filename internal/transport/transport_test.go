@@ -106,3 +106,20 @@ func TestDecodeEnvelope(t *testing.T) {
 		t.Errorf("err = %v", err)
 	}
 }
+
+func TestJSONOfNothingIsNoBody(t *testing.T) {
+	type request struct {
+		Name string `json:"name"`
+	}
+	var unset *request
+	for name, v := range map[string]any{"nil": nil, "a nil pointer": unset} {
+		b, err := JSON(v)
+		if err != nil || b != nil {
+			t.Errorf("JSON(%s) = %v, %v; want no body", name, b, err)
+		}
+	}
+	b, err := JSON(&request{Name: "x"})
+	if err != nil || string(b.Bytes) != `{"name":"x"}` || b.ContentType != "application/json" {
+		t.Errorf("JSON = %+v, %v", b, err)
+	}
+}

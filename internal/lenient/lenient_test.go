@@ -119,3 +119,27 @@ func TestUnmarshalKeepsLargeIntegers(t *testing.T) {
 		t.Errorf("got %d, %v", got.N, err)
 	}
 }
+
+// An answer can hold keys that differ only by case, which name the same field. The
+// outcome must not depend on the order in which Go walks a map.
+func TestUnmarshalIsTheSameEveryTime(t *testing.T) {
+	type device struct {
+		ID   int64  `json:"id"`
+		Name string `json:"name"`
+	}
+	for range 200 {
+		var exact, folded device
+		if err := Unmarshal([]byte(`{"id":1,"ID":2,"Id":3,"NAME":"upper","name":"exact"}`), &exact); err != nil {
+			t.Fatal(err)
+		}
+		if exact.ID != 1 || exact.Name != "exact" {
+			t.Fatalf("got %+v, want the keys that equal the fields' names", exact)
+		}
+		if err := Unmarshal([]byte(`{"Id":3,"ID":2}`), &folded); err != nil {
+			t.Fatal(err)
+		}
+		if folded.ID != 2 {
+			t.Fatalf("got %+v, want the first key in sorted order", folded)
+		}
+	}
+}

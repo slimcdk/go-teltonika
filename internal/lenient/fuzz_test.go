@@ -3,6 +3,8 @@ package lenient
 import (
 	"encoding/json"
 	"reflect"
+	"slices"
+	"strings"
 	"testing"
 )
 
@@ -45,7 +47,9 @@ var fuzzSeeds = []string{
 }
 
 // FuzzUnmarshal checks that no input makes Unmarshal panic, and that input which
-// encoding/json decodes without an error decodes to the same value leniently.
+// encoding/json decodes without an error decodes to the same value leniently. Objects
+// with keys that differ only by case are left out of the comparison: encoding/json
+// takes the last such key in the input, whose order Unmarshal does not see.
 func FuzzUnmarshal(f *testing.F) {
 	for _, s := range fuzzSeeds {
 		f.Add([]byte(s))
@@ -58,6 +62,10 @@ func FuzzUnmarshal(f *testing.F) {
 		if err := json.Unmarshal(data, &want); err != nil {
 			return
 		}
+		var tree any
+		if json.Unmarshal(data, &tree) != nil || hasFoldedDuplicates(tree) {
+			return
+		}
 		if err := Unmarshal(data, &got); err != nil {
 			t.Fatalf("encoding/json decodes %q, Unmarshal fails: %v", data, err)
 		}
@@ -65,4 +73,28 @@ func FuzzUnmarshal(f *testing.F) {
 			t.Fatalf("decoding %q\n got %+v\nwant %+v", data, got, want)
 		}
 	})
+}
+
+// hasFoldedDuplicates reports whether any object in v has two keys that differ only by
+// case.
+func hasFoldedDuplicates(v any) bool {
+	switch x := v.(type) {
+	case map[string]any:
+		seen := make(map[string]bool, len(x))
+		for k, e := range x {
+			f := strings.ToLower(k)
+			if seen[f] {
+				return true
+			}
+			seen[f] = true
+			if hasFoldedDuplicates(e) {
+				return true
+			}
+		}
+	case []any:
+		if slices.ContainsFunc(x, hasFoldedDuplicates) {
+			return true
+		}
+	}
+	return false
 }
