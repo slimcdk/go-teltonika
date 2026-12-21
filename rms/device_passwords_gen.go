@@ -14,6 +14,8 @@ import (
 // Download calls POST /tasks/{id}/download/passwords (operation downloadDevicePasswords).
 //
 // The answer is a file, returned as is.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20passwords/downloadDevicePasswords
 func (s *DevicePasswordsService) Download(ctx context.Context, id string, body *DevicePasswordsDownloadRequest, opts ...RequestOption) (*Download, error) {
 	r := request{method: http.MethodPost, path: "/tasks/" + url.PathEscape(id) + "/download/passwords", opts: opts}
 	if body != nil {
@@ -29,6 +31,8 @@ func (s *DevicePasswordsService) Download(ctx context.Context, id string, body *
 // Generate calls POST /devices/passwords/generate (operation generateDevicePassword).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20passwords/generateDevicePassword
 func (s *DevicePasswordsService) Generate(ctx context.Context, body *DevicePasswordsGenerateRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/passwords/generate", opts: opts}
 	if body != nil {
@@ -48,6 +52,8 @@ func (s *DevicePasswordsService) Generate(ctx context.Context, body *DevicePassw
 // ListTasks calls GET /devices/passwords/generated/tasks (operation getDevicePasswordsTasksList).
 //
 // It returns one page; ListTasksAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20passwords/getDevicePasswordsTasksList
 func (s *DevicePasswordsService) ListTasks(ctx context.Context, params *DevicePasswordsListTasksParams, opts ...RequestOption) (*Page[PasswordTask], error) {
 	r := request{method: http.MethodGet, path: "/devices/passwords/generated/tasks", opts: opts}
 	r.query = params.values()
@@ -79,6 +85,8 @@ func (s *DevicePasswordsService) ListTasksAll(ctx context.Context, params *Devic
 // Set calls POST /devices/passwords/set (operation setDevicePassword).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20passwords/setDevicePassword
 func (s *DevicePasswordsService) Set(ctx context.Context, body *DevicePasswordsSetRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/passwords/set", opts: opts}
 	if body != nil {
@@ -96,6 +104,8 @@ func (s *DevicePasswordsService) Set(ctx context.Context, body *DevicePasswordsS
 }
 
 // TaskDevices calls GET /tasks/{id}/devices (operation getTaskDevices).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20passwords/getTaskDevices
 func (s *DevicePasswordsService) TaskDevices(ctx context.Context, id string, opts ...RequestOption) ([]PasswordTaskDevice, error) {
 	r := request{method: http.MethodGet, path: "/tasks/" + url.PathEscape(id) + "/devices", opts: opts}
 	var out []PasswordTaskDevice
@@ -111,6 +121,8 @@ func (s *DevicePasswordsService) TaskDevices(ctx context.Context, id string, opt
 //
 // When RMS carries the request out for some entries only, it returns the result
 // together with an error that matches ErrPartial.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20passwords/uploadDevicePasswords
 func (s *DevicePasswordsService) Upload(ctx context.Context, body *DevicePasswordsUploadRequest, opts ...RequestOption) ([]int64, *Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/passwords/upload", opts: opts}
 	if body != nil {

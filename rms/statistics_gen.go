@@ -15,6 +15,8 @@ import (
 // connection_type_2, wan_state, operator, operator_2, information_updated,
 // modem_manufacturer, modem_manufacturer_2, modem_firmware, modem_firmware_2,
 // modem_model, modem_model_2, task).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/statistics/aggregatedDevicehStats
 func (s *StatisticsService) Devices(ctx context.Context, charts string, params *StatisticsDevicesParams, opts ...RequestOption) (*DeviceStatistics, error) {
 	r := request{method: http.MethodGet, path: "/devices/statistics", opts: opts}
 	r.query = params.values()
@@ -30,6 +32,8 @@ func (s *StatisticsService) Devices(ctx context.Context, charts string, params *
 //
 // startDate is the query parameter "start_date"; endDate is the query parameter
 // "end_date"; companyID is the query parameter "company_id".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/statistics/getStatisticsOfOnlineDevices
 func (s *StatisticsService) OnlineDevices(ctx context.Context, startDate string, endDate string, companyID int64, params *StatisticsOnlineDevicesParams, opts ...RequestOption) (*OnlineDeviceStatistics, error) {
 	r := request{method: http.MethodGet, path: "/statistics/devices/online", opts: opts}
 	r.query = params.values()

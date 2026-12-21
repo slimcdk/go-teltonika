@@ -12,6 +12,8 @@ import (
 // DeleteProfile calls DELETE /devices/configuration/esim-profile (operation esimDelete).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/esim/esimDelete
 func (s *ESIMService) DeleteProfile(ctx context.Context, body *ESIMDeleteProfileRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/devices/configuration/esim-profile", opts: opts}
 	if body != nil {
@@ -31,6 +33,8 @@ func (s *ESIMService) DeleteProfile(ctx context.Context, body *ESIMDeleteProfile
 // ImportProfiles calls POST /devices/configuration/esim-profile/import (operation esimImport).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/esim/esimImport
 func (s *ESIMService) ImportProfiles(ctx context.Context, body *ESIMImportProfilesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/configuration/esim-profile/import", opts: opts}
 	if body != nil {
@@ -50,6 +54,8 @@ func (s *ESIMService) ImportProfiles(ctx context.Context, body *ESIMImportProfil
 // SetProfile calls POST /devices/configuration/esim-profile (operation esimSet).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/esim/esimSet
 func (s *ESIMService) SetProfile(ctx context.Context, body *ESIMSetProfileRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/configuration/esim-profile", opts: opts}
 	if body != nil {
@@ -69,6 +75,8 @@ func (s *ESIMService) SetProfile(ctx context.Context, body *ESIMSetProfileReques
 // UpdateProfile calls PUT /devices/configuration/esim-profile (operation esimUpdate).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/esim/esimUpdate
 func (s *ESIMService) UpdateProfile(ctx context.Context, body *ESIMUpdateProfileRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/devices/configuration/esim-profile", opts: opts}
 	if body != nil {

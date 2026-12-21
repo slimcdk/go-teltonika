@@ -12,6 +12,8 @@ import (
 )
 
 // AssignConfig calls PUT /data-collect/configs/assign (operation assignConfigToDevice).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/data%20collect/assignConfigToDevice
 func (s *DataCollectService) AssignConfig(ctx context.Context, body *DataCollectAssignConfigRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/data-collect/configs/assign", opts: opts}
 	if body != nil {
@@ -26,6 +28,8 @@ func (s *DataCollectService) AssignConfig(ctx context.Context, body *DataCollect
 }
 
 // CreateConfig calls POST /data-collect/configs.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/data%20collect
 func (s *DataCollectService) CreateConfig(ctx context.Context, body *DataCollectCreateConfigRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/data-collect/configs", opts: opts}
 	if body != nil {
@@ -40,6 +44,8 @@ func (s *DataCollectService) CreateConfig(ctx context.Context, body *DataCollect
 }
 
 // DeleteConfig calls DELETE /data-collect/configs/{id}.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/data%20collect
 func (s *DataCollectService) DeleteConfig(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/data-collect/configs/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -50,6 +56,8 @@ func (s *DataCollectService) DeleteConfig(ctx context.Context, id int64, opts ..
 //
 // startDate is the query parameter "start_date"; endDate is the query parameter
 // "end_date".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/data%20collect/getDataCollectAll
 func (s *DataCollectService) DeviceData(ctx context.Context, id int64, startDate string, endDate string, params *DataCollectDeviceDataParams, opts ...RequestOption) ([]DataCollectDeviceDataItem, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/custom-data", opts: opts}
 	r.query = params.values()
@@ -63,6 +71,8 @@ func (s *DataCollectService) DeviceData(ctx context.Context, id int64, startDate
 }
 
 // Fields calls GET /devices/data/fields (operation getDataCollectFields).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/data%20collect/getDataCollectFields
 func (s *DataCollectService) Fields(ctx context.Context, opts ...RequestOption) ([]DataCollectField, error) {
 	r := request{method: http.MethodGet, path: "/devices/data/fields", opts: opts}
 	var out []DataCollectField
@@ -75,6 +85,8 @@ func (s *DataCollectService) Fields(ctx context.Context, opts ...RequestOption) 
 // Graph calls GET /data-collect/data/graph (operation getDataCollectGraph).
 //
 // field is the query parameter "field".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/data%20collect/getDataCollectGraph
 func (s *DataCollectService) Graph(ctx context.Context, field string, opts ...RequestOption) (*DataCollectGraphResult, error) {
 	r := request{method: http.MethodGet, path: "/data-collect/data/graph", opts: opts}
 	r.query = url.Values{}
@@ -87,6 +99,8 @@ func (s *DataCollectService) Graph(ctx context.Context, field string, opts ...Re
 }
 
 // ListAssigned calls GET /data-collect/configs/assigned.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/data%20collect
 func (s *DataCollectService) ListAssigned(ctx context.Context, params *DataCollectListAssignedParams, opts ...RequestOption) ([]DataCollectListAssignedItem, error) {
 	r := request{method: http.MethodGet, path: "/data-collect/configs/assigned", opts: opts}
 	r.query = params.values()
@@ -98,6 +112,8 @@ func (s *DataCollectService) ListAssigned(ctx context.Context, params *DataColle
 }
 
 // ListConfigs calls GET /data-collect/configs (operation getDataCollectList).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/data%20collect/getDataCollectList
 func (s *DataCollectService) ListConfigs(ctx context.Context, opts ...RequestOption) ([]DataCollectConfig, error) {
 	r := request{method: http.MethodGet, path: "/data-collect/configs", opts: opts}
 	var out []DataCollectConfig
@@ -108,6 +124,8 @@ func (s *DataCollectService) ListConfigs(ctx context.Context, opts ...RequestOpt
 }
 
 // Logs calls GET /data-collect/configs/logs (operation getDataCollectLogs).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/data%20collect/getDataCollectLogs
 func (s *DataCollectService) Logs(ctx context.Context, params *DataCollectLogsParams, opts ...RequestOption) ([]DataCollectLog, error) {
 	r := request{method: http.MethodGet, path: "/data-collect/configs/logs", opts: opts}
 	r.query = params.values()
@@ -119,6 +137,8 @@ func (s *DataCollectService) Logs(ctx context.Context, params *DataCollectLogsPa
 }
 
 // UnassignConfig calls PUT /data-collect/configs/{id}/unassign (operation unassignConfigFromDevice).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/data%20collect/unassignConfigFromDevice
 func (s *DataCollectService) UnassignConfig(ctx context.Context, id int64, body *DataCollectUnassignConfigRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/data-collect/configs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/unassign", opts: opts}
 	if body != nil {
@@ -133,6 +153,8 @@ func (s *DataCollectService) UnassignConfig(ctx context.Context, id int64, body 
 }
 
 // UpdateConfig calls PUT /data-collect/configs/{id}.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/data%20collect
 func (s *DataCollectService) UpdateConfig(ctx context.Context, id int64, body *DataCollectUpdateConfigRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/data-collect/configs/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
@@ -149,6 +171,8 @@ func (s *DataCollectService) UpdateConfig(ctx context.Context, id int64, body *D
 // Values calls GET /data-collect/data/values (operation getDataCollectValues).
 //
 // field is the query parameter "field".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/data%20collect/getDataCollectValues
 func (s *DataCollectService) Values(ctx context.Context, field string, opts ...RequestOption) (*DataCollectValuesResult, error) {
 	r := request{method: http.MethodGet, path: "/data-collect/data/values", opts: opts}
 	r.query = url.Values{}

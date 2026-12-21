@@ -15,6 +15,8 @@ import (
 // AddDevices calls POST /wanplex/hubs/{hub_id}/devices (operation wanplexDevicesAdd).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexDevicesAdd
 func (s *WANPlexService) AddDevices(ctx context.Context, hubID int64, body *WANPlexAddDevicesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/wanplex/hubs/" + url.PathEscape(strconv.FormatInt(hubID, 10)) + "/devices", opts: opts}
 	if body != nil {
@@ -34,6 +36,8 @@ func (s *WANPlexService) AddDevices(ctx context.Context, hubID int64, body *WANP
 // AssignedInterfaces calls GET /wanplex/devices/interfaces/assigned (operation wanplexDeviceAssignedInterfacesGet).
 //
 // It returns one page; AssignedInterfacesAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexDeviceAssignedInterfacesGet
 func (s *WANPlexService) AssignedInterfaces(ctx context.Context, params *WANPlexAssignedInterfacesParams, opts ...RequestOption) (*Page[WANPlexAssignedInterfacesItem], error) {
 	r := request{method: http.MethodGet, path: "/wanplex/devices/interfaces/assigned", opts: opts}
 	r.query = params.values()
@@ -65,6 +69,8 @@ func (s *WANPlexService) AssignedInterfacesAll(ctx context.Context, params *WANP
 // ConnectionLogs calls GET /wanplex/hubs/connection-logs (operation wanplexConnectionLogsGet).
 //
 // It returns one page; ConnectionLogsAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexConnectionLogsGet
 func (s *WANPlexService) ConnectionLogs(ctx context.Context, params *WANPlexConnectionLogsParams, opts ...RequestOption) (*Page[WANPlexConnectionLogsItem], error) {
 	r := request{method: http.MethodGet, path: "/wanplex/hubs/connection-logs", opts: opts}
 	r.query = params.values()
@@ -96,6 +102,8 @@ func (s *WANPlexService) ConnectionLogsAll(ctx context.Context, params *WANPlexC
 // CreateHub calls POST /wanplex/hubs (operation wanplexHubCreate).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexHubCreate
 func (s *WANPlexService) CreateHub(ctx context.Context, body *WANPlexCreateHubRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/wanplex/hubs", opts: opts}
 	if body != nil {
@@ -115,6 +123,8 @@ func (s *WANPlexService) CreateHub(ctx context.Context, body *WANPlexCreateHubRe
 // DeleteHub calls DELETE /wanplex/hubs/{id} (operation wanplexHubDelete).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexHubDelete
 func (s *WANPlexService) DeleteHub(ctx context.Context, id int64, body *WANPlexDeleteHubRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/wanplex/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
@@ -136,6 +146,8 @@ func (s *WANPlexService) DeleteHub(ctx context.Context, id int64, body *WANPlexD
 // RMS runs the action in the background: follow it with the returned Job.
 //
 // deviceID is the query parameter "device_id".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexDeviceInterfacesGet
 func (s *WANPlexService) DeviceInterfaces(ctx context.Context, deviceID string, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/wanplex/devices/interfaces", opts: opts}
 	r.query = url.Values{}
@@ -150,6 +162,8 @@ func (s *WANPlexService) DeviceInterfaces(ctx context.Context, deviceID string, 
 // DownloadServerFile calls GET /wanplex/hubs/files/{id}/download (operation wanplexServerFileDownload).
 //
 // The answer is a file, returned as is.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexServerFileDownload
 func (s *WANPlexService) DownloadServerFile(ctx context.Context, id int64, opts ...RequestOption) (*Download, error) {
 	r := request{method: http.MethodGet, path: "/wanplex/hubs/files/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/download", opts: opts}
 	return s.core.download(ctx, r)
@@ -158,6 +172,8 @@ func (s *WANPlexService) DownloadServerFile(ctx context.Context, id int64, opts 
 // ListDevices calls GET /wanplex/devices (operation wanplexDevicesGet).
 //
 // It returns one page; ListDevicesAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexDevicesGet
 func (s *WANPlexService) ListDevices(ctx context.Context, params *WANPlexListDevicesParams, opts ...RequestOption) (*Page[WANPlexDevice], error) {
 	r := request{method: http.MethodGet, path: "/wanplex/devices", opts: opts}
 	r.query = params.values()
@@ -189,6 +205,8 @@ func (s *WANPlexService) ListDevicesAll(ctx context.Context, params *WANPlexList
 // ListHubs calls GET /wanplex/hubs (operation wanplexHubsGet).
 //
 // It returns one page; ListHubsAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexHubsGet
 func (s *WANPlexService) ListHubs(ctx context.Context, params *WANPlexListHubsParams, opts ...RequestOption) (*Page[WANPlexHub], error) {
 	r := request{method: http.MethodGet, path: "/wanplex/hubs", opts: opts}
 	r.query = params.values()
@@ -220,6 +238,8 @@ func (s *WANPlexService) ListHubsAll(ctx context.Context, params *WANPlexListHub
 // MoveDevices calls POST /wanplex/devices/move (operation wanplexDevicesMove).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexDevicesMove
 func (s *WANPlexService) MoveDevices(ctx context.Context, body *WANPlexMoveDevicesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/wanplex/devices/move", opts: opts}
 	if body != nil {
@@ -239,6 +259,8 @@ func (s *WANPlexService) MoveDevices(ctx context.Context, body *WANPlexMoveDevic
 // RemoveDevices calls DELETE /wanplex/devices (operation wanplexDevicesRemove).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexDevicesRemove
 func (s *WANPlexService) RemoveDevices(ctx context.Context, body *WANPlexRemoveDevicesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/wanplex/devices", opts: opts}
 	if body != nil {
@@ -258,6 +280,8 @@ func (s *WANPlexService) RemoveDevices(ctx context.Context, body *WANPlexRemoveD
 // RequestHubDownload calls GET /wanplex/hubs/{id}/download (operation wanplexHubDownloadRequest).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexHubDownloadRequest
 func (s *WANPlexService) RequestHubDownload(ctx context.Context, id int64, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/wanplex/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/download", opts: opts}
 	meta, err := s.core.call(ctx, r, nil)
@@ -270,6 +294,8 @@ func (s *WANPlexService) RequestHubDownload(ctx context.Context, id int64, opts 
 // ResyncDevices calls POST /wanplex/devices/resync (operation wanplexDevicesResync).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexDevicesResync
 func (s *WANPlexService) ResyncDevices(ctx context.Context, body *WANPlexResyncDevicesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/wanplex/devices/resync", opts: opts}
 	if body != nil {
@@ -289,6 +315,8 @@ func (s *WANPlexService) ResyncDevices(ctx context.Context, body *WANPlexResyncD
 // SetDevicesDNS calls PUT /wanplex/devices/dns (operation wanplexDevicesDns).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexDevicesDns
 func (s *WANPlexService) SetDevicesDNS(ctx context.Context, body *WANPlexSetDevicesDNSRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/wanplex/devices/dns", opts: opts}
 	if body != nil {
@@ -308,6 +336,8 @@ func (s *WANPlexService) SetDevicesDNS(ctx context.Context, body *WANPlexSetDevi
 // SetDevicesFailback calls PUT /wanplex/devices/failback (operation wanplexDevicesFailback).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexDevicesFailback
 func (s *WANPlexService) SetDevicesFailback(ctx context.Context, body *WANPlexSetDevicesFailbackRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/wanplex/devices/failback", opts: opts}
 	if body != nil {
@@ -327,6 +357,8 @@ func (s *WANPlexService) SetDevicesFailback(ctx context.Context, body *WANPlexSe
 // SetDevicesLicense calls PUT /wanplex/devices/license (operation wanplexDevicesLicense).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexDevicesLicense
 func (s *WANPlexService) SetDevicesLicense(ctx context.Context, body *WANPlexSetDevicesLicenseRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/wanplex/devices/license", opts: opts}
 	if body != nil {
@@ -346,6 +378,8 @@ func (s *WANPlexService) SetDevicesLicense(ctx context.Context, body *WANPlexSet
 // SetDevicesState calls PUT /wanplex/devices/{state} (operation wanplexDevicesSwitchState).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexDevicesSwitchState
 func (s *WANPlexService) SetDevicesState(ctx context.Context, state string, body *WANPlexSetDevicesStateRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/wanplex/devices/" + url.PathEscape(state), opts: opts}
 	if body != nil {
@@ -365,6 +399,8 @@ func (s *WANPlexService) SetDevicesState(ctx context.Context, state string, body
 // SetHubState calls PUT /wanplex/hubs/{id}/{state} (operation wanplexHubSwitchState).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexHubSwitchState
 func (s *WANPlexService) SetHubState(ctx context.Context, id int64, state string, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/wanplex/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/" + url.PathEscape(state), opts: opts}
 	meta, err := s.core.call(ctx, r, nil)
@@ -377,6 +413,8 @@ func (s *WANPlexService) SetHubState(ctx context.Context, id int64, state string
 // UpdateDevices calls PUT /wanplex/devices (operation wanplexDevicesUpdate).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexDevicesUpdate
 func (s *WANPlexService) UpdateDevices(ctx context.Context, body *WANPlexUpdateDevicesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/wanplex/devices", opts: opts}
 	if body != nil {
@@ -396,6 +434,8 @@ func (s *WANPlexService) UpdateDevices(ctx context.Context, body *WANPlexUpdateD
 // UpdateHub calls PUT /wanplex/hubs/{id} (operation wanplexHubEdit).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wanplex/wanplexHubEdit
 func (s *WANPlexService) UpdateHub(ctx context.Context, id int64, body *WANPlexUpdateHubRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/wanplex/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {

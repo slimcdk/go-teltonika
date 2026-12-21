@@ -15,6 +15,8 @@ import (
 // AddDevices calls POST /vpn/hubs/{id}/devices (operation addDeviceToVPNHubs).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/addDeviceToVPNHubs
 func (s *VPNService) AddDevices(ctx context.Context, id int64, body *VPNAddDevicesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/devices", opts: opts}
 	if body != nil {
@@ -34,6 +36,8 @@ func (s *VPNService) AddDevices(ctx context.Context, id int64, body *VPNAddDevic
 // CreateCustomUserConfig calls POST /vpn/hubs/users/custom (operation createVPNhubsUsersConfig).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20users/createVPNhubsUsersConfig
 func (s *VPNService) CreateCustomUserConfig(ctx context.Context, body *VPNCreateCustomUserConfigRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/vpn/hubs/users/custom", opts: opts}
 	if body != nil {
@@ -53,6 +57,8 @@ func (s *VPNService) CreateCustomUserConfig(ctx context.Context, body *VPNCreate
 // CreateDHCPOptions calls POST /vpn/hubs/{id}/dhcp (operation createVPNDhcpOptions).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20hub%20dhcp/createVPNDhcpOptions
 func (s *VPNService) CreateDHCPOptions(ctx context.Context, id int64, body *VPNCreateDHCPOptionsRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/dhcp", opts: opts}
 	if body != nil {
@@ -72,6 +78,8 @@ func (s *VPNService) CreateDHCPOptions(ctx context.Context, id int64, body *VPNC
 // CreateHub calls POST /vpn/hubs (operation createVPNhubs).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/createVPNhubs
 func (s *VPNService) CreateHub(ctx context.Context, body *VPNCreateHubRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/vpn/hubs", opts: opts}
 	if body != nil {
@@ -91,6 +99,8 @@ func (s *VPNService) CreateHub(ctx context.Context, body *VPNCreateHubRequest, o
 // CreateRoutes calls POST /vpn/hubs/routes (operation createVPNHubsRoutes).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20hub%20routes/createVPNHubsRoutes
 func (s *VPNService) CreateRoutes(ctx context.Context, body *VPNCreateRoutesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/vpn/hubs/routes", opts: opts}
 	if body != nil {
@@ -110,6 +120,8 @@ func (s *VPNService) CreateRoutes(ctx context.Context, body *VPNCreateRoutesRequ
 // CreateUsers calls POST /vpn/hubs/users (operation createVPNhubsUsers).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20users/createVPNhubsUsers
 func (s *VPNService) CreateUsers(ctx context.Context, body *VPNCreateUsersRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/vpn/hubs/users", opts: opts}
 	if body != nil {
@@ -129,6 +141,8 @@ func (s *VPNService) CreateUsers(ctx context.Context, body *VPNCreateUsersReques
 // DHCPOptions calls GET /vpn/hubs/{id}/dhcp (operation getVPNDhcpOptions).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20hub%20dhcp/getVPNDhcpOptions
 func (s *VPNService) DHCPOptions(ctx context.Context, id int64, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/dhcp", opts: opts}
 	meta, err := s.core.call(ctx, r, nil)
@@ -141,6 +155,8 @@ func (s *VPNService) DHCPOptions(ctx context.Context, id int64, opts ...RequestO
 // DeleteDHCPOptions calls DELETE /vpn/hubs/{id}/dhcp (operation deleteVPNDhcpOptions).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20hub%20dhcp/deleteVPNDhcpOptions
 func (s *VPNService) DeleteDHCPOptions(ctx context.Context, id int64, body *VPNDeleteDHCPOptionsRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/dhcp", opts: opts}
 	if body != nil {
@@ -160,6 +176,8 @@ func (s *VPNService) DeleteDHCPOptions(ctx context.Context, id int64, body *VPND
 // DeleteHubs calls DELETE /vpn/hubs (operation deleteVPNhubs).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/deleteVPNhubs
 func (s *VPNService) DeleteHubs(ctx context.Context, body *VPNDeleteHubsRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/vpn/hubs", opts: opts}
 	if body != nil {
@@ -179,6 +197,8 @@ func (s *VPNService) DeleteHubs(ctx context.Context, body *VPNDeleteHubsRequest,
 // DeleteRoute calls DELETE /vpn/hubs/routes/{id} (operation deleteVPNHubsRoutes).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20hub%20routes/deleteVPNHubsRoutes
 func (s *VPNService) DeleteRoute(ctx context.Context, id int64, body *VPNDeleteRouteRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/vpn/hubs/routes/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
@@ -198,6 +218,8 @@ func (s *VPNService) DeleteRoute(ctx context.Context, id int64, body *VPNDeleteR
 // DeleteUser calls DELETE /vpn/hubs/users/{id} (operation deleteVPNhubsUsersConfig).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20users/deleteVPNhubsUsersConfig
 func (s *VPNService) DeleteUser(ctx context.Context, id int64, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/vpn/hubs/users/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	meta, err := s.core.call(ctx, r, nil)
@@ -210,6 +232,8 @@ func (s *VPNService) DeleteUser(ctx context.Context, id int64, opts ...RequestOp
 // DeviceRules calls GET /vpn/hubs/{id}/devices/rules (operation getVPNHubsDevicesForwardingRules).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/getVPNHubsDevicesForwardingRules
 func (s *VPNService) DeviceRules(ctx context.Context, id int64, params *VPNDeviceRulesParams, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/devices/rules", opts: opts}
 	r.query = params.values()
@@ -223,6 +247,8 @@ func (s *VPNService) DeviceRules(ctx context.Context, id int64, params *VPNDevic
 // HubConnectionLogs calls GET /vpn/hubs/{id}/logs/user-connections (operation getVPNHubConnectionLogs).
 //
 // It returns one page; HubConnectionLogsAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/getVPNHubConnectionLogs
 func (s *VPNService) HubConnectionLogs(ctx context.Context, id int64, params *VPNHubConnectionLogsParams, opts ...RequestOption) (*Page[VPNHubConnectionLogsItem], error) {
 	r := request{method: http.MethodGet, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/logs/user-connections", opts: opts}
 	r.query = params.values()
@@ -254,6 +280,8 @@ func (s *VPNService) HubConnectionLogsAll(ctx context.Context, id int64, params 
 // HubInfo calls GET /vpn/hubs/{id}/info (operation getVPNHubsInfo).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/getVPNHubsInfo
 func (s *VPNService) HubInfo(ctx context.Context, id int64, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/info", opts: opts}
 	meta, err := s.core.call(ctx, r, nil)
@@ -267,6 +295,8 @@ func (s *VPNService) HubInfo(ctx context.Context, id int64, opts ...RequestOptio
 //
 // startDate is the query parameter "start_date"; endDate is the query parameter
 // "end_date".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/getVPNhubLogs
 func (s *VPNService) HubLogs(ctx context.Context, id int64, startDate string, endDate string, opts ...RequestOption) ([]VPNHubLogsItem, error) {
 	r := request{method: http.MethodGet, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/logs", opts: opts}
 	r.query = url.Values{}
@@ -282,6 +312,8 @@ func (s *VPNService) HubLogs(ctx context.Context, id int64, startDate string, en
 // HubSessions calls GET /vpn/hubs/{id}/sessions (operation getVPNHubsSession).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/getVPNHubsSession
 func (s *VPNService) HubSessions(ctx context.Context, id int64, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/sessions", opts: opts}
 	meta, err := s.core.call(ctx, r, nil)
@@ -292,6 +324,8 @@ func (s *VPNService) HubSessions(ctx context.Context, id int64, opts ...RequestO
 }
 
 // HubZones calls GET /vpn/hubs/zones (operation getVPNHubsZones).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/getVPNHubsZones
 func (s *VPNService) HubZones(ctx context.Context, opts ...RequestOption) ([]VPNHubZonesItem, error) {
 	r := request{method: http.MethodGet, path: "/vpn/hubs/zones", opts: opts}
 	var out []VPNHubZonesItem
@@ -304,6 +338,8 @@ func (s *VPNService) HubZones(ctx context.Context, opts ...RequestOption) ([]VPN
 // ListHubs calls GET /vpn/hubs (operation getVPNhubs).
 //
 // It returns one page; ListHubsAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/getVPNhubs
 func (s *VPNService) ListHubs(ctx context.Context, params *VPNListHubsParams, opts ...RequestOption) (*Page[VPNHub], error) {
 	r := request{method: http.MethodGet, path: "/vpn/hubs", opts: opts}
 	r.query = params.values()
@@ -335,6 +371,8 @@ func (s *VPNService) ListHubsAll(ctx context.Context, params *VPNListHubsParams,
 // ListRoutes calls GET /vpn/hubs/routes (operation getVPNHubsRoutes).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20hub%20routes/getVPNHubsRoutes
 func (s *VPNService) ListRoutes(ctx context.Context, params *VPNListRoutesParams, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/vpn/hubs/routes", opts: opts}
 	r.query = params.values()
@@ -348,6 +386,8 @@ func (s *VPNService) ListRoutes(ctx context.Context, params *VPNListRoutesParams
 // ListUsers calls GET /vpn/hubs/users (operation getVPNhubsUsers).
 //
 // It returns one page; ListUsersAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20users/getVPNhubsUsers
 func (s *VPNService) ListUsers(ctx context.Context, params *VPNListUsersParams, opts ...RequestOption) (*Page[VPNUser], error) {
 	r := request{method: http.MethodGet, path: "/vpn/hubs/users", opts: opts}
 	r.query = params.values()
@@ -379,6 +419,8 @@ func (s *VPNService) ListUsersAll(ctx context.Context, params *VPNListUsersParam
 // QuickConnect calls POST /vpn/hubs/connect (operation createQuickVPNHubs).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/createQuickVPNHubs
 func (s *VPNService) QuickConnect(ctx context.Context, body *VPNQuickConnectRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/vpn/hubs/connect", opts: opts}
 	if body != nil {
@@ -398,6 +440,8 @@ func (s *VPNService) QuickConnect(ctx context.Context, body *VPNQuickConnectRequ
 // QuickHubRoutes calls GET /vpn/quick-hubs/{id}/routes (operation getQuickVPNHubsRoutes).
 //
 // It returns one page; QuickHubRoutesAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20hub%20routes/getQuickVPNHubsRoutes
 func (s *VPNService) QuickHubRoutes(ctx context.Context, id int64, params *VPNQuickHubRoutesParams, opts ...RequestOption) (*Page[VPNQuickHubRoutesItem], error) {
 	r := request{method: http.MethodGet, path: "/vpn/quick-hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/routes", opts: opts}
 	r.query = params.values()
@@ -429,6 +473,8 @@ func (s *VPNService) QuickHubRoutesAll(ctx context.Context, id int64, params *VP
 // QuickHubUserConfig calls GET /vpn/quick-hubs/{id}/users/config (operation createQuickVPNHubsCustomUsers).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20users/createQuickVPNHubsCustomUsers
 func (s *VPNService) QuickHubUserConfig(ctx context.Context, id int64, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/vpn/quick-hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/users/config", opts: opts}
 	meta, err := s.core.call(ctx, r, nil)
@@ -441,6 +487,8 @@ func (s *VPNService) QuickHubUserConfig(ctx context.Context, id int64, opts ...R
 // RemoveDevices calls DELETE /vpn/hubs/{id}/devices (operation deleteDeviceToVPNHubs).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/deleteDeviceToVPNHubs
 func (s *VPNService) RemoveDevices(ctx context.Context, id int64, body *VPNRemoveDevicesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/devices", opts: opts}
 	if body != nil {
@@ -460,6 +508,8 @@ func (s *VPNService) RemoveDevices(ctx context.Context, id int64, body *VPNRemov
 // RenewUserCertificate calls PUT /vpn/hubs/users/{id}/renew-cert (operation renewVPNUserCertificate).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20users/renewVPNUserCertificate
 func (s *VPNService) RenewUserCertificate(ctx context.Context, id int64, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/vpn/hubs/users/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/renew-cert", opts: opts}
 	meta, err := s.core.call(ctx, r, nil)
@@ -472,6 +522,8 @@ func (s *VPNService) RenewUserCertificate(ctx context.Context, id int64, opts ..
 // SyncDevice calls POST /vpn/hubs/{id}/devices/{device_id}/sync (operation syncVPNConfigToDevice).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/syncVPNConfigToDevice
 func (s *VPNService) SyncDevice(ctx context.Context, id int64, deviceID string, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/devices/" + url.PathEscape(deviceID) + "/sync", opts: opts}
 	meta, err := s.core.call(ctx, r, nil)
@@ -484,6 +536,8 @@ func (s *VPNService) SyncDevice(ctx context.Context, id int64, deviceID string, 
 // ToggleHub calls PUT /vpn/hubs/{id}/toggle (operation toggleVPNhubs).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/toggleVPNhubs
 func (s *VPNService) ToggleHub(ctx context.Context, id int64, body *VPNToggleHubRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/toggle", opts: opts}
 	if body != nil {
@@ -503,6 +557,8 @@ func (s *VPNService) ToggleHub(ctx context.Context, id int64, body *VPNToggleHub
 // ToggleUser calls POST /vpn/hubs/users/{id}/toggle (operation toggleVPNUsers).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20users/toggleVPNUsers
 func (s *VPNService) ToggleUser(ctx context.Context, id int64, body *VPNToggleUserRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/vpn/hubs/users/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/toggle", opts: opts}
 	if body != nil {
@@ -522,6 +578,8 @@ func (s *VPNService) ToggleUser(ctx context.Context, id int64, body *VPNToggleUs
 // UpdateDeviceRules calls POST /vpn/hubs/{id}/devices/{device_id}/rules (operation changeDeviceToVPNHubsRules).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/changeDeviceToVPNHubsRules
 func (s *VPNService) UpdateDeviceRules(ctx context.Context, id int64, deviceID string, body *VPNUpdateDeviceRulesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/devices/" + url.PathEscape(deviceID) + "/rules", opts: opts}
 	if body != nil {
@@ -539,6 +597,8 @@ func (s *VPNService) UpdateDeviceRules(ctx context.Context, id int64, deviceID s
 }
 
 // UpdateHub calls PUT /vpn/hubs/{id} (operation updateVPNhubs).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/updateVPNhubs
 func (s *VPNService) UpdateHub(ctx context.Context, id int64, body *VPNUpdateHubRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
@@ -555,6 +615,8 @@ func (s *VPNService) UpdateHub(ctx context.Context, id int64, body *VPNUpdateHub
 // UpdateHubSettings calls PUT /vpn/hubs/{id}/settings (operation settingVPNhubs).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/settingVPNhubs
 func (s *VPNService) UpdateHubSettings(ctx context.Context, id int64, body *VPNUpdateHubSettingsRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/settings", opts: opts}
 	if body != nil {
@@ -574,6 +636,8 @@ func (s *VPNService) UpdateHubSettings(ctx context.Context, id int64, body *VPNU
 // UpdateUser calls POST /vpn/hubs/users/{id} (operation setVPNhubsUsersConfig).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20users/setVPNhubsUsersConfig
 func (s *VPNService) UpdateUser(ctx context.Context, id int64, body *VPNUpdateUserRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/vpn/hubs/users/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
@@ -593,6 +657,8 @@ func (s *VPNService) UpdateUser(ctx context.Context, id int64, body *VPNUpdateUs
 // UserConfig calls GET /vpn/hubs/users/config (operation createVPNhubsCustomUsers).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn%20users/createVPNhubsCustomUsers
 func (s *VPNService) UserConfig(ctx context.Context, params *VPNUserConfigParams, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/vpn/hubs/users/config", opts: opts}
 	r.query = params.values()
@@ -604,6 +670,8 @@ func (s *VPNService) UserConfig(ctx context.Context, params *VPNUserConfigParams
 }
 
 // UserLogs calls GET /vpn/hubs/{id}/users/{hub_user_id}/logs (operation getVPNhubUserLogs).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/vpn/getVPNhubUserLogs
 func (s *VPNService) UserLogs(ctx context.Context, id int64, hubUserID int64, opts ...RequestOption) ([]VPNUserLogsItem, error) {
 	r := request{method: http.MethodGet, path: "/vpn/hubs/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/users/" + url.PathEscape(strconv.FormatInt(hubUserID, 10)) + "/logs", opts: opts}
 	var out []VPNUserLogsItem

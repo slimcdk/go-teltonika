@@ -13,6 +13,8 @@ import (
 //
 // parameter is the query parameter "parameter"; startDate is the query parameter
 // "start_date"; endDate is the query parameter "end_date".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20graph/getCompanyGroupData
 func (s *DeviceGraphsService) CompanyData(ctx context.Context, id int64, parameter string, startDate string, endDate string, opts ...RequestOption) (*DeviceGraphsCompanyDataResult, error) {
 	r := request{method: http.MethodGet, path: "/devices/companies/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/data", opts: opts}
 	r.query = url.Values{}
@@ -30,6 +32,8 @@ func (s *DeviceGraphsService) CompanyData(ctx context.Context, id int64, paramet
 //
 // parameter is the query parameter "parameter"; startDate is the query parameter
 // "start_date"; endDate is the query parameter "end_date".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20graph/getCompanyDetailedGroup
 func (s *DeviceGraphsService) CompanyGroupData(ctx context.Context, id int64, parameter string, startDate string, endDate string, opts ...RequestOption) (*DeviceGraphsCompanyDataResult, error) {
 	r := request{method: http.MethodGet, path: "/devices/companies/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/group/data", opts: opts}
 	r.query = url.Values{}
@@ -47,6 +51,8 @@ func (s *DeviceGraphsService) CompanyGroupData(ctx context.Context, id int64, pa
 //
 // startDate is the query parameter "start_date"; endDate is the query parameter
 // "end_date".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20graph/getDeviceGraphData
 func (s *DeviceGraphsService) DeviceData(ctx context.Context, id int64, kind string, startDate string, endDate string, opts ...RequestOption) ([]DeviceGraphsDeviceDataItem, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/information/" + url.PathEscape(kind), opts: opts}
 	r.query = url.Values{}
@@ -63,6 +69,8 @@ func (s *DeviceGraphsService) DeviceData(ctx context.Context, id int64, kind str
 //
 // parameter is the query parameter "parameter"; startDate is the query parameter
 // "start_date"; endDate is the query parameter "end_date".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20graph/getTagGroupData
 func (s *DeviceGraphsService) TagData(ctx context.Context, id int64, parameter string, startDate string, endDate string, opts ...RequestOption) (*DeviceGraphsCompanyDataResult, error) {
 	r := request{method: http.MethodGet, path: "/devices/tags/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/data", opts: opts}
 	r.query = url.Values{}
@@ -80,6 +88,8 @@ func (s *DeviceGraphsService) TagData(ctx context.Context, id int64, parameter s
 //
 // parameter is the query parameter "parameter"; startDate is the query parameter
 // "start_date"; endDate is the query parameter "end_date".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20graph/getTagDetailedGroup
 func (s *DeviceGraphsService) TagGroupData(ctx context.Context, id int64, parameter string, startDate string, endDate string, opts ...RequestOption) (*DeviceGraphsCompanyDataResult, error) {
 	r := request{method: http.MethodGet, path: "/devices/tags/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/group/data", opts: opts}
 	r.query = url.Values{}

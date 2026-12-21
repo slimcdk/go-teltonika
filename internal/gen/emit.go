@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"go/format"
+	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -23,6 +24,7 @@ func emit(api *API, dir string) error {
 	for _, s := range api.Services {
 		files[fileName(s.Field)+"_gen.go"] = serviceFile(s)
 	}
+	files["operations_gen_test.go"] = operationsTestFile(api)
 	old, _ := filepath.Glob(filepath.Join(dir, "*_gen.go"))
 	for _, f := range old {
 		if _, keep := files[filepath.Base(f)]; !keep {
@@ -229,6 +231,9 @@ func method(b *strings.Builder, s *Service, m *Method) {
 			b.WriteString("// " + line + "\n")
 		}
 	}
+	if link := referenceLink(m); link != "" {
+		b.WriteString("//\n// Teltonika's reference: " + link + "\n")
+	}
 	if m.Deprecated {
 		b.WriteString("//\n// Deprecated: RMS marks this operation as deprecated.\n")
 	}
@@ -328,6 +333,22 @@ func method(b *strings.Builder, s *Service, m *Method) {
 		fmt.Fprintf(b, "\treturn all(ctx, p.Offset, p.Limit, func(ctx context.Context, offset, limit int64) (*Page[%s], error) {\n", m.Result.Type)
 		fmt.Fprintf(b, "\t\tp.Offset, p.Limit = offset, limit\n\t\treturn s.%s(%s)\n\t})\n}\n", m.Name, strings.Join(callArgs, ", "))
 	}
+}
+
+// referenceURL is Teltonika's API reference. Its links open an operation by its tag
+// and its operation ID, or a tag's operations by the tag alone.
+const referenceURL = "https://developers.rms.teltonika-networks.com/pages/api.html#/"
+
+// referenceLink returns the link to a method's operation in Teltonika's reference.
+func referenceLink(m *Method) string {
+	if m.Tag == "" {
+		return ""
+	}
+	link := referenceURL + url.PathEscape(m.Tag)
+	if m.OperationID != "" {
+		link += "/" + url.PathEscape(m.OperationID)
+	}
+	return link
 }
 
 func docNotes(m *Method) []string {

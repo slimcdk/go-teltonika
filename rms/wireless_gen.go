@@ -11,6 +11,8 @@ import (
 )
 
 // ForDevice calls GET /devices/{device_id}/wireless (operation wirelessGetDevice).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wireless/wirelessGetDevice
 func (s *WirelessService) ForDevice(ctx context.Context, deviceID int64, opts ...RequestOption) ([]WirelessForDeviceItem, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(deviceID, 10)) + "/wireless", opts: opts}
 	var out []WirelessForDeviceItem
@@ -23,6 +25,8 @@ func (s *WirelessService) ForDevice(ctx context.Context, deviceID int64, opts ..
 // Graph calls GET /devices/{device_id}/wireless/graph (operation wirelessGraph).
 //
 // wlan is the query parameter "wlan".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wireless/wirelessGraph
 func (s *WirelessService) Graph(ctx context.Context, deviceID int64, wlan string, opts ...RequestOption) ([]WirelessGraphItem, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(deviceID, 10)) + "/wireless/graph", opts: opts}
 	r.query = url.Values{}
@@ -39,6 +43,8 @@ func (s *WirelessService) Graph(ctx context.Context, deviceID int64, wlan string
 // It returns one page; ListAll walks all of them.
 //
 // wirelessID is the query parameter "wireless_id".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/wireless/wirelessGetAll
 func (s *WirelessService) List(ctx context.Context, wirelessID int64, params *WirelessListParams, opts ...RequestOption) (*Page[WirelessInterface], error) {
 	r := request{method: http.MethodGet, path: "/wireless", opts: opts}
 	r.query = params.values()

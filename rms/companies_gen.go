@@ -13,6 +13,8 @@ import (
 )
 
 // Create calls POST /companies (operation companyCreate).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/companies/companyCreate
 func (s *CompaniesService) Create(ctx context.Context, body *CompaniesCreateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/companies", opts: opts}
 	if body != nil {
@@ -29,6 +31,8 @@ func (s *CompaniesService) Create(ctx context.Context, body *CompaniesCreateRequ
 // DataPurchaseHistory calls GET /companies/data/history (operation companyDataPurchaseHistory).
 //
 // It returns one page; DataPurchaseHistoryAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/Company%20data%20purchase%20history/companyDataPurchaseHistory
 func (s *CompaniesService) DataPurchaseHistory(ctx context.Context, params *CompaniesDataPurchaseHistoryParams, opts ...RequestOption) (*Page[DataPurchase], error) {
 	r := request{method: http.MethodGet, path: "/companies/data/history", opts: opts}
 	r.query = params.values()
@@ -60,6 +64,8 @@ func (s *CompaniesService) DataPurchaseHistoryAll(ctx context.Context, params *C
 // Delete calls DELETE /companies/{id} (operation companyDelete).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/companies/companyDelete
 func (s *CompaniesService) Delete(ctx context.Context, id int64, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/companies/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	meta, err := s.core.call(ctx, r, nil)
@@ -70,6 +76,8 @@ func (s *CompaniesService) Delete(ctx context.Context, id int64, opts ...Request
 }
 
 // Get calls GET /companies/{id} (operation companyGet).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/companies/companyGet
 func (s *CompaniesService) Get(ctx context.Context, id int64, opts ...RequestOption) (*CompanyDetails, error) {
 	r := request{method: http.MethodGet, path: "/companies/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	var out CompanyDetails
@@ -82,6 +90,8 @@ func (s *CompaniesService) Get(ctx context.Context, id int64, opts ...RequestOpt
 // List calls GET /companies (operation companiesGet).
 //
 // It returns one page; ListAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/companies/companiesGet
 func (s *CompaniesService) List(ctx context.Context, params *CompaniesListParams, opts ...RequestOption) (*Page[Company], error) {
 	r := request{method: http.MethodGet, path: "/companies", opts: opts}
 	r.query = params.values()
@@ -111,6 +121,8 @@ func (s *CompaniesService) ListAll(ctx context.Context, params *CompaniesListPar
 }
 
 // Move calls POST /companies/move (operation companyMove).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/companies/companyMove
 func (s *CompaniesService) Move(ctx context.Context, body *CompaniesMoveRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/companies/move", opts: opts}
 	if body != nil {
@@ -125,6 +137,8 @@ func (s *CompaniesService) Move(ctx context.Context, body *CompaniesMoveRequest,
 }
 
 // Update calls PUT /companies/{id} (operation companyEdit).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/companies/companyEdit
 func (s *CompaniesService) Update(ctx context.Context, id int64, body *CompaniesUpdateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/companies/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {

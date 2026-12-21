@@ -13,6 +13,8 @@ import (
 )
 
 // AssignDevices calls PUT /automations/devices/assign (operation assignAutomationDevices).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/assignAutomationDevices
 func (s *AutomationsService) AssignDevices(ctx context.Context, body *AutomationsAssignDevicesRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/automations/devices/assign", opts: opts}
 	if body != nil {
@@ -27,6 +29,8 @@ func (s *AutomationsService) AssignDevices(ctx context.Context, body *Automation
 }
 
 // Create calls POST /automations (operation createAutomation).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/createAutomation
 func (s *AutomationsService) Create(ctx context.Context, body *AutomationsCreateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/automations", opts: opts}
 	if body != nil {
@@ -41,6 +45,8 @@ func (s *AutomationsService) Create(ctx context.Context, body *AutomationsCreate
 }
 
 // Delete calls DELETE /automations/{id} (operation deleteAutomation).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/deleteAutomation
 func (s *AutomationsService) Delete(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/automations/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -48,6 +54,8 @@ func (s *AutomationsService) Delete(ctx context.Context, id int64, opts ...Reque
 }
 
 // EvaluationLogs calls GET /automations/{id}/logs/{evaluation_id} (operation automationLogsByEvaluationGet).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/automationLogsByEvaluationGet
 func (s *AutomationsService) EvaluationLogs(ctx context.Context, id int64, evaluationID string, opts ...RequestOption) (*AutomationsEvaluationLogsResult, error) {
 	r := request{method: http.MethodGet, path: "/automations/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/logs/" + url.PathEscape(evaluationID), opts: opts}
 	var out AutomationsEvaluationLogsResult
@@ -58,6 +66,8 @@ func (s *AutomationsService) EvaluationLogs(ctx context.Context, id int64, evalu
 }
 
 // Get calls GET /automations/{id} (operation getAutomation).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/getAutomation
 func (s *AutomationsService) Get(ctx context.Context, id int64, opts ...RequestOption) (*Automation, error) {
 	r := request{method: http.MethodGet, path: "/automations/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	var out Automation
@@ -70,6 +80,8 @@ func (s *AutomationsService) Get(ctx context.Context, id int64, opts ...RequestO
 // List calls GET /automations (operation getAutomations).
 //
 // It returns one page; ListAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/getAutomations
 func (s *AutomationsService) List(ctx context.Context, params *AutomationsListParams, opts ...RequestOption) (*Page[Automation], error) {
 	r := request{method: http.MethodGet, path: "/automations", opts: opts}
 	r.query = params.values()
@@ -99,6 +111,8 @@ func (s *AutomationsService) ListAll(ctx context.Context, params *AutomationsLis
 }
 
 // ListDevices calls GET /automations/{id}/devices (operation automationDeviceGet).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/automationDeviceGet
 func (s *AutomationsService) ListDevices(ctx context.Context, id int64, params *AutomationsListDevicesParams, opts ...RequestOption) (*AutomationsListDevicesResult, error) {
 	r := request{method: http.MethodGet, path: "/automations/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/devices", opts: opts}
 	r.query = params.values()
@@ -110,6 +124,8 @@ func (s *AutomationsService) ListDevices(ctx context.Context, id int64, params *
 }
 
 // ListForDevice calls GET /devices/{id}/automations (operation getDeviceAutomations).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/getDeviceAutomations
 func (s *AutomationsService) ListForDevice(ctx context.Context, id int64, params *AutomationsListForDeviceParams, opts ...RequestOption) (*Automation, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/automations", opts: opts}
 	r.query = params.values()
@@ -121,6 +137,8 @@ func (s *AutomationsService) ListForDevice(ctx context.Context, id int64, params
 }
 
 // Logs calls GET /automations/{id}/logs (operation automationLogsGet).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/automationLogsGet
 func (s *AutomationsService) Logs(ctx context.Context, id int64, opts ...RequestOption) (*AutomationsLogsResult, error) {
 	r := request{method: http.MethodGet, path: "/automations/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/logs", opts: opts}
 	var out AutomationsLogsResult
@@ -131,6 +149,8 @@ func (s *AutomationsService) Logs(ctx context.Context, id int64, opts ...Request
 }
 
 // OverwriteDeviceAutomations calls PUT /devices/automations/overwrite (operation deviceAutomationsOverwrite).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/deviceAutomationsOverwrite
 func (s *AutomationsService) OverwriteDeviceAutomations(ctx context.Context, body *AutomationsOverwriteDeviceAutomationsRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/devices/automations/overwrite", opts: opts}
 	if body != nil {
@@ -145,6 +165,8 @@ func (s *AutomationsService) OverwriteDeviceAutomations(ctx context.Context, bod
 }
 
 // OverwriteDevices calls PUT /automations/devices/overwrite (operation automationDevicesOverwrite).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/automationDevicesOverwrite
 func (s *AutomationsService) OverwriteDevices(ctx context.Context, body *AutomationsOverwriteDevicesRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/automations/devices/overwrite", opts: opts}
 	if body != nil {
@@ -159,6 +181,8 @@ func (s *AutomationsService) OverwriteDevices(ctx context.Context, body *Automat
 }
 
 // RemoveDevices calls DELETE /automations/{id}/devices (operation automationDeviceDelete).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/automationDeviceDelete
 func (s *AutomationsService) RemoveDevices(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/automations/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/devices", opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -166,6 +190,8 @@ func (s *AutomationsService) RemoveDevices(ctx context.Context, id int64, opts .
 }
 
 // SetActive calls PUT /automations/activate (operation automationActivation).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/automationActivation
 func (s *AutomationsService) SetActive(ctx context.Context, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/automations/activate", opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -173,6 +199,8 @@ func (s *AutomationsService) SetActive(ctx context.Context, opts ...RequestOptio
 }
 
 // SetDevicesActive calls PUT /automations/{id}/devices/activation (operation deviceAutomationActivation).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/deviceAutomationActivation
 func (s *AutomationsService) SetDevicesActive(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/automations/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/devices/activation", opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -180,6 +208,8 @@ func (s *AutomationsService) SetDevicesActive(ctx context.Context, id int64, opt
 }
 
 // UnassignDevices calls PUT /automations/devices/unassign (operation unassignAutomationDevices).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/unassignAutomationDevices
 func (s *AutomationsService) UnassignDevices(ctx context.Context, body *AutomationsUnassignDevicesRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/automations/devices/unassign", opts: opts}
 	if body != nil {
@@ -194,6 +224,8 @@ func (s *AutomationsService) UnassignDevices(ctx context.Context, body *Automati
 }
 
 // Update calls PUT /automations/{id} (operation putAutomation).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/putAutomation
 func (s *AutomationsService) Update(ctx context.Context, id int64, body *AutomationsUpdateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/automations/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
@@ -208,6 +240,8 @@ func (s *AutomationsService) Update(ctx context.Context, id int64, body *Automat
 }
 
 // UpdateDevices calls PUT /automations/{id}/devices (operation automationDeviceUpdate).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/automations/automationDeviceUpdate
 func (s *AutomationsService) UpdateDevices(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/automations/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/devices", opts: opts}
 	_, err := s.core.call(ctx, r, nil)

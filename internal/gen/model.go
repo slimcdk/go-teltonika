@@ -31,6 +31,7 @@ type Method struct {
 	HTTPMethod  string
 	Path        string
 	OperationID string
+	Tag         string // the operation's first tag, which Teltonika's reference groups it by
 	Deprecated  bool
 	PathParams  []*Param
 	ReqQuery    []*Param // required query parameters, passed as arguments
@@ -217,6 +218,9 @@ func (b *Builder) operation(path string, item *PathItem, httpMethod string, op *
 	}
 	svc := b.serviceFor(key, tag)
 	m := &Method{Service: svc, HTTPMethod: httpMethod, Path: path, OperationID: op.OperationID, Deprecated: op.Deprecated}
+	if len(op.Tags) > 0 {
+		m.Tag = op.Tags[0]
+	}
 
 	// Parameters: those of the path item, overridden by the operation's.
 	params := map[string]*Parameter{}

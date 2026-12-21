@@ -13,6 +13,8 @@ import (
 )
 
 // ActivateCodes calls POST /credits/codes/activate (operation creditsTokensActivate).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits%20codes/creditsTokensActivate
 func (s *CreditsService) ActivateCodes(ctx context.Context, body *CreditsActivateCodesRequest, opts ...RequestOption) ([]CreditCodeActivation, error) {
 	r := request{method: http.MethodPost, path: "/credits/codes/activate", opts: opts}
 	if body != nil {
@@ -30,6 +32,8 @@ func (s *CreditsService) ActivateCodes(ctx context.Context, body *CreditsActivat
 }
 
 // CreateCode calls POST /credits/codes (operation creditsTokensAdd).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits%20codes/creditsTokensAdd
 func (s *CreditsService) CreateCode(ctx context.Context, body *CreditsCreateCodeRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/credits/codes", opts: opts}
 	if body != nil {
@@ -44,6 +48,8 @@ func (s *CreditsService) CreateCode(ctx context.Context, body *CreditsCreateCode
 }
 
 // DeleteCode calls DELETE /credits/codes/{id} (operation creditsTokensDelete).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits%20codes/creditsTokensDelete
 func (s *CreditsService) DeleteCode(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/credits/codes/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -56,6 +62,8 @@ func (s *CreditsService) DeleteCode(ctx context.Context, id int64, opts ...Reque
 //
 // kind is the query parameter "type" (One of: management, data); startDate is the
 // query parameter "start_date"; endDate is the query parameter "end_date".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits/creditExpiringExport
 func (s *CreditsService) ExportExpiring(ctx context.Context, kind string, startDate string, endDate string, params *CreditsExportExpiringParams, opts ...RequestOption) (*Download, error) {
 	r := request{method: http.MethodGet, path: "/credits/expiring/export", opts: opts}
 	r.query = params.values()
@@ -68,6 +76,8 @@ func (s *CreditsService) ExportExpiring(ctx context.Context, kind string, startD
 // History calls GET /credits/history (operation creditsHistory).
 //
 // It returns one page; HistoryAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits/creditsHistory
 func (s *CreditsService) History(ctx context.Context, params *CreditsHistoryParams, opts ...RequestOption) (*Page[CreditHistoryEntry], error) {
 	r := request{method: http.MethodGet, path: "/credits/history", opts: opts}
 	r.query = params.values()
@@ -99,6 +109,8 @@ func (s *CreditsService) HistoryAll(ctx context.Context, params *CreditsHistoryP
 // List calls GET /credits (operation creditsAll).
 //
 // It returns one page; ListAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits/creditsAll
 func (s *CreditsService) List(ctx context.Context, params *CreditsListParams, opts ...RequestOption) (*Page[Credit], error) {
 	r := request{method: http.MethodGet, path: "/credits", opts: opts}
 	r.query = params.values()
@@ -130,6 +142,8 @@ func (s *CreditsService) ListAll(ctx context.Context, params *CreditsListParams,
 // ListCodes calls GET /credits/codes (operation creditsTokensAll).
 //
 // It returns one page; ListCodesAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits%20codes/creditsTokensAll
 func (s *CreditsService) ListCodes(ctx context.Context, params *CreditsListCodesParams, opts ...RequestOption) (*Page[CreditCode], error) {
 	r := request{method: http.MethodGet, path: "/credits/codes", opts: opts}
 	r.query = params.values()
@@ -159,6 +173,8 @@ func (s *CreditsService) ListCodesAll(ctx context.Context, params *CreditsListCo
 }
 
 // Move calls POST /credits/move (operation creditsMove).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits/creditsMove
 func (s *CreditsService) Move(ctx context.Context, body *CreditsMoveRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/credits/move", opts: opts}
 	if body != nil {
@@ -175,6 +191,8 @@ func (s *CreditsService) Move(ctx context.Context, body *CreditsMoveRequest, opt
 // MoveHistory calls GET /credits/move/history (operation creditsMoveHistory).
 //
 // It returns one page; MoveHistoryAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits/creditsMoveHistory
 func (s *CreditsService) MoveHistory(ctx context.Context, params *CreditsMoveHistoryParams, opts ...RequestOption) (*Page[CreditMove], error) {
 	r := request{method: http.MethodGet, path: "/credits/move/history", opts: opts}
 	r.query = params.values()
@@ -206,12 +224,16 @@ func (s *CreditsService) MoveHistoryAll(ctx context.Context, params *CreditsMove
 // PoolReport calls GET /credits/{id}/report (operation creditReport).
 //
 // The answer is a file, returned as is.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits/creditReport
 func (s *CreditsService) PoolReport(ctx context.Context, id int64, opts ...RequestOption) (*Download, error) {
 	r := request{method: http.MethodGet, path: "/credits/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/report", opts: opts}
 	return s.core.download(ctx, r)
 }
 
 // Summary calls GET /credits/summary (operation creditsSummary).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits/creditsSummary
 func (s *CreditsService) Summary(ctx context.Context, params *CreditsSummaryParams, opts ...RequestOption) (*CreditsSummary, error) {
 	r := request{method: http.MethodGet, path: "/credits/summary", opts: opts}
 	r.query = params.values()
@@ -223,6 +245,8 @@ func (s *CreditsService) Summary(ctx context.Context, params *CreditsSummaryPara
 }
 
 // UpdateCode calls PUT /credits/codes/{id} (operation creditsTokensEdit).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits%20codes/creditsTokensEdit
 func (s *CreditsService) UpdateCode(ctx context.Context, id int64, body *CreditsUpdateCodeRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/credits/codes/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
@@ -242,6 +266,8 @@ func (s *CreditsService) UpdateCode(ctx context.Context, id int64, body *Credits
 //
 // companyID is the query parameter "company_id"; startDate is the query parameter
 // "start_date"; endDate is the query parameter "end_date".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits/creditDateReport
 func (s *CreditsService) UsageReport(ctx context.Context, companyID int64, startDate string, endDate string, opts ...RequestOption) (*Download, error) {
 	r := request{method: http.MethodGet, path: "/credits/report", opts: opts}
 	r.query = url.Values{}
@@ -255,6 +281,8 @@ func (s *CreditsService) UsageReport(ctx context.Context, companyID int64, start
 //
 // companyID is the query parameter "company_id"; startDate is the query parameter
 // "start_date"; endDate is the query parameter "end_date".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/credits/creditDateJsonReport
 func (s *CreditsService) UsageReportJSON(ctx context.Context, companyID int64, startDate string, endDate string, opts ...RequestOption) (*CreditsUsageReport, error) {
 	r := request{method: http.MethodGet, path: "/credits/report/json", opts: opts}
 	r.query = url.Values{}

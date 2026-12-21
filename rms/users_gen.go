@@ -13,6 +13,8 @@ import (
 )
 
 // Current calls GET /user (operation currentUser).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/users/currentUser
 func (s *UsersService) Current(ctx context.Context, opts ...RequestOption) (*CurrentUser, error) {
 	r := request{method: http.MethodGet, path: "/user", opts: opts}
 	var out CurrentUser
@@ -23,6 +25,8 @@ func (s *UsersService) Current(ctx context.Context, opts ...RequestOption) (*Cur
 }
 
 // Delete calls DELETE /users/{id} (operation userDelete).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/users/userDelete
 func (s *UsersService) Delete(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/users/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -30,6 +34,8 @@ func (s *UsersService) Delete(ctx context.Context, id int64, opts ...RequestOpti
 }
 
 // DeleteInvitation calls DELETE /users/invitations/{id} (operation inviteDelete).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/user%20invites/inviteDelete
 func (s *UsersService) DeleteInvitation(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/users/invitations/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -37,6 +43,8 @@ func (s *UsersService) DeleteInvitation(ctx context.Context, id int64, opts ...R
 }
 
 // Get calls GET /users/{id} (operation userGet).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/users/userGet
 func (s *UsersService) Get(ctx context.Context, id int64, opts ...RequestOption) (*UserDetails, error) {
 	r := request{method: http.MethodGet, path: "/users/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	var out UserDetails
@@ -47,6 +55,8 @@ func (s *UsersService) Get(ctx context.Context, id int64, opts ...RequestOption)
 }
 
 // Invite calls POST /users/invite (operation inviteUser).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/user%20invites/inviteUser
 func (s *UsersService) Invite(ctx context.Context, body *UsersInviteRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/users/invite", opts: opts}
 	if body != nil {
@@ -63,6 +73,8 @@ func (s *UsersService) Invite(ctx context.Context, body *UsersInviteRequest, opt
 // List calls GET /users (operation usersAll).
 //
 // It returns one page; ListAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/users/usersAll
 func (s *UsersService) List(ctx context.Context, params *UsersListParams, opts ...RequestOption) (*Page[User], error) {
 	r := request{method: http.MethodGet, path: "/users", opts: opts}
 	r.query = params.values()
@@ -94,6 +106,8 @@ func (s *UsersService) ListAll(ctx context.Context, params *UsersListParams, opt
 // ListInvitations calls GET /users/invitations (operation invitesAll).
 //
 // It returns one page; ListInvitationsAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/user%20invites/invitesAll
 func (s *UsersService) ListInvitations(ctx context.Context, params *UsersListInvitationsParams, opts ...RequestOption) (*Page[Invitation], error) {
 	r := request{method: http.MethodGet, path: "/users/invitations", opts: opts}
 	r.query = params.values()
@@ -123,6 +137,8 @@ func (s *UsersService) ListInvitationsAll(ctx context.Context, params *UsersList
 }
 
 // Update calls PUT /users/{id} (operation userUpdate).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/users/userUpdate
 func (s *UsersService) Update(ctx context.Context, id int64, body *UsersUpdateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/users/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {

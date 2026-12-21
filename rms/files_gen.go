@@ -12,6 +12,8 @@ import (
 )
 
 // Delete calls DELETE /files/{id} (operation filesDelete).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/files/filesDelete
 func (s *FilesService) Delete(ctx context.Context, id string, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/files/" + url.PathEscape(id), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -21,6 +23,8 @@ func (s *FilesService) Delete(ctx context.Context, id string, opts ...RequestOpt
 // Download calls GET /files/{id}/download (operation fileDownload).
 //
 // The answer is a file, returned as is.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/files/fileDownload
 func (s *FilesService) Download(ctx context.Context, id string, opts ...RequestOption) (*Download, error) {
 	r := request{method: http.MethodGet, path: "/files/" + url.PathEscape(id) + "/download", opts: opts}
 	return s.core.download(ctx, r)
@@ -29,6 +33,8 @@ func (s *FilesService) Download(ctx context.Context, id string, opts ...RequestO
 // DownloadZIP calls POST /files/download/zip (operation filesDownloadZip).
 //
 // The answer is a file, returned as is.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/files/filesDownloadZip
 func (s *FilesService) DownloadZIP(ctx context.Context, body *FilesDownloadZIPRequest, opts ...RequestOption) (*Download, error) {
 	r := request{method: http.MethodPost, path: "/files/download/zip", opts: opts}
 	if body != nil {
@@ -42,6 +48,8 @@ func (s *FilesService) DownloadZIP(ctx context.Context, body *FilesDownloadZIPRe
 }
 
 // Get calls GET /files/{id} (operation getFileInformation).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/files/getFileInformation
 func (s *FilesService) Get(ctx context.Context, id string, opts ...RequestOption) (*File, error) {
 	r := request{method: http.MethodGet, path: "/files/" + url.PathEscape(id), opts: opts}
 	var out File
@@ -54,6 +62,8 @@ func (s *FilesService) Get(ctx context.Context, id string, opts ...RequestOption
 // List calls GET /files (operation filesGetAll).
 //
 // It returns one page; ListAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/files/filesGetAll
 func (s *FilesService) List(ctx context.Context, params *FilesListParams, opts ...RequestOption) (*Page[File], error) {
 	r := request{method: http.MethodGet, path: "/files", opts: opts}
 	r.query = params.values()
@@ -86,6 +96,8 @@ func (s *FilesService) ListAll(ctx context.Context, params *FilesListParams, opt
 //
 // When RMS carries the request out for some entries only, it returns the result
 // together with an error that matches ErrPartial.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/files/filesMove
 func (s *FilesService) Move(ctx context.Context, body *FilesMoveRequest, opts ...RequestOption) ([]FileMoveResult, error) {
 	r := request{method: http.MethodPost, path: "/files/move", opts: opts}
 	if body != nil {
@@ -104,6 +116,8 @@ func (s *FilesService) Move(ctx context.Context, body *FilesMoveRequest, opts ..
 }
 
 // Update calls PUT /files/{id} (operation filesEdit).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/files/filesEdit
 func (s *FilesService) Update(ctx context.Context, id string, body *FilesUpdateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/files/" + url.PathEscape(id), opts: opts}
 	if body != nil {
@@ -118,6 +132,8 @@ func (s *FilesService) Update(ctx context.Context, id string, body *FilesUpdateR
 }
 
 // Upload calls POST /files (operation filesAdd).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/files/filesAdd
 func (s *FilesService) Upload(ctx context.Context, body *FileUpload, opts ...RequestOption) (int64, error) {
 	r := request{method: http.MethodPost, path: "/files", opts: opts}
 	if body != nil {

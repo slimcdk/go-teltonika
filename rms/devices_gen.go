@@ -15,6 +15,8 @@ import (
 // ActionLogs calls GET /devices/actions/logs (operation getActionLogs).
 //
 // deviceID is the query parameter "device_id"; tagID is the query parameter "tag_id".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20actions%20tag/getActionLogs
 func (s *DevicesService) ActionLogs(ctx context.Context, deviceID int64, tagID int64, opts ...RequestOption) ([]ActionLog, error) {
 	r := request{method: http.MethodGet, path: "/devices/actions/logs", opts: opts}
 	r.query = url.Values{}
@@ -30,6 +32,8 @@ func (s *DevicesService) ActionLogs(ctx context.Context, deviceID int64, tagID i
 // Add calls POST /devices (operation addDevice).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/addDevice
 func (s *DevicesService) Add(ctx context.Context, body *DevicesAddRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices", opts: opts}
 	if body != nil {
@@ -49,6 +53,8 @@ func (s *DevicesService) Add(ctx context.Context, body *DevicesAddRequest, opts 
 // AssignCredits calls PUT /devices/credit (operation deviceCreditCreate).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20credits/deviceCreditCreate
 func (s *DevicesService) AssignCredits(ctx context.Context, body *DevicesAssignCreditsRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/devices/credit", opts: opts}
 	if body != nil {
@@ -66,6 +72,8 @@ func (s *DevicesService) AssignCredits(ctx context.Context, body *DevicesAssignC
 }
 
 // AssignTags calls PUT /devices/tags/assign (operation assignDeviceTags).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20tags/assignDeviceTags
 func (s *DevicesService) AssignTags(ctx context.Context, body *DevicesAssignTagsRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/devices/tags/assign", opts: opts}
 	if body != nil {
@@ -82,6 +90,8 @@ func (s *DevicesService) AssignTags(ctx context.Context, body *DevicesAssignTags
 // CheckESIMBootstrap calls GET /devices/{id}/check/esim-bootstrap (operation getEsimBootstrapStatus).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/getEsimBootstrapStatus
 func (s *DevicesService) CheckESIMBootstrap(ctx context.Context, id int64, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/check/esim-bootstrap", opts: opts}
 	meta, err := s.core.call(ctx, r, nil)
@@ -94,6 +104,8 @@ func (s *DevicesService) CheckESIMBootstrap(ctx context.Context, id int64, opts 
 // Delete calls DELETE /devices (operation deleteDevices).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/deleteDevices
 func (s *DevicesService) Delete(ctx context.Context, body *DevicesDeleteRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodDelete, path: "/devices", opts: opts}
 	if body != nil {
@@ -113,6 +125,8 @@ func (s *DevicesService) Delete(ctx context.Context, body *DevicesDeleteRequest,
 // ExecuteAction calls POST /devices/actions (operation deviceActionExecute).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20actions/deviceActionExecute
 func (s *DevicesService) ExecuteAction(ctx context.Context, body *DevicesExecuteActionRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/actions", opts: opts}
 	if body != nil {
@@ -132,6 +146,8 @@ func (s *DevicesService) ExecuteAction(ctx context.Context, body *DevicesExecute
 // ExecuteCommand calls POST /devices/{id}/command (operation devicesCommandExecute).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20commands/devicesCommandExecute
 func (s *DevicesService) ExecuteCommand(ctx context.Context, id int64, body *DevicesExecuteCommandRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/command", opts: opts}
 	if body != nil {
@@ -151,6 +167,8 @@ func (s *DevicesService) ExecuteCommand(ctx context.Context, id int64, body *Dev
 // ExportCSV calls GET /devices/export/csv (operation devicesExport).
 //
 // The answer is a file, returned as is.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/devicesExport
 func (s *DevicesService) ExportCSV(ctx context.Context, params *DevicesExportCSVParams, opts ...RequestOption) (*Download, error) {
 	r := request{method: http.MethodGet, path: "/devices/export/csv", opts: opts}
 	r.query = params.values()
@@ -158,6 +176,8 @@ func (s *DevicesService) ExportCSV(ctx context.Context, params *DevicesExportCSV
 }
 
 // Get calls GET /devices/{id} (operation deviceGet).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/deviceGet
 func (s *DevicesService) Get(ctx context.Context, id int64, params *DevicesGetParams, opts ...RequestOption) (*Device, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	r.query = params.values()
@@ -171,6 +191,8 @@ func (s *DevicesService) Get(ctx context.Context, id int64, params *DevicesGetPa
 // Import calls POST /devices/import (operation importDevicesCsv).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/importDevicesCsv
 func (s *DevicesService) Import(ctx context.Context, body *DevicesImportRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/import", opts: opts}
 	if body != nil {
@@ -190,6 +212,8 @@ func (s *DevicesService) Import(ctx context.Context, body *DevicesImportRequest,
 // InformationHistory calls GET /devices/{id}/information-history (operation getInformationHistory).
 //
 // datetime is the query parameter "datetime".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/information%20history/getInformationHistory
 func (s *DevicesService) InformationHistory(ctx context.Context, id int64, datetime string, opts ...RequestOption) ([]DevicesInformationHistoryItem, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/information-history", opts: opts}
 	r.query = url.Values{}
@@ -209,6 +233,8 @@ func (s *DevicesService) InformationHistory(ctx context.Context, id int64, datet
 // temperature, router_uptime, connection_uptime, wan_state, wan_ip, cell_id, mcc, mnc,
 // lac, iccid, rx_day, rx_week, rx_month, tx_day, tx_week, tx_month, period, sent,
 // received).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/information%20history/getParameterInformationHistory
 func (s *DevicesService) InformationHistoryParameter(ctx context.Context, id int64, datetime string, parameter string, opts ...RequestOption) ([]DevicesInformationHistoryParameterItem, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/information-history/parameter", opts: opts}
 	r.query = url.Values{}
@@ -222,6 +248,8 @@ func (s *DevicesService) InformationHistoryParameter(ctx context.Context, id int
 }
 
 // InformationHistoryTimes calls GET /devices/{id}/information-history/datetimes (operation getDatetimesInformationHistory).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/information%20history/getDatetimesInformationHistory
 func (s *DevicesService) InformationHistoryTimes(ctx context.Context, id int64, opts ...RequestOption) ([]DevicesInformationHistoryTimesItem, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/information-history/datetimes", opts: opts}
 	var out []DevicesInformationHistoryTimesItem
@@ -234,6 +262,8 @@ func (s *DevicesService) InformationHistoryTimes(ctx context.Context, id int64, 
 // List calls GET /devices (operation devicesGet).
 //
 // It returns one page; ListAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/devicesGet
 func (s *DevicesService) List(ctx context.Context, params *DevicesListParams, opts ...RequestOption) (*Page[Device], error) {
 	r := request{method: http.MethodGet, path: "/devices", opts: opts}
 	r.query = params.values()
@@ -265,6 +295,8 @@ func (s *DevicesService) ListAll(ctx context.Context, params *DevicesListParams,
 // ListLogs calls GET /devices/logs (operation getAllDevicesLogs).
 //
 // It returns one page; ListLogsAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20logs/getAllDevicesLogs
 func (s *DevicesService) ListLogs(ctx context.Context, params *DevicesListLogsParams, opts ...RequestOption) (*Page[DeviceLog], error) {
 	r := request{method: http.MethodGet, path: "/devices/logs", opts: opts}
 	r.query = params.values()
@@ -294,6 +326,8 @@ func (s *DevicesService) ListLogsAll(ctx context.Context, params *DevicesListLog
 }
 
 // Location calls GET /devices/{id}/locations (operation deviceLocationInformation).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20locations/deviceLocationInformation
 func (s *DevicesService) Location(ctx context.Context, id int64, opts ...RequestOption) (*DeviceLocation, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/locations", opts: opts}
 	var out DeviceLocation
@@ -307,6 +341,8 @@ func (s *DevicesService) Location(ctx context.Context, id int64, opts ...Request
 //
 // startDate is the query parameter "start_date"; endDate is the query parameter
 // "end_date".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20locations/deviceLocationHistory
 func (s *DevicesService) LocationHistory(ctx context.Context, id int64, startDate string, endDate string, opts ...RequestOption) ([]LocationPoint, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/locations/history", opts: opts}
 	r.query = url.Values{}
@@ -322,6 +358,8 @@ func (s *DevicesService) LocationHistory(ctx context.Context, id int64, startDat
 // Logs calls GET /devices/{id}/logs (operation getDevicesLogsAll).
 //
 // It returns one page; LogsAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20logs/getDevicesLogsAll
 func (s *DevicesService) Logs(ctx context.Context, id int64, params *DevicesLogsParams, opts ...RequestOption) (*Page[DeviceLog], error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/logs", opts: opts}
 	r.query = params.values()
@@ -353,6 +391,8 @@ func (s *DevicesService) LogsAll(ctx context.Context, id int64, params *DevicesL
 // Move calls POST /devices/move/ (operation moveDevice).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/moveDevice
 func (s *DevicesService) Move(ctx context.Context, body *DevicesMoveRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/move/", opts: opts}
 	if body != nil {
@@ -370,6 +410,8 @@ func (s *DevicesService) Move(ctx context.Context, body *DevicesMoveRequest, opt
 }
 
 // OverwriteTags calls PUT /devices/tags/overwrite (operation overwriteDeviceTags).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20tags/overwriteDeviceTags
 func (s *DevicesService) OverwriteTags(ctx context.Context, body *DevicesOverwriteTagsRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/devices/tags/overwrite", opts: opts}
 	if body != nil {
@@ -386,6 +428,8 @@ func (s *DevicesService) OverwriteTags(ctx context.Context, body *DevicesOverwri
 // SetMonitoring calls PUT /devices/monitoring (operation devicesMoniotring).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/devicesMoniotring
 func (s *DevicesService) SetMonitoring(ctx context.Context, body *DevicesSetMonitoringRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPut, path: "/devices/monitoring", opts: opts}
 	if body != nil {
@@ -406,6 +450,8 @@ func (s *DevicesService) SetMonitoring(ctx context.Context, body *DevicesSetMoni
 //
 // When RMS carries the request out for some entries only, it returns the result
 // together with an error that matches ErrPartial.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20tags/fileSetDeviceTags
 func (s *DevicesService) SetTagsFromFile(ctx context.Context, body *DevicesSetTagsFromFileRequest, opts ...RequestOption) ([]int64, error) {
 	r := request{method: http.MethodPost, path: "/devices/tags", opts: opts}
 	if body != nil {
@@ -424,6 +470,8 @@ func (s *DevicesService) SetTagsFromFile(ctx context.Context, body *DevicesSetTa
 }
 
 // UnassignTags calls PUT /devices/tags/unassign (operation unassignDeviceTags).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20tags/unassignDeviceTags
 func (s *DevicesService) UnassignTags(ctx context.Context, body *DevicesUnassignTagsRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/devices/tags/unassign", opts: opts}
 	if body != nil {
@@ -438,6 +486,8 @@ func (s *DevicesService) UnassignTags(ctx context.Context, body *DevicesUnassign
 }
 
 // Update calls PUT /devices/{id} (operation updateDevice).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/updateDevice
 func (s *DevicesService) Update(ctx context.Context, id int64, body *DevicesUpdateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
@@ -452,6 +502,8 @@ func (s *DevicesService) Update(ctx context.Context, id int64, body *DevicesUpda
 }
 
 // UpdateMany calls PUT /devices (operation updateDevices).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/updateDevices
 func (s *DevicesService) UpdateMany(ctx context.Context, body *DevicesUpdateManyRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/devices", opts: opts}
 	if body != nil {
@@ -466,6 +518,8 @@ func (s *DevicesService) UpdateMany(ctx context.Context, body *DevicesUpdateMany
 }
 
 // VPNStatus calls GET /devices/device-vpn-status (operation deviceVpnStatus).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20vpn%20status/deviceVpnStatus
 func (s *DevicesService) VPNStatus(ctx context.Context, params *DevicesVPNStatusParams, opts ...RequestOption) ([]DeviceVPNStatus, error) {
 	r := request{method: http.MethodGet, path: "/devices/device-vpn-status", opts: opts}
 	r.query = params.values()

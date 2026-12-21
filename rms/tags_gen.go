@@ -13,6 +13,8 @@ import (
 )
 
 // Create calls POST /tags (operation tagCreate).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/tags/tagCreate
 func (s *TagsService) Create(ctx context.Context, body *NewTag, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/tags", opts: opts}
 	if body != nil {
@@ -27,6 +29,8 @@ func (s *TagsService) Create(ctx context.Context, body *NewTag, opts ...RequestO
 }
 
 // Delete calls DELETE /tags/{id} (operation tagDelete).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/tags/tagDelete
 func (s *TagsService) Delete(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/tags/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -34,6 +38,8 @@ func (s *TagsService) Delete(ctx context.Context, id int64, opts ...RequestOptio
 }
 
 // Get calls GET /tags/{id} (operation tagReturn).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/tags/tagReturn
 func (s *TagsService) Get(ctx context.Context, id int64, opts ...RequestOption) (*TagDetails, error) {
 	r := request{method: http.MethodGet, path: "/tags/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	var out TagDetails
@@ -46,6 +52,8 @@ func (s *TagsService) Get(ctx context.Context, id int64, opts ...RequestOption) 
 // List calls GET /tags (operation tagsGet).
 //
 // It returns one page; ListAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/tags/tagsGet
 func (s *TagsService) List(ctx context.Context, params *TagsListParams, opts ...RequestOption) (*Page[Tag], error) {
 	r := request{method: http.MethodGet, path: "/tags", opts: opts}
 	r.query = params.values()
@@ -75,6 +83,8 @@ func (s *TagsService) ListAll(ctx context.Context, params *TagsListParams, opts 
 }
 
 // Update calls PUT /tags/{id} (operation tagEdit).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/tags/tagEdit
 func (s *TagsService) Update(ctx context.Context, id int64, body *TagsUpdateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/tags/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {

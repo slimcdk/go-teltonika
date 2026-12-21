@@ -13,6 +13,8 @@ import (
 )
 
 // ActionLogs calls GET /devices/{id}/configurator/logs/{action_name} (operation getConfigurationLogSingle).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration%20logs/getConfigurationLogSingle
 func (s *DeviceConfigurationsService) ActionLogs(ctx context.Context, id int64, actionName int64, opts ...RequestOption) ([]ConfigurationLog, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/configurator/logs/" + url.PathEscape(strconv.FormatInt(actionName, 10)), opts: opts}
 	var out []ConfigurationLog
@@ -25,6 +27,8 @@ func (s *DeviceConfigurationsService) ActionLogs(ctx context.Context, id int64, 
 // ApplyTemplate calls POST /devices/configurator/templates/{id}/use (operation sendMultiConfigurationTemplates).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration%20templates/sendMultiConfigurationTemplates
 func (s *DeviceConfigurationsService) ApplyTemplate(ctx context.Context, id string, body *DeviceConfigurationsApplyTemplateRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/configurator/templates/" + url.PathEscape(id) + "/use", opts: opts}
 	if body != nil {
@@ -44,6 +48,8 @@ func (s *DeviceConfigurationsService) ApplyTemplate(ctx context.Context, id stri
 // Configure calls POST /devices/configurator/configure (operation sendConfigurationTodevice).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration/sendConfigurationTodevice
 func (s *DeviceConfigurationsService) Configure(ctx context.Context, body *DeviceConfigurationsConfigureRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/configurator/configure", opts: opts}
 	if body != nil {
@@ -61,6 +67,8 @@ func (s *DeviceConfigurationsService) Configure(ctx context.Context, body *Devic
 }
 
 // CreateTemplate calls POST /devices/configurator/templates (operation createMultiConfigurationTemplates).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration%20templates/createMultiConfigurationTemplates
 func (s *DeviceConfigurationsService) CreateTemplate(ctx context.Context, body *DeviceConfigurationsCreateTemplateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/devices/configurator/templates", opts: opts}
 	if body != nil {
@@ -75,6 +83,8 @@ func (s *DeviceConfigurationsService) CreateTemplate(ctx context.Context, body *
 }
 
 // CreateTemplateFolder calls POST /devices/configurator/templates/folders (operation createMultiConfigurationTemplateFolder).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration%20templates/createMultiConfigurationTemplateFolder
 func (s *DeviceConfigurationsService) CreateTemplateFolder(ctx context.Context, body *DeviceConfigurationsCreateTemplateFolderRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/devices/configurator/templates/folders", opts: opts}
 	if body != nil {
@@ -89,6 +99,8 @@ func (s *DeviceConfigurationsService) CreateTemplateFolder(ctx context.Context, 
 }
 
 // DeleteTemplateFolder calls DELETE /devices/configurator/templates/folders/{id} (operation deleteMultiConfigurationTemplateFolder).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration%20templates/deleteMultiConfigurationTemplateFolder
 func (s *DeviceConfigurationsService) DeleteTemplateFolder(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/devices/configurator/templates/folders/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -96,6 +108,8 @@ func (s *DeviceConfigurationsService) DeleteTemplateFolder(ctx context.Context, 
 }
 
 // DeleteTemplates calls DELETE /devices/configurator/templates (operation deleteMultipleMultiConfigurationTemplates).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration%20templates/deleteMultipleMultiConfigurationTemplates
 func (s *DeviceConfigurationsService) DeleteTemplates(ctx context.Context, body *DeviceConfigurationsDeleteTemplatesRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/devices/configurator/templates", opts: opts}
 	if body != nil {
@@ -112,6 +126,8 @@ func (s *DeviceConfigurationsService) DeleteTemplates(ctx context.Context, body 
 // ListTemplateFolders calls GET /devices/configurator/templates/folders (operation getMultiConfigurationTemplateFolders).
 //
 // It returns one page; ListTemplateFoldersAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration%20templates/getMultiConfigurationTemplateFolders
 func (s *DeviceConfigurationsService) ListTemplateFolders(ctx context.Context, params *DeviceConfigurationsListTemplateFoldersParams, opts ...RequestOption) (*Page[TemplateFolder], error) {
 	r := request{method: http.MethodGet, path: "/devices/configurator/templates/folders", opts: opts}
 	r.query = params.values()
@@ -143,6 +159,8 @@ func (s *DeviceConfigurationsService) ListTemplateFoldersAll(ctx context.Context
 // ListTemplates calls GET /devices/configurator/templates (operation getMultiConfigurationTemplates).
 //
 // It returns one page; ListTemplatesAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration%20templates/getMultiConfigurationTemplates
 func (s *DeviceConfigurationsService) ListTemplates(ctx context.Context, params *DeviceConfigurationsListTemplatesParams, opts ...RequestOption) (*Page[ConfigurationTemplate], error) {
 	r := request{method: http.MethodGet, path: "/devices/configurator/templates", opts: opts}
 	r.query = params.values()
@@ -172,6 +190,8 @@ func (s *DeviceConfigurationsService) ListTemplatesAll(ctx context.Context, para
 }
 
 // Logs calls GET /devices/{id}/configurator/logs (operation getConfigurationLogList).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration%20logs/getConfigurationLogList
 func (s *DeviceConfigurationsService) Logs(ctx context.Context, id int64, opts ...RequestOption) ([]ConfigurationLog, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/configurator/logs", opts: opts}
 	var out []ConfigurationLog
@@ -184,6 +204,8 @@ func (s *DeviceConfigurationsService) Logs(ctx context.Context, id int64, opts .
 // ReadValues calls POST /devices/configurator/configuration (operation getDeviceConfigurationValues).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration/getDeviceConfigurationValues
 func (s *DeviceConfigurationsService) ReadValues(ctx context.Context, body *DeviceConfigurationsReadValuesRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/configurator/configuration", opts: opts}
 	if body != nil {
@@ -203,6 +225,8 @@ func (s *DeviceConfigurationsService) ReadValues(ctx context.Context, body *Devi
 // Specification calls GET /devices/configurator/specification (operation getAvailableParametersToConfiguration).
 //
 // deviceID is the query parameter "device_id".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration/getAvailableParametersToConfiguration
 func (s *DeviceConfigurationsService) Specification(ctx context.Context, deviceID string, opts ...RequestOption) (*DeviceConfigurationsSpecificationResult, error) {
 	r := request{method: http.MethodGet, path: "/devices/configurator/specification", opts: opts}
 	r.query = url.Values{}
@@ -215,6 +239,8 @@ func (s *DeviceConfigurationsService) Specification(ctx context.Context, deviceI
 }
 
 // UpdateTemplateFolder calls PUT /devices/configurator/templates/folders/{id} (operation updateMultiConfigurationTemplateFolder).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration%20templates/updateMultiConfigurationTemplateFolder
 func (s *DeviceConfigurationsService) UpdateTemplateFolder(ctx context.Context, id int64, body *DeviceConfigurationsUpdateTemplateFolderRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/devices/configurator/templates/folders/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {

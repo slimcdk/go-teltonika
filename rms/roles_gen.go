@@ -12,6 +12,8 @@ import (
 )
 
 // Create calls POST /roles (operation createRole).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/roles/createRole
 func (s *RolesService) Create(ctx context.Context, body *RolesCreateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/roles", opts: opts}
 	if body != nil {
@@ -26,6 +28,8 @@ func (s *RolesService) Create(ctx context.Context, body *RolesCreateRequest, opt
 }
 
 // Delete calls DELETE /roles/{id} (operation deleteRole).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/roles/deleteRole
 func (s *RolesService) Delete(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/roles/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -33,6 +37,8 @@ func (s *RolesService) Delete(ctx context.Context, id int64, opts ...RequestOpti
 }
 
 // Get calls GET /roles/{id} (operation getRole).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/roles/getRole
 func (s *RolesService) Get(ctx context.Context, id int64, opts ...RequestOption) (*Role, error) {
 	r := request{method: http.MethodGet, path: "/roles/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	var out Role
@@ -43,6 +49,8 @@ func (s *RolesService) Get(ctx context.Context, id int64, opts ...RequestOption)
 }
 
 // List calls GET /roles (operation getRolesAll).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/roles/getRolesAll
 func (s *RolesService) List(ctx context.Context, params *RolesListParams, opts ...RequestOption) ([]Role, error) {
 	r := request{method: http.MethodGet, path: "/roles", opts: opts}
 	r.query = params.values()
@@ -54,6 +62,8 @@ func (s *RolesService) List(ctx context.Context, params *RolesListParams, opts .
 }
 
 // Permissions calls GET /roles/{id}/permissions (operation getRolePermissions).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/roles/getRolePermissions
 func (s *RolesService) Permissions(ctx context.Context, id int64, params *RolesPermissionsParams, opts ...RequestOption) ([]Permission, error) {
 	r := request{method: http.MethodGet, path: "/roles/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/permissions", opts: opts}
 	r.query = params.values()
@@ -65,6 +75,8 @@ func (s *RolesService) Permissions(ctx context.Context, id int64, params *RolesP
 }
 
 // Update calls PUT /roles/{id} (operation updateRole).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/roles/updateRole
 func (s *RolesService) Update(ctx context.Context, id int64, body *RolesUpdateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/roles/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
@@ -79,6 +91,8 @@ func (s *RolesService) Update(ctx context.Context, id int64, body *RolesUpdateRe
 }
 
 // UpdatePermissions calls PUT /roles/permissions (operation updateRolesPermissions).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/roles/updateRolesPermissions
 func (s *RolesService) UpdatePermissions(ctx context.Context, body *RolesUpdatePermissionsRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/roles/permissions", opts: opts}
 	if body != nil {

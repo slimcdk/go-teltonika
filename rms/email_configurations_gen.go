@@ -13,6 +13,8 @@ import (
 )
 
 // Create calls POST /email-configurations (operation emaidlConfigurationsAdd).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/email%20configurations/emaidlConfigurationsAdd
 func (s *EmailConfigurationsService) Create(ctx context.Context, body *EmailConfigurationsCreateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/email-configurations", opts: opts}
 	if body != nil {
@@ -27,6 +29,8 @@ func (s *EmailConfigurationsService) Create(ctx context.Context, body *EmailConf
 }
 
 // Delete calls DELETE /email-configurations/{id} (operation emailConfigurationsDelete).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/email%20configurations/emailConfigurationsDelete
 func (s *EmailConfigurationsService) Delete(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/email-configurations/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -36,6 +40,8 @@ func (s *EmailConfigurationsService) Delete(ctx context.Context, id int64, opts 
 // List calls GET /email-configurations (operation emailConfigurationsGetAll).
 //
 // It returns one page; ListAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/email%20configurations/emailConfigurationsGetAll
 func (s *EmailConfigurationsService) List(ctx context.Context, params *EmailConfigurationsListParams, opts ...RequestOption) (*Page[EmailConfiguration], error) {
 	r := request{method: http.MethodGet, path: "/email-configurations", opts: opts}
 	r.query = params.values()
@@ -65,6 +71,8 @@ func (s *EmailConfigurationsService) ListAll(ctx context.Context, params *EmailC
 }
 
 // Update calls PUT /email-configurations/{id} (operation emailConfigurationsEdit).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/email%20configurations/emailConfigurationsEdit
 func (s *EmailConfigurationsService) Update(ctx context.Context, id int64, body *EmailConfigurationsUpdateRequest, params *EmailConfigurationsUpdateParams, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/email-configurations/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	r.query = params.values()

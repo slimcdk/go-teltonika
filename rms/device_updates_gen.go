@@ -14,6 +14,8 @@ import (
 //
 // When RMS carries the request out for some entries only, it returns the result
 // together with an error that matches ErrPartial.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20update%20actions/cancelUpates
 func (s *DeviceUpdatesService) Cancel(ctx context.Context, body *DeviceUpdatesCancelRequest, opts ...RequestOption) ([]int64, error) {
 	r := request{method: http.MethodPost, path: "/devices/updates/cancel", opts: opts}
 	if body != nil {
@@ -34,6 +36,8 @@ func (s *DeviceUpdatesService) Cancel(ctx context.Context, body *DeviceUpdatesCa
 // CancelAction calls POST /devices/actions/cancel (operation cancelAction).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20update%20actions/cancelAction
 func (s *DeviceUpdatesService) CancelAction(ctx context.Context, body *DeviceUpdatesCancelActionRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/actions/cancel", opts: opts}
 	if body != nil {
@@ -53,6 +57,8 @@ func (s *DeviceUpdatesService) CancelAction(ctx context.Context, body *DeviceUpd
 // Pending calls GET /devices/updates/pending (operation pendingUpdates).
 //
 // It returns one page; PendingAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20update%20actions/pendingUpdates
 func (s *DeviceUpdatesService) Pending(ctx context.Context, params *DeviceUpdatesPendingParams, opts ...RequestOption) (*Page[PendingUpdate], error) {
 	r := request{method: http.MethodGet, path: "/devices/updates/pending", opts: opts}
 	r.query = params.values()
@@ -84,6 +90,8 @@ func (s *DeviceUpdatesService) PendingAll(ctx context.Context, params *DeviceUpd
 // Set calls POST /devices/updates/set (operation setUpates).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20update%20actions/setUpates
 func (s *DeviceUpdatesService) Set(ctx context.Context, body *DeviceUpdatesSetRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/updates/set", opts: opts}
 	if body != nil {

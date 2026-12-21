@@ -13,6 +13,8 @@ import (
 )
 
 // CreateGroup calls POST /devices/tasks/groups (operation deviceTaskGroupCreate).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20task%20groups/deviceTaskGroupCreate
 func (s *DeviceTasksService) CreateGroup(ctx context.Context, body *NewTaskGroup, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/devices/tasks/groups", opts: opts}
 	if body != nil {
@@ -27,6 +29,8 @@ func (s *DeviceTasksService) CreateGroup(ctx context.Context, body *NewTaskGroup
 }
 
 // Delete calls DELETE /devices/tasks/{id} (operation deviceTaskDelete).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20tasks/deviceTaskDelete
 func (s *DeviceTasksService) Delete(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/devices/tasks/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -34,6 +38,8 @@ func (s *DeviceTasksService) Delete(ctx context.Context, id int64, opts ...Reque
 }
 
 // DeleteGroup calls DELETE /devices/tasks/groups/{id} (operation deviceTaskGroupDelete).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20task%20groups/deviceTaskGroupDelete
 func (s *DeviceTasksService) DeleteGroup(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/devices/tasks/groups/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -43,6 +49,8 @@ func (s *DeviceTasksService) DeleteGroup(ctx context.Context, id int64, opts ...
 // ExecuteGroup calls POST /devices/tasks/groups/{id} (operation deviceTaskGroupExecute).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20task%20groups/deviceTaskGroupExecute
 func (s *DeviceTasksService) ExecuteGroup(ctx context.Context, id int64, body *DeviceTasksExecuteGroupRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/tasks/groups/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
@@ -60,6 +68,8 @@ func (s *DeviceTasksService) ExecuteGroup(ctx context.Context, id int64, body *D
 }
 
 // GetGroup calls GET /devices/tasks/groups/{id} (operation deviceTaskGroupSingleGet).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20task%20groups/deviceTaskGroupSingleGet
 func (s *DeviceTasksService) GetGroup(ctx context.Context, id int64, opts ...RequestOption) (*TaskGroup, error) {
 	r := request{method: http.MethodGet, path: "/devices/tasks/groups/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	var out TaskGroup
@@ -70,6 +80,8 @@ func (s *DeviceTasksService) GetGroup(ctx context.Context, id int64, opts ...Req
 }
 
 // GetGroupLog calls GET /devices/tasks/groups/logs/{id} (operation deviceTaskGroupLogGetSingle).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20task%20group%20logs/deviceTaskGroupLogGetSingle
 func (s *DeviceTasksService) GetGroupLog(ctx context.Context, id int64, opts ...RequestOption) (*TaskGroupLog, error) {
 	r := request{method: http.MethodGet, path: "/devices/tasks/groups/logs/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	var out TaskGroupLog
@@ -80,6 +92,8 @@ func (s *DeviceTasksService) GetGroupLog(ctx context.Context, id int64, opts ...
 }
 
 // GetLog calls GET /devices/tasks/logs/{id} (operation deviceTaskLogGetSingle).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20task%20logs/deviceTaskLogGetSingle
 func (s *DeviceTasksService) GetLog(ctx context.Context, id int64, opts ...RequestOption) (*TaskLog, error) {
 	r := request{method: http.MethodGet, path: "/devices/tasks/logs/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	var out TaskLog
@@ -92,6 +106,8 @@ func (s *DeviceTasksService) GetLog(ctx context.Context, id int64, opts ...Reque
 // List calls GET /devices/tasks (operation deviceTaskAll).
 //
 // It returns one page; ListAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20tasks/deviceTaskAll
 func (s *DeviceTasksService) List(ctx context.Context, params *DeviceTasksListParams, opts ...RequestOption) (*Page[Task], error) {
 	r := request{method: http.MethodGet, path: "/devices/tasks", opts: opts}
 	r.query = params.values()
@@ -123,6 +139,8 @@ func (s *DeviceTasksService) ListAll(ctx context.Context, params *DeviceTasksLis
 // ListGroupLogs calls GET /devices/tasks/groups/logs (operation deviceTaskGroupLogsAll).
 //
 // It returns one page; ListGroupLogsAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20task%20group%20logs/deviceTaskGroupLogsAll
 func (s *DeviceTasksService) ListGroupLogs(ctx context.Context, params *DeviceTasksListGroupLogsParams, opts ...RequestOption) (*Page[TaskGroupLog], error) {
 	r := request{method: http.MethodGet, path: "/devices/tasks/groups/logs", opts: opts}
 	r.query = params.values()
@@ -154,6 +172,8 @@ func (s *DeviceTasksService) ListGroupLogsAll(ctx context.Context, params *Devic
 // ListGroups calls GET /devices/tasks/groups (operation deviceTaskGroupAll).
 //
 // It returns one page; ListGroupsAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20task%20groups/deviceTaskGroupAll
 func (s *DeviceTasksService) ListGroups(ctx context.Context, params *DeviceTasksListGroupsParams, opts ...RequestOption) (*Page[TaskGroup], error) {
 	r := request{method: http.MethodGet, path: "/devices/tasks/groups", opts: opts}
 	r.query = params.values()
@@ -185,6 +205,8 @@ func (s *DeviceTasksService) ListGroupsAll(ctx context.Context, params *DeviceTa
 // ListLogs calls GET /devices/tasks/logs (operation deviceTaskLogsGetAll).
 //
 // It returns one page; ListLogsAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20task%20logs/deviceTaskLogsGetAll
 func (s *DeviceTasksService) ListLogs(ctx context.Context, params *DeviceTasksListLogsParams, opts ...RequestOption) (*Page[TaskLog], error) {
 	r := request{method: http.MethodGet, path: "/devices/tasks/logs", opts: opts}
 	r.query = params.values()
@@ -214,6 +236,8 @@ func (s *DeviceTasksService) ListLogsAll(ctx context.Context, params *DeviceTask
 }
 
 // Update calls PUT /devices/tasks/{id} (operation deviceTaskEdit).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20tasks/deviceTaskEdit
 func (s *DeviceTasksService) Update(ctx context.Context, id int64, body *DeviceTasksUpdateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/devices/tasks/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
@@ -228,6 +252,8 @@ func (s *DeviceTasksService) Update(ctx context.Context, id int64, body *DeviceT
 }
 
 // UpdateGroup calls PUT /devices/tasks/groups/{id} (operation deviceTaskGroupEdit).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20task%20groups/deviceTaskGroupEdit
 func (s *DeviceTasksService) UpdateGroup(ctx context.Context, id int64, body *DeviceTasksUpdateGroupRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/devices/tasks/groups/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {

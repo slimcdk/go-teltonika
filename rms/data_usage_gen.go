@@ -12,6 +12,8 @@ import (
 )
 
 // ExchangeCredits calls POST /companies/data (operation creditsExchangeToData).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/RMS%20Connect%20data%20exchange/creditsExchangeToData
 func (s *DataUsageService) ExchangeCredits(ctx context.Context, body *DataUsageExchangeCreditsRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/companies/data", opts: opts}
 	if body != nil {
@@ -29,6 +31,8 @@ func (s *DataUsageService) ExchangeCredits(ctx context.Context, body *DataUsageE
 //
 // startDate is the query parameter "start_date"; endDate is the query parameter
 // "end_date".
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/data%20usage/getDeviceDataUsage
 func (s *DataUsageService) ForDevice(ctx context.Context, id int64, startDate string, endDate string, opts ...RequestOption) ([]DataUsage, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/data-usage", opts: opts}
 	r.query = url.Values{}

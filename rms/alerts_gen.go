@@ -15,6 +15,8 @@ import (
 // CreateConfigurations calls POST /devices/alerts-configurations (operation alertsConfigurationsAdd).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/alerts%20configurations/alertsConfigurationsAdd
 func (s *AlertsService) CreateConfigurations(ctx context.Context, body *AlertsCreateConfigurationsRequest, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/alerts-configurations", opts: opts}
 	if body != nil {
@@ -32,6 +34,8 @@ func (s *AlertsService) CreateConfigurations(ctx context.Context, body *AlertsCr
 }
 
 // Delete calls DELETE /alerts/{id} (operation alertsDelete).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/alerts/alertsDelete
 func (s *AlertsService) Delete(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/alerts/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -39,6 +43,8 @@ func (s *AlertsService) Delete(ctx context.Context, id int64, opts ...RequestOpt
 }
 
 // DeleteDeviceConfiguration calls DELETE /devices/{device_id}/alerts-configurations/{alert_id} (operation alertsConfigurationsDelete).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/alerts%20configurations/alertsConfigurationsDelete
 func (s *AlertsService) DeleteDeviceConfiguration(ctx context.Context, deviceID int64, alertID int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/devices/" + url.PathEscape(strconv.FormatInt(deviceID, 10)) + "/alerts-configurations/" + url.PathEscape(strconv.FormatInt(alertID, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -48,6 +54,8 @@ func (s *AlertsService) DeleteDeviceConfiguration(ctx context.Context, deviceID 
 // DeviceConfigurations calls GET /devices/alerts-configurations (operation vpnDeviceAlertsConfigurationsGetChannelForAll).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/alerts%20configurations/vpnDeviceAlertsConfigurationsGetChannelForAll
 func (s *AlertsService) DeviceConfigurations(ctx context.Context, params *AlertsDeviceConfigurationsParams, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/devices/alerts-configurations", opts: opts}
 	r.query = params.values()
@@ -59,6 +67,8 @@ func (s *AlertsService) DeviceConfigurations(ctx context.Context, params *Alerts
 }
 
 // Get calls GET /alerts/{id} (operation alertsGetSingle).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/alerts/alertsGetSingle
 func (s *AlertsService) Get(ctx context.Context, id int64, params *AlertsGetParams, opts ...RequestOption) ([]AlertsGetItem, error) {
 	r := request{method: http.MethodGet, path: "/alerts/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	r.query = params.values()
@@ -70,6 +80,8 @@ func (s *AlertsService) Get(ctx context.Context, id int64, params *AlertsGetPara
 }
 
 // GetConfiguration calls GET /alerts-configurations/{id} (operation alertsConfigurationsGetSingle).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/alerts%20configurations/alertsConfigurationsGetSingle
 func (s *AlertsService) GetConfiguration(ctx context.Context, id int64, opts ...RequestOption) (*AlertsGetConfigurationResult, error) {
 	r := request{method: http.MethodGet, path: "/alerts-configurations/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	var out AlertsGetConfigurationResult
@@ -82,6 +94,8 @@ func (s *AlertsService) GetConfiguration(ctx context.Context, id int64, opts ...
 // List calls GET /alerts (operation alertsAll).
 //
 // It returns one page; ListAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/alerts/alertsAll
 func (s *AlertsService) List(ctx context.Context, params *AlertsListParams, opts ...RequestOption) (*Page[Alert], error) {
 	r := request{method: http.MethodGet, path: "/alerts", opts: opts}
 	r.query = params.values()
@@ -113,6 +127,8 @@ func (s *AlertsService) ListAll(ctx context.Context, params *AlertsListParams, o
 // ListConfigurations calls GET /alerts-configurations (operation alertsConfigurationsGetAll).
 //
 // It returns one page; ListConfigurationsAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/alerts%20configurations/alertsConfigurationsGetAll
 func (s *AlertsService) ListConfigurations(ctx context.Context, params *AlertsListConfigurationsParams, opts ...RequestOption) (*Page[AlertConfiguration], error) {
 	r := request{method: http.MethodGet, path: "/alerts-configurations", opts: opts}
 	r.query = params.values()
@@ -142,6 +158,8 @@ func (s *AlertsService) ListConfigurationsAll(ctx context.Context, params *Alert
 }
 
 // RegisterToken calls POST /alerts/token (operation alertsTokenAdd).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/alerts/alertsTokenAdd
 func (s *AlertsService) RegisterToken(ctx context.Context, body *AlertsRegisterTokenRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/alerts/token", opts: opts}
 	if body != nil {
@@ -156,6 +174,8 @@ func (s *AlertsService) RegisterToken(ctx context.Context, body *AlertsRegisterT
 }
 
 // UpdateConfiguration calls PUT /alerts-configurations/{id} (operation alertsConfigurationsEdit).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/alerts%20configurations/alertsConfigurationsEdit
 func (s *AlertsService) UpdateConfiguration(ctx context.Context, id int64, body *AlertsUpdateConfigurationRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/alerts-configurations/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {

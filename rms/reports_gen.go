@@ -13,6 +13,8 @@ import (
 )
 
 // Create calls POST /reports (operation reportAdd).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/reports/reportAdd
 func (s *ReportsService) Create(ctx context.Context, body *ReportsCreateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/reports", opts: opts}
 	if body != nil {
@@ -27,6 +29,8 @@ func (s *ReportsService) Create(ctx context.Context, body *ReportsCreateRequest,
 }
 
 // Delete calls DELETE /reports/{id} (operation reportDelete).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/reports/reportDelete
 func (s *ReportsService) Delete(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/reports/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -34,6 +38,8 @@ func (s *ReportsService) Delete(ctx context.Context, id int64, opts ...RequestOp
 }
 
 // DeleteGenerated calls DELETE /reports/generated/{id} (operation generatedReportDelete).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/generated%20reports/generatedReportDelete
 func (s *ReportsService) DeleteGenerated(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/reports/generated/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -43,6 +49,8 @@ func (s *ReportsService) DeleteGenerated(ctx context.Context, id int64, opts ...
 // Generate calls POST /reports/{id}/generate (operation reportGenerate).
 //
 // RMS runs the action in the background: follow it with the returned Job.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/reports/reportGenerate
 func (s *ReportsService) Generate(ctx context.Context, id int64, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/reports/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/generate", opts: opts}
 	meta, err := s.core.call(ctx, r, nil)
@@ -55,12 +63,16 @@ func (s *ReportsService) Generate(ctx context.Context, id int64, opts ...Request
 // GeneratedPDF calls GET /reports/generated/{id}/pdf (operation generatedReportPdf).
 //
 // The answer is a file, returned as is.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/generated%20reports/generatedReportPdf
 func (s *ReportsService) GeneratedPDF(ctx context.Context, id int64, opts ...RequestOption) (*Download, error) {
 	r := request{method: http.MethodGet, path: "/reports/generated/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/pdf", opts: opts}
 	return s.core.download(ctx, r)
 }
 
 // GetGenerated calls GET /reports/generated/{id} (operation generatedReportGet).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/generated%20reports/generatedReportGet
 func (s *ReportsService) GetGenerated(ctx context.Context, id int64, opts ...RequestOption) (*GeneratedReportDetails, error) {
 	r := request{method: http.MethodGet, path: "/reports/generated/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	var out GeneratedReportDetails
@@ -73,6 +85,8 @@ func (s *ReportsService) GetGenerated(ctx context.Context, id int64, opts ...Req
 // List calls GET /reports (operation reportsAll).
 //
 // It returns one page; ListAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/reports/reportsAll
 func (s *ReportsService) List(ctx context.Context, params *ReportsListParams, opts ...RequestOption) (*Page[Report], error) {
 	r := request{method: http.MethodGet, path: "/reports", opts: opts}
 	r.query = params.values()
@@ -104,6 +118,8 @@ func (s *ReportsService) ListAll(ctx context.Context, params *ReportsListParams,
 // ListGenerated calls GET /reports/generated (operation generatedReportsAll).
 //
 // It returns one page; ListGeneratedAll walks all of them.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/generated%20reports/generatedReportsAll
 func (s *ReportsService) ListGenerated(ctx context.Context, params *ReportsListGeneratedParams, opts ...RequestOption) (*Page[GeneratedReport], error) {
 	r := request{method: http.MethodGet, path: "/reports/generated", opts: opts}
 	r.query = params.values()
@@ -133,6 +149,8 @@ func (s *ReportsService) ListGeneratedAll(ctx context.Context, params *ReportsLi
 }
 
 // Update calls PUT /reports/{id} (operation reportUpdate).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/reports/reportUpdate
 func (s *ReportsService) Update(ctx context.Context, id int64, body *ReportsUpdateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/reports/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
@@ -147,6 +165,8 @@ func (s *ReportsService) Update(ctx context.Context, id int64, body *ReportsUpda
 }
 
 // UpdateGenerated calls PUT /reports/generated/{id} (operation generatedReportEdit).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/generated%20reports/generatedReportEdit
 func (s *ReportsService) UpdateGenerated(ctx context.Context, id int64, body *ReportsUpdateGeneratedRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/reports/generated/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {

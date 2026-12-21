@@ -12,6 +12,8 @@ import (
 )
 
 // Delete calls DELETE /images/{id} (operation deleteImage).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/images/deleteImage
 func (s *ImagesService) Delete(ctx context.Context, id int64, opts ...RequestOption) error {
 	r := request{method: http.MethodDelete, path: "/images/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	_, err := s.core.call(ctx, r, nil)
@@ -21,12 +23,16 @@ func (s *ImagesService) Delete(ctx context.Context, id int64, opts ...RequestOpt
 // Download calls GET /images/{id} (operation getImage).
 //
 // The answer is a file, returned as is.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/images/getImage
 func (s *ImagesService) Download(ctx context.Context, id int64, opts ...RequestOption) (*Download, error) {
 	r := request{method: http.MethodGet, path: "/images/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	return s.core.download(ctx, r)
 }
 
 // List calls GET /images (operation imagesAll).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/images/imagesAll
 func (s *ImagesService) List(ctx context.Context, opts ...RequestOption) ([]Image, error) {
 	r := request{method: http.MethodGet, path: "/images", opts: opts}
 	var out []Image
@@ -39,12 +45,16 @@ func (s *ImagesService) List(ctx context.Context, opts ...RequestOption) ([]Imag
 // Thumbnail calls GET /images/{id}/thumbnail (operation getThumbnailImage).
 //
 // The answer is a file, returned as is.
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/images/getThumbnailImage
 func (s *ImagesService) Thumbnail(ctx context.Context, id int64, opts ...RequestOption) (*Download, error) {
 	r := request{method: http.MethodGet, path: "/images/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/thumbnail", opts: opts}
 	return s.core.download(ctx, r)
 }
 
 // Update calls PUT /images/{id} (operation updateImageInformation).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/images/updateImageInformation
 func (s *ImagesService) Update(ctx context.Context, id int64, body *ImagesUpdateRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPut, path: "/images/" + url.PathEscape(strconv.FormatInt(id, 10)), opts: opts}
 	if body != nil {
@@ -59,6 +69,8 @@ func (s *ImagesService) Update(ctx context.Context, id int64, body *ImagesUpdate
 }
 
 // Upload calls POST /images (operation imagesStore).
+//
+// Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/images/imagesStore
 func (s *ImagesService) Upload(ctx context.Context, body *ImagesUploadRequest, opts ...RequestOption) error {
 	r := request{method: http.MethodPost, path: "/images", opts: opts}
 	if body != nil {
