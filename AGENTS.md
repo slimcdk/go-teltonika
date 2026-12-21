@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Instructions for coding agents working on this repository. Code that uses the module
-never sees this file: it gets `go doc` (pkg.go.dev) and `llms.md`. Whatever a caller must
+never sees this file: it gets `go doc` (pkg.go.dev) and `llms.txt`. Whatever a caller must
 know belongs in the godoc of the exported identifier, not only in README.md.
 
 ## Map
@@ -11,10 +11,15 @@ know belongs in the godoc of the exported identifier, not only in README.md.
   - Written by hand: `client.go` (Client options, requests, retries, rate limit),
     `devices.go` (helpers for devices), `errors.go`, `job.go` (background jobs and status
     channels), `page.go`, `time.go`, `doc.go`.
-  - Generated, never edited by hand: `rms/*_gen.go`, and `api-surface.txt` at the root.
+  - Generated, never edited by hand: `rms/*_gen.go`, `rms/operations_gen_test.go` (a call
+    of every operation, which `rms/operations_test.go` checks), and `api-surface.txt` at
+    the root.
 - `device/`: the client for a device's local web API (RutOS), written by hand. Its API
   differs by model and firmware, so it types only the common tasks; `Config`, `SetConfig`
   and `Do` cover the rest. Never disable certificate verification: pin fingerprints.
+  Every method that makes a request belongs in `deviceCalls` in `methods_test.go`, which
+  checks it against a fake device and, with the build tag `docs`, against Teltonika's
+  device API documents (`docs_test.go`); a test fails when one is missing.
 - `cmd/go-teltonika`: the CLI (cobra). It uses only the public API of `rms` and `device`;
   results go to stdout as the raw JSON RMS sent, messages to stderr.
 - `internal/gen`: the generator. `rmsconfig.go` holds every naming decision: which tag
@@ -25,15 +30,18 @@ know belongs in the godoc of the exported identifier, not only in README.md.
 - `spec.lock` records the OpenAPI document the code was generated from; `docs.lock`
   records the developer pages the client follows, by the hash of their text;
   `device-docs.lock` records the newest device API document of each firmware line
-  (`go run ./internal/gen -device-docs device-docs.lock`). When it changes, check that
-  every endpoint the package device uses is still in the new document.
+  (`go run ./internal/gen -device-docs device-docs.lock`). The docs test checks the
+  package device against those documents and against `oldestDocuments`.
+- `docs/adr`: the design decisions and why. Add one when a decision changes or a new one
+  is made.
 
 ## Teltonika's documents
 
 The RMS OpenAPI document and the developer pages carry no license. Never commit them,
 copy their text into code, comments or docs, or vendor them in any form. The generator
 reads the document from `.cache/` (git-ignored); generated doc comments state facts only
-(method, path, operation ID, allowed values).
+(method, path, operation ID, allowed values) and link to the operation in Teltonika's
+reference. The device API documents are downloaded by the docs test and never kept.
 
 ## Generating
 
@@ -64,13 +72,18 @@ issues.
 ```sh
 go mod verify
 gofmt -l $(git ls-files '*.go')     # must print nothing
-go vet ./... && go vet -tags live ./...
+go vet ./... && go vet -tags live,docs ./...
 go test -race ./...
+go test -tags docs ./device/        # downloads Teltonika's device API documents
 GOARCH=386 go test ./...
 golangci-lint run --timeout=5m
 go mod tidy -diff                   # must print nothing
 go run ./internal/gen && git diff --exit-code   # the generated code matches spec.lock
 ```
+
+Fuzz tests (`Fuzz*`) run their seeds with `go test`. Run them with `-fuzz` after changing
+the code they cover, and commit any failing input that `testdata/fuzz` receives, with the
+fix.
 
 ## Live tests
 

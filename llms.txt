@@ -1,13 +1,16 @@
-# go-teltonika for LLMs
+# go-teltonika
 
-Go clients for the routers, gateways, switches and access points of Teltonika Networks.
-Module `github.com/slimcdk/go-teltonika`, Go 1.26+, no dependencies:
+> Go clients for the routers, gateways, switches and access points of Teltonika Networks:
+> package `rms` for the RMS API (cloud management) and package `device` for a device's
+> local web API. Module `github.com/slimcdk/go-teltonika`, Go 1.26+; both packages use only
+> the standard library. Not for Teltonika's GPS trackers.
 
-- `github.com/slimcdk/go-teltonika/rms`, package `rms`: the RMS API (cloud management).
-- `github.com/slimcdk/go-teltonika/device`, package `device`: a device's local web API.
-
-Full reference: `go doc github.com/slimcdk/go-teltonika/rms` and
-`go doc github.com/slimcdk/go-teltonika/device`.
+- `github.com/slimcdk/go-teltonika/rms`, package `rms`: https://pkg.go.dev/github.com/slimcdk/go-teltonika/rms
+- `github.com/slimcdk/go-teltonika/device`, package `device`: https://pkg.go.dev/github.com/slimcdk/go-teltonika/device
+- Every RMS operation with its parameters and fields: `api-surface.txt` in the repository.
+  Each generated method's doc comment links to the operation in Teltonika's API reference.
+- Runnable examples, including tests against fake servers: `Example*` in
+  `rms/example_test.go` and `device/example_test.go`.
 
 ## RMS client (package rms)
 
@@ -70,6 +73,14 @@ errors only for GET, PUT and DELETE).
   to find assigned broker"), not with an HTTP error.
 - The quota is 100,000 requests a month; `client.RateLimit()`.
 
+## Testing code that uses the clients
+
+No interfaces to mock: define one with the methods you call, or point the client at an
+`httptest` server. `rms.New("t", rms.WithBaseURL(srv.URL), rms.WithRetryPolicy(rms.RetryPolicy{}))`
+(answers are `{"success":true,"data":…,"meta":{"total":n}}`). A device client needs
+`httptest.NewTLSServer`, `device.WithFingerprint(hex of sha256 of srv.Certificate().Raw)`,
+and `/api/login` answering `{"success":true,"data":{"token":"t","expires":299}}`.
+
 ## A device's own API (package device)
 
 ```go
@@ -87,3 +98,8 @@ with `device.Data(v)` for `{"data": v}` bodies. Options are strings ("1"/"0": `d
 Errors: `*device.Error` (`Errors []{Source, Message, Code}`), `ErrUnauthorized` (wrong password:
 code 120), `ErrNotFound` (also: the model lacks the feature), `ErrInvalid`, `ErrTwoFactorRequired`,
 `*device.FingerprintError`.
+
+Firmware: checked against Teltonika's per-firmware API documents. Everything matches from
+RutOS 7.24 on; RutOS 7.18 to 7.23 have every endpoint and option but leave
+`Package.Source` empty; switches lack the CAN, modem and Wi-Fi endpoints. `Info` (no login)
+reports `APIVersion`.

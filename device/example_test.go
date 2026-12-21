@@ -2,9 +2,14 @@ package device_test
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
+	"io"
 	"log"
+	"net/http"
+	"net/http/httptest"
 	"os"
 
 	"github.com/slimcdk/go-teltonika/device"
@@ -137,4 +142,35 @@ func ExampleClient_Modems() {
 	for _, m := range modems {
 		fmt.Println(m.ID, m.Model, m.Operator, m.PINState)
 	}
+}
+
+// Code that uses the client can be tested against a fake device. It needs HTTPS, and a
+// login.
+func Example_testServer() {
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		switch r.URL.Path {
+		case "/api/login":
+			_, _ = io.WriteString(w, `{"success":true,"data":{"token":"t","expires":299}}`)
+		case "/api/firmware/device/status":
+			_, _ = io.WriteString(w, `{"success":true,"data":{"version":"RUTE_R_00.07.24.12"}}`)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+	sum := sha256.Sum256(srv.Certificate().Raw)
+	dev, err := device.New(srv.URL, device.WithPassword("pw"), device.WithFingerprint(hex.EncodeToString(sum[:])))
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	fw, err := dev.Firmware(context.Background())
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println(fw.Version)
+	// Output: RUTE_R_00.07.24.12
 }

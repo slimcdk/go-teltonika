@@ -4,8 +4,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"log"
 	"log/slog"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"time"
 
@@ -190,4 +193,23 @@ func ExampleDevicesService_Reboot() {
 		last, _ := report.Last(id)
 		fmt.Println(id, last.Status, last.Value)
 	}
+}
+
+// Code that uses the client can be tested against a fake RMS.
+func Example_testServer() {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"success":true,"data":[{"id":7,"serial":"1100000001"}],"meta":{"total":1}}`)
+	}))
+	defer srv.Close()
+	// RetryPolicy{} turns retries off, so an error answer fails at once.
+	client := rms.New("test-token", rms.WithBaseURL(srv.URL), rms.WithRetryPolicy(rms.RetryPolicy{}))
+
+	page, err := client.Devices.List(context.Background(), nil)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println(page.Total, page.Items[0].ID, page.Items[0].Serial)
+	// Output: 1 7 1100000001
 }

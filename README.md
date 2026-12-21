@@ -27,6 +27,9 @@ Neither package needs anything outside the standard library (the code generator 
 uses a YAML parser). The module is not made or endorsed by Teltonika, and it does not
 cover Teltonika's GPS trackers.
 
+For LLMs and coding agents, [`llms.txt`](llms.txt) sums up both packages on one page. The
+reasons behind the design are in [`docs/adr`](docs/adr).
+
 ## Install
 
 ```sh
@@ -175,9 +178,7 @@ token.
 
 The `device` package talks to the local web API of a device at `https://<device>/api`,
 without RMS: on the bench, at installation, or where RMS is not used. It works with
-routers, gateways and access points on RutOS 7 and with the TSW and SWM switches; every
-endpoint it uses is in Teltonika's documents of RutOS 7.24.12 and 7.27.1 and of the
-switches' firmware 1.11.3.
+routers, gateways and access points on RutOS 7 and with the TSW and SWM switches.
 
 ```go
 import "github.com/slimcdk/go-teltonika/device"
@@ -204,6 +205,41 @@ fmt.Println(status.Manufacturing.Serial, status.Static.FirmwareVersion)
 
 Which endpoints a device has depends on its model and firmware. A missing one answers 404,
 which matches `device.ErrNotFound`.
+
+### Firmware versions
+
+Teltonika documents the device API in one OpenAPI document per firmware version. A test
+checks the package against them on every change and every day: every request it makes,
+every option it sends and every field it reads must be in the document.
+
+| Firmware | Checked |
+|---|---|
+| RutOS 7.24 to the newest | Everything matches. |
+| RutOS 7.18 to 7.23 | Every endpoint and option; `Package.Source` stays empty. |
+| TSW and SWM switches, newest firmware | Everything but the CAN, modem and Wi-Fi endpoints, which switches lack. |
+
+`Info` reports the device's API version, which names the document that applies.
+
+## Testing code that uses the clients
+
+The clients have no interfaces to mock: define one in your own package with the methods you
+call, or point a client at a test server. `rms.WithBaseURL` takes an `httptest.Server`'s URL
+(and `rms.WithStatusURL` the status channels of background jobs):
+
+```go
+srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	io.WriteString(w, `{"success":true,"data":[{"id":7,"serial":"1100000001"}],"meta":{"total":1}}`)
+}))
+defer srv.Close()
+client := rms.New("test-token", rms.WithBaseURL(srv.URL), rms.WithRetryPolicy(rms.RetryPolicy{}))
+```
+
+`RetryPolicy{}` turns retries off, so a test that answers with an error fails at once. A
+device client needs HTTPS: start the server with `httptest.NewTLSServer` and pin its
+certificate with `device.WithFingerprint`, or use `device.WithTrustOnFirstUse()`. The
+device's login answers `{"success":true,"data":{"token":"t","expires":299}}` at `/api/login`.
+The `Example (TestServer)` examples of both packages run this way.
 
 ## Command line
 
@@ -243,17 +279,34 @@ The services and types are generated from Teltonika's OpenAPI document of the RM
 [`internal/gen/rmsconfig.go`](internal/gen/rmsconfig.go). The document has no license, so
 it is not part of this repository: `go run ./internal/gen -fetch` downloads it, and
 [`spec.lock`](spec.lock) records which version the code was generated from.
-[`api-surface.txt`](api-surface.txt) lists its operations, parameters and fields.
+[`api-surface.txt`](api-surface.txt) lists its operations, parameters and fields. Each
+generated method links to its operation in Teltonika's API reference, which describes it.
 
 A daily workflow fetches the document, the developer pages and the index of device API
 documents, regenerates the client, and opens a pull request when anything changed:
 [`docs.lock`](docs.lock) records the pages by the hash of their text, and
 [`device-docs.lock`](device-docs.lock) the newest device API document of each firmware line.
+The pull request reports whether the regenerated client passes its tests, whether the
+`device` package still matches the device API documents, and, by
+[oasdiff](https://github.com/oasdiff/oasdiff), what changed in the RMS API, breaking
+changes marked.
 
 ## Tests
 
 ```sh
 go test ./...
+```
+
+Tests run against fake servers. Besides the hand-written ones, the generator writes a call
+of every RMS operation with the request the document says it makes
+([`rms/operations_gen_test.go`](rms/operations_gen_test.go)), and fuzz tests cover the code
+that reads what servers send (`go test -fuzz=FuzzUnmarshal ./internal/lenient/`).
+
+The check of the `device` package against Teltonika's device API documents downloads them:
+
+```sh
+go test -tags docs ./device/
+TELTONIKA_DEVICE_DOCS=7.21.3_v1.13.1.json go test -tags docs ./device/   # and another version
 ```
 
 The live tests call the real API, read-only unless a device is named:
