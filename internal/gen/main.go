@@ -193,7 +193,17 @@ func download(spec, lockPath string) error {
 	}
 	sum := sha256.Sum256(data)
 	lock := Lock{URL: SpecURL, SHA256: hex.EncodeToString(sum[:]), Size: int64(len(data)), LastModified: resp.Header.Get("Last-Modified")}
-	return writeLock(lockPath, lock)
+	return writeLock(lockPath, keepRecordedTime(lockPath, lock))
+}
+
+// keepRecordedTime keeps the recorded Last-Modified while the document is the same.
+// Teltonika's servers report different times for the same document, and the lock must
+// change only when the document does.
+func keepRecordedTime(lockPath string, l Lock) Lock {
+	if old, err := readLock(lockPath); err == nil && old.SHA256 == l.SHA256 {
+		l.LastModified = old.LastModified
+	}
+	return l
 }
 
 func readLock(path string) (Lock, error) {
