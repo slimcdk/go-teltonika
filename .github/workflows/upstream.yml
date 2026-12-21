@@ -6,14 +6,19 @@ name: Upstream API
 # anything changed. The repository records the document by its hash and the pages by the
 # hash of their text; neither is copied into it. The recorded RMS document is kept in
 # the Actions cache instead, so oasdiff can list what changed in the API.
+#
+# Two jobs, so that nothing which comes from outside runs with the right to write to the
+# repository. "Regenerate" reads Teltonika's documents, runs oasdiff and compiles and
+# tests the code generated from the documents; it can only read the repository, and hands
+# its changes on as a patch. "Open the pull request" can write, and only applies that
+# patch, which may touch nothing but generated files and lock files.
 on:
   schedule:
     - cron: '17 5 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: upstream
@@ -23,9 +28,13 @@ jobs:
   regenerate:
     name: Regenerate
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.describe.outputs.changed }}
     steps:
       - name: Check out code
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Go
         uses: actions/setup-go@v7
@@ -74,17 +83,19 @@ jobs:
         shell: bash
         run: go test -tags docs -run TestAgainstTeltonikasDocuments -v ./device/ 2>&1 | tee "$RUNNER_TEMP/device-docs.txt"
 
-      - name: Open or update the pull request
+      - name: Describe the changes
+        id: describe
         env:
-          GH_TOKEN: ${{ github.token }}
           BUILD: ${{ steps.build.outcome }}
           DEVICE_DOCS: ${{ steps.devicedocs.outcome }}
         run: |
-          if git diff --quiet; then
+          git add -A
+          if git diff --cached --quiet; then
             echo "Nothing changed upstream."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          branch=upstream/rms-api
+          mkdir -p "$RUNNER_TEMP/proposal"
           {
             echo "Teltonika changed the RMS API's OpenAPI document, the developer pages the client follows, or the device API documents."
             echo
@@ -99,20 +110,20 @@ jobs:
             fi
             echo
             echo '```'
-            git diff --stat
+            git diff --cached --stat
             echo '```'
-            if ! git diff --quiet -- docs.lock; then
+            if ! git diff --cached --quiet -- docs.lock; then
               echo
               echo "These developer pages changed; read them before merging:"
-              git diff -U0 -- docs.lock | grep '^-.*"url"' | sed 's/.*"url": "\(.*\)".*/- \1/' || true
-              git diff -U0 -- docs.lock | grep '^+.*"url"' | sed 's/.*"url": "\(.*\)".*/- \1/' || true
+              git diff --cached -U0 -- docs.lock | grep '^-.*"url"' | sed 's/.*"url": "\(.*\)".*/- \1/' || true
+              git diff --cached -U0 -- docs.lock | grep '^+.*"url"' | sed 's/.*"url": "\(.*\)".*/- \1/' || true
             fi
-            if ! git diff --quiet -- device-docs.lock; then
+            if ! git diff --cached --quiet -- device-docs.lock; then
               echo
               echo "Teltonika published a new device API document, which the check above covers:"
               echo
               echo '```diff'
-              git diff -U0 -- device-docs.lock | grep -E '^[-+] ' || true
+              git diff --cached -U0 -- device-docs.lock | grep -E '^[-+] ' || true
               echo '```'
             fi
             if [ -s "$RUNNER_TEMP/changelog.md" ]; then
@@ -123,25 +134,75 @@ jobs:
               echo
               echo "</details>"
             fi
-            if ! git diff --quiet -- api-surface.txt; then
+            if ! git diff --cached --quiet -- api-surface.txt; then
               echo
               echo "Changes to the API surface (first 300 lines):"
               echo
               echo '```diff'
-              git diff -U1 -- api-surface.txt | head -300
+              git diff --cached -U1 -- api-surface.txt | head -300
               echo '```'
             fi
             echo
             echo "Name new methods and types in internal/gen/rmsconfig.go where the derived names are poor, and update CHANGELOG.md."
-          } > "$RUNNER_TEMP/body.md"
+          } > "$RUNNER_TEMP/proposal/body.md"
+          git diff --cached --binary --no-renames > "$RUNNER_TEMP/proposal/changes.patch"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Hand the changes to the next job
+        if: steps.describe.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: proposal
+          path: ${{ runner.temp }}/proposal
+          if-no-files-found: error
+          retention-days: 7
+
+  propose:
+    name: Open the pull request
+    needs: regenerate
+    if: needs.regenerate.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Take the changes
+        uses: actions/download-artifact@v8
+        with:
+          name: proposal
+          path: ${{ runner.temp }}/proposal
+
+      # The patch comes from the job that ran code from outside: it may change the
+      # generated files and the lock files, and nothing else.
+      - name: Check what the changes touch
+        run: |
+          allowed='^(rms/[A-Za-z0-9_]+_gen(_test)?\.go|api-surface\.txt|spec\.lock|docs\.lock|device-docs\.lock)$'
+          git apply --numstat "$RUNNER_TEMP/proposal/changes.patch" | cut -f3- > "$RUNNER_TEMP/paths.txt"
+          if [ ! -s "$RUNNER_TEMP/paths.txt" ]; then
+            echo "::error::The patch changes nothing."
+            exit 1
+          fi
+          if grep -v -E "$allowed" "$RUNNER_TEMP/paths.txt"; then
+            echo "::error::The patch touches files other than generated files and lock files; nothing was pushed."
+            exit 1
+          fi
+
+      - name: Commit, and open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch=upstream/rms-api
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$branch"
-          git add -A
+          git apply --index "$RUNNER_TEMP/proposal/changes.patch"
           git commit -q -m "Regenerate from Teltonika's current RMS API document"
           git push -f origin "$branch"
           if [ "$(gh pr view "$branch" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
-            gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md"
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/proposal/body.md"
           else
-            gh pr create --head "$branch" --base main --title "Teltonika changed the RMS API" --body-file "$RUNNER_TEMP/body.md"
+            gh pr create --head "$branch" --base main --title "Teltonika changed the RMS API" --body-file "$RUNNER_TEMP/proposal/body.md"
           fi

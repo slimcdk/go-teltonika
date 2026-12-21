@@ -101,6 +101,9 @@ func run(fetch bool, spec, lockPath, out, surfacePath string, table bool) error 
 			return fmt.Errorf("%s does not match %s: run with -fetch to take the new document", spec, lockPath)
 		}
 	}
+	if err := checkDocument(data); err != nil {
+		return err
+	}
 	doc, err := Load(spec)
 	if err != nil {
 		return err
