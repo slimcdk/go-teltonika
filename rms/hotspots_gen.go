@@ -26,7 +26,8 @@ func (s *HotspotsService) ActiveUsers(ctx context.Context, id int64, index int64
 
 // AddUsers calls POST /devices/{id}/hotspots/{index}/users (operation hotspotUsersAdd).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/hotspots/hotspotUsersAdd
 func (s *HotspotsService) AddUsers(ctx context.Context, id int64, index int64, body *HotspotsAddUsersRequest, opts ...RequestOption) (*Job, error) {
@@ -38,16 +39,18 @@ func (s *HotspotsService) AddUsers(ctx context.Context, id int64, index int64, b
 		}
 		r.body = b
 	}
+	jobDevices := []int64{id}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // DeleteUsers calls DELETE /devices/{id}/hotspots/{index}/users (operation hotspotUsersDelete).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // username is the query parameter "username".
 //
@@ -56,11 +59,12 @@ func (s *HotspotsService) DeleteUsers(ctx context.Context, id int64, index int64
 	r := request{method: http.MethodDelete, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/hotspots/" + url.PathEscape(strconv.FormatInt(index, 10)) + "/users", opts: opts}
 	r.query = url.Values{}
 	r.query.Set("username", username)
+	jobDevices := []int64{id}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // ForDevice calls GET /devices/{id}/hotspots (operation deviceHotspotsA).
@@ -110,14 +114,16 @@ func (s *HotspotsService) ListAll(ctx context.Context, params *HotspotsListParam
 
 // Users calls GET /devices/{id}/hotspots/{index}/users (operation hotspotUsers).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/hotspots/hotspotUsers
 func (s *HotspotsService) Users(ctx context.Context, id int64, index int64, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/hotspots/" + url.PathEscape(strconv.FormatInt(index, 10)) + "/users", opts: opts}
+	jobDevices := []int64{id}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }

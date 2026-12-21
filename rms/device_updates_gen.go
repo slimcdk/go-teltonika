@@ -35,7 +35,8 @@ func (s *DeviceUpdatesService) Cancel(ctx context.Context, body *DeviceUpdatesCa
 
 // CancelAction calls POST /devices/actions/cancel (operation cancelAction).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20update%20actions/cancelAction
 func (s *DeviceUpdatesService) CancelAction(ctx context.Context, body *DeviceUpdatesCancelActionRequest, opts ...RequestOption) (*Job, error) {
@@ -47,11 +48,15 @@ func (s *DeviceUpdatesService) CancelAction(ctx context.Context, body *DeviceUpd
 		}
 		r.body = b
 	}
+	var jobDevices []int64
+	if body != nil {
+		jobDevices = body.DeviceID
+	}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // Pending calls GET /devices/updates/pending (operation pendingUpdates).
@@ -105,5 +110,5 @@ func (s *DeviceUpdatesService) Set(ctx context.Context, body *DeviceUpdatesSetRe
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }

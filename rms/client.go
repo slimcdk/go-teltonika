@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"net/url"
 	"runtime/debug"
+	"slices"
 	"strconv"
 	"strings"
 	"sync/atomic"
@@ -192,7 +193,8 @@ func (c *Client) Do(ctx context.Context, method, path string, query url.Values, 
 }
 
 // Job returns the background job of a status channel that an earlier call returned,
-// to follow it again, for example from another process.
+// to follow it again, for example from another process. It does not know the devices
+// the action was started for: set the Job's Devices, or name them in WaitOptions.
 func (c *Client) Job(channel string) *Job {
 	return &Job{Channel: channel, core: c.core}
 }
@@ -207,7 +209,9 @@ type requestConfig struct {
 	response *Response
 }
 
-// WithHeader adds a header to the request.
+// WithHeader sets a header of the request. It replaces the value the client would
+// send for that header, such as Accept; several WithHeader options with the same key
+// send several values.
 func WithHeader(key, value string) RequestOption {
 	return func(rc *requestConfig) {
 		if rc.header == nil {
@@ -298,7 +302,7 @@ func (c *core) send(ctx context.Context, r request) (*transport.Response, error)
 		h.Set("User-Agent", c.userAgent)
 	}
 	for k, vs := range rc.header {
-		h[k] = append(h[k], vs...)
+		h[k] = append([]string(nil), vs...)
 	}
 	for attempt := 0; ; attempt++ {
 		token := c.token
@@ -320,7 +324,7 @@ func (c *core) send(ctx context.Context, r request) (*transport.Response, error)
 		if c.log != nil {
 			attrs := []any{"method", r.method, "path", r.path, "attempt", attempt + 1, "duration", time.Since(start)}
 			if err != nil {
-				attrs = append(attrs, "error", err.Error())
+				attrs = append(attrs, "error", withoutURL(err))
 			} else {
 				attrs = append(attrs, "status", resp.StatusCode)
 			}
@@ -352,6 +356,15 @@ func (c *core) send(ctx context.Context, r request) (*transport.Response, error)
 			return nil, fmt.Errorf("rms: %s %s: %w", r.method, r.path, err)
 		}
 	}
+}
+
+// withoutURL returns the text of a failed request's error without the request's URL,
+// whose query the log must not hold.
+func withoutURL(err error) string {
+	if ue, ok := errors.AsType[*url.Error](err); ok && ue.Err != nil {
+		return ue.Err.Error()
+	}
+	return err.Error()
 }
 
 func (c *core) retryable(method string, status int) bool {
@@ -417,9 +430,10 @@ func (c *core) callUnwrapped(ctx context.Context, r request, out any) (*Meta, er
 	return &Meta{}, nil
 }
 
-// job returns the Job of an answer's status channel.
-func (c *core) job(m *Meta) *Job {
-	return &Job{Channel: m.Channel, core: c}
+// job returns the Job of an answer's status channel, for an action that the request
+// started for devices, when it named them.
+func (c *core) job(m *Meta, devices []int64) *Job {
+	return &Job{Channel: m.Channel, Devices: slices.Clone(devices), core: c}
 }
 
 // metaID returns the "id" of an answer's meta object, which RMS sets for a created

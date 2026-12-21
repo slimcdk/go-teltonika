@@ -17,7 +17,7 @@ func operationsTestFile(api *API) string {
 	var b strings.Builder
 	b.WriteString(header)
 	b.WriteString("package rms_test\n\n")
-	b.WriteString("import (\n\t\"context\"\n\t\"net/url\"\n\n\t\"github.com/slimcdk/go-teltonika/rms\"\n)\n\n")
+	b.WriteString("import (\n\t\"context\"\n\t\"net/url\"\n\t\"slices\"\n\n\t\"github.com/slimcdk/go-teltonika/rms\"\n)\n\n")
 	b.WriteString("// operations calls every operation of the RMS API once.\n")
 	b.WriteString("var operations = []operation{\n")
 	for _, s := range api.Services {
@@ -37,10 +37,15 @@ func operationCase(b *strings.Builder, s *Service, m *Method) {
 	args := []string{"ctx"}
 	path := m.Path
 	query := url.Values{}
+	// The devices the Job must remember: those the request names.
+	wantDevices := ""
 	for i, p := range m.PathParams {
 		lit, sent := sampleArg(p.GoType, i)
 		args = append(args, lit)
 		path = strings.Replace(path, "{"+p.Wire+"}", url.PathEscape(sent), 1)
+		if src := m.JobDevices; src != nil && src.Param == p.GoName {
+			wantDevices = lit
+		}
 	}
 	var reqQuery []string
 	for i, p := range m.ReqQuery {
@@ -50,7 +55,18 @@ func operationCase(b *strings.Builder, s *Service, m *Method) {
 	}
 	body := ""
 	if m.Body != nil {
-		args = append(args, "&rms."+m.Body.Type.Name+"{}")
+		fields := ""
+		if src := m.JobDevices; src != nil && src.Field != "" {
+			switch src.Type {
+			case "[]int64":
+				fields, wantDevices = src.Field+": []int64{5, 6}", "5, 6"
+			case "int64":
+				fields, wantDevices = src.Field+": 5", "5"
+			default:
+				fields, wantDevices = src.Field+": new(int64(5))", "5"
+			}
+		}
+		args = append(args, "&rms."+m.Body.Type.Name+"{"+fields+"}")
 		body = "json"
 		if m.Body.Multipart {
 			body = "multipart"
@@ -92,7 +108,7 @@ func operationCase(b *strings.Builder, s *Service, m *Method) {
 		fmt.Fprintf(b, "\t\tanswer: `%s`,\n", answer)
 	}
 	call := "c." + s.Field + "." + m.Name + "(" + strings.Join(args, ", ") + ")"
-	fmt.Fprintf(b, "\t\tcall: func(ctx context.Context, c *rms.Client) error {\n%s\t\t},\n\t},\n", callBody(m, call))
+	fmt.Fprintf(b, "\t\tcall: func(ctx context.Context, c *rms.Client) error {\n%s\t\t},\n\t},\n", callBody(m, call, wantDevices))
 }
 
 // sampleArg returns a Go literal for an argument of a basic type, and the text the
@@ -175,16 +191,18 @@ func sampleAnswer(m *Method) string {
 }
 
 // callBody returns the body of a case's call function: it makes the call and checks
-// the results that come from the answer's meta object or from a file.
-func callBody(m *Method, call string) string {
+// the results that come from the answer's meta object or from a file. A Job must have
+// the answer's channel and the devices the request names, wantDevices, and no others.
+func callBody(m *Method, call, wantDevices string) string {
 	const check = "\t\t\tif err == nil && %s {\n\t\t\t\treturn unexpected(%s)\n\t\t\t}\n\t\t\treturn err\n"
+	job := `(job.Channel != "c1" || !slices.Equal(job.Devices, []int64{` + wantDevices + `}))`
 	switch {
 	case m.Result.Kind == ResultNone:
 		return "\t\t\treturn " + call + "\n"
 	case m.Result.Kind == ResultJob:
-		return "\t\t\tjob, err := " + call + "\n" + fmt.Sprintf(check, `job.Channel != "c1"`, "job")
+		return "\t\t\tjob, err := " + call + "\n" + fmt.Sprintf(check, job, "job")
 	case m.Result.Job:
-		return "\t\t\t_, job, err := " + call + "\n" + fmt.Sprintf(check, `job.Channel != "c1"`, "job")
+		return "\t\t\t_, job, err := " + call + "\n" + fmt.Sprintf(check, job, "job")
 	case m.Result.Kind == ResultMetaID:
 		return "\t\t\tid, err := " + call + "\n" + fmt.Sprintf(check, "id != 5", "id")
 	case m.Result.Kind == ResultDownload:

@@ -26,7 +26,8 @@ func (s *DeviceConfigurationsService) ActionLogs(ctx context.Context, id int64, 
 
 // ApplyTemplate calls POST /devices/configurator/templates/{id}/use (operation sendMultiConfigurationTemplates).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration%20templates/sendMultiConfigurationTemplates
 func (s *DeviceConfigurationsService) ApplyTemplate(ctx context.Context, id string, body *DeviceConfigurationsApplyTemplateRequest, opts ...RequestOption) (*Job, error) {
@@ -38,11 +39,15 @@ func (s *DeviceConfigurationsService) ApplyTemplate(ctx context.Context, id stri
 		}
 		r.body = b
 	}
+	var jobDevices []int64
+	if body != nil {
+		jobDevices = body.DeviceID
+	}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // Configure calls POST /devices/configurator/configure (operation sendConfigurationTodevice).
@@ -63,7 +68,7 @@ func (s *DeviceConfigurationsService) Configure(ctx context.Context, body *Devic
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // CreateTemplate calls POST /devices/configurator/templates (operation createMultiConfigurationTemplates).
@@ -203,7 +208,8 @@ func (s *DeviceConfigurationsService) Logs(ctx context.Context, id int64, opts .
 
 // ReadValues calls POST /devices/configurator/configuration (operation getDeviceConfigurationValues).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20multi%20configuration/getDeviceConfigurationValues
 func (s *DeviceConfigurationsService) ReadValues(ctx context.Context, body *DeviceConfigurationsReadValuesRequest, opts ...RequestOption) (*Job, error) {
@@ -215,11 +221,15 @@ func (s *DeviceConfigurationsService) ReadValues(ctx context.Context, body *Devi
 		}
 		r.body = b
 	}
+	var jobDevices []int64
+	if body != nil && body.DeviceID != 0 {
+		jobDevices = []int64{body.DeviceID}
+	}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // Specification calls GET /devices/configurator/specification (operation getAvailableParametersToConfiguration).

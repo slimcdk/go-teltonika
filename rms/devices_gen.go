@@ -47,7 +47,7 @@ func (s *DevicesService) Add(ctx context.Context, body *DevicesAddRequest, opts 
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // AssignCredits calls PUT /devices/credit (operation deviceCreditCreate).
@@ -68,7 +68,7 @@ func (s *DevicesService) AssignCredits(ctx context.Context, body *DevicesAssignC
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // AssignTags calls PUT /devices/tags/assign (operation assignDeviceTags).
@@ -89,21 +89,24 @@ func (s *DevicesService) AssignTags(ctx context.Context, body *DevicesAssignTags
 
 // CheckESIMBootstrap calls GET /devices/{id}/check/esim-bootstrap (operation getEsimBootstrapStatus).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/getEsimBootstrapStatus
 func (s *DevicesService) CheckESIMBootstrap(ctx context.Context, id int64, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/check/esim-bootstrap", opts: opts}
+	jobDevices := []int64{id}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // Delete calls DELETE /devices (operation deleteDevices).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/deleteDevices
 func (s *DevicesService) Delete(ctx context.Context, body *DevicesDeleteRequest, opts ...RequestOption) (*Job, error) {
@@ -115,16 +118,21 @@ func (s *DevicesService) Delete(ctx context.Context, body *DevicesDeleteRequest,
 		}
 		r.body = b
 	}
+	var jobDevices []int64
+	if body != nil {
+		jobDevices = body.DeviceID
+	}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // ExecuteAction calls POST /devices/actions (operation deviceActionExecute).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20actions/deviceActionExecute
 func (s *DevicesService) ExecuteAction(ctx context.Context, body *DevicesExecuteActionRequest, opts ...RequestOption) (*Job, error) {
@@ -136,16 +144,21 @@ func (s *DevicesService) ExecuteAction(ctx context.Context, body *DevicesExecute
 		}
 		r.body = b
 	}
+	var jobDevices []int64
+	if body != nil {
+		jobDevices = body.DeviceID
+	}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // ExecuteCommand calls POST /devices/{id}/command (operation devicesCommandExecute).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20commands/devicesCommandExecute
 func (s *DevicesService) ExecuteCommand(ctx context.Context, id int64, body *DevicesExecuteCommandRequest, opts ...RequestOption) (*Job, error) {
@@ -157,11 +170,12 @@ func (s *DevicesService) ExecuteCommand(ctx context.Context, id int64, body *Dev
 		}
 		r.body = b
 	}
+	jobDevices := []int64{id}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // ExportCSV calls GET /devices/export/csv (operation devicesExport).
@@ -206,7 +220,7 @@ func (s *DevicesService) Import(ctx context.Context, body *DevicesImportRequest,
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // InformationHistory calls GET /devices/{id}/information-history (operation getInformationHistory).
@@ -390,7 +404,8 @@ func (s *DevicesService) LogsAll(ctx context.Context, id int64, params *DevicesL
 
 // Move calls POST /devices/move/ (operation moveDevice).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/devices/moveDevice
 func (s *DevicesService) Move(ctx context.Context, body *DevicesMoveRequest, opts ...RequestOption) (*Job, error) {
@@ -402,11 +417,15 @@ func (s *DevicesService) Move(ctx context.Context, body *DevicesMoveRequest, opt
 		}
 		r.body = b
 	}
+	var jobDevices []int64
+	if body != nil {
+		jobDevices = body.DeviceID
+	}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // OverwriteTags calls PUT /devices/tags/overwrite (operation overwriteDeviceTags).
@@ -443,7 +462,7 @@ func (s *DevicesService) SetMonitoring(ctx context.Context, body *DevicesSetMoni
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // SetTagsFromFile calls POST /devices/tags (operation fileSetDeviceTags).

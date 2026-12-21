@@ -35,6 +35,11 @@ var (
 type Job struct {
 	// Channel identifies the job's status channel.
 	Channel string
+	// Devices lists the devices the action was started for, when the request named
+	// them: by a device ID in its path, or by its body's "device_id". Wait waits for
+	// these. It is empty when the request named devices another way, such as by a tag,
+	// and for a Job from Client.Job, where it can be set.
+	Devices []int64
 
 	core *core
 }
@@ -190,8 +195,8 @@ func (j *Job) Status(ctx context.Context, opts ...RequestOption) (StatusReport, 
 
 // WaitOptions tunes Job.Wait.
 type WaitOptions struct {
-	// Devices lists the devices to wait for. When empty, Wait waits for every device
-	// that the job reports on.
+	// Devices lists the devices to wait for. When empty, Wait waits for the Job's
+	// Devices.
 	Devices []int64
 	// MaxInterval caps the time between polls, which starts at a second and doubles.
 	// 0 means 10 seconds.
@@ -204,6 +209,16 @@ type WaitOptions struct {
 // (see StatusReport.Done), the context ends, or the channel expires. It returns the
 // last report it read, also with an error. A nil error means the action ended, not
 // that it succeeded: check the report's Err.
+//
+// The devices are those of WaitOptions, else the Job's Devices. When neither names
+// any, Wait can only wait for the devices that have reported so far, and returns as
+// soon as all of those have ended: a device that reports later is then missing from
+// the report. RMS reports on each device as its action starts, so name the devices
+// whenever the action is for more than one.
+//
+// The Job's own Devices count once the channel has reported on one of them. Should a
+// channel report under other keys than its request's devices, Wait ends when all it
+// reports has ended, instead of waiting for devices that never appear.
 //
 // RMS answers 404 until the first message arrives, so Wait keeps polling on 404 for up
 // to StartTimeout. A 404 after a message means the channel expired: the error then
@@ -220,6 +235,10 @@ func (j *Job) Wait(ctx context.Context, opts *WaitOptions) (StatusReport, error)
 	if o.StartTimeout <= 0 {
 		o.StartTimeout = 2 * time.Minute
 	}
+	devices, named := o.Devices, true
+	if len(devices) == 0 {
+		devices, named = j.Devices, false
+	}
 	start := time.Now()
 	var last StatusReport
 	for attempt := 0; ; attempt++ {
@@ -227,7 +246,7 @@ func (j *Job) Wait(ctx context.Context, opts *WaitOptions) (StatusReport, error)
 		switch {
 		case err == nil:
 			last = rep
-			if rep.Done(o.Devices...) {
+			if ended(rep, devices, named) {
 				return rep, nil
 			}
 		case errors.Is(err, ErrNotFound):
@@ -245,4 +264,21 @@ func (j *Job) Wait(ctx context.Context, opts *WaitOptions) (StatusReport, error)
 			return last, fmt.Errorf("rms: wait for status channel %s: %w", j.Channel, err)
 		}
 	}
+}
+
+// ended reports whether the action has ended for the devices to wait for. Devices that
+// the caller named must all have ended. The Job's own devices must too, once the
+// report has one of them; until then, and without devices, everything reported must
+// have ended.
+func ended(rep StatusReport, devices []int64, named bool) bool {
+	if !named {
+		known := slices.ContainsFunc(devices, func(id int64) bool {
+			_, ok := rep.Last(id)
+			return ok
+		})
+		if !known {
+			return rep.Done()
+		}
+	}
+	return rep.Done(devices...)
 }

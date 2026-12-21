@@ -55,6 +55,12 @@
 //	last, _ := report.Last(id)
 //	fmt.Println(last.Value)
 //
+// A Job knows the devices its request named, by a device ID in the path or by the
+// body's "device_id", and Wait waits for all of them. When the request names devices
+// another way, such as by a tag, name them in WaitOptions: RMS reports on each device
+// as its action starts, and without names Wait ends with the devices that have
+// reported.
+//
 // RMS keeps a channel's messages for 20 minutes, and serves them from its own host
 // (DefaultStatusURL), not from the API's.
 //

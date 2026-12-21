@@ -23,12 +23,13 @@ func (s *DeviceAccessService) CloseSession(ctx context.Context, sessionID int64,
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // CreateCLILink calls POST /devices/{id}/connect/cli (operation connectCli).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20access/connectCli
 func (s *DeviceAccessService) CreateCLILink(ctx context.Context, id int64, body *AccessLinkRequest, opts ...RequestOption) (*Job, error) {
@@ -40,11 +41,12 @@ func (s *DeviceAccessService) CreateCLILink(ctx context.Context, id int64, body 
 		}
 		r.body = b
 	}
+	jobDevices := []int64{id}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // CreateRemoteAccess calls POST /devices/remote-access (operation postDeviceRemoteAccess).
@@ -65,12 +67,13 @@ func (s *DeviceAccessService) CreateRemoteAccess(ctx context.Context, body *Devi
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // CreateWebUILink calls POST /devices/{id}/connect/webui (operation connectWebui).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20access/connectWebui
 func (s *DeviceAccessService) CreateWebUILink(ctx context.Context, id int64, body *AccessLinkRequest, opts ...RequestOption) (*Job, error) {
@@ -82,11 +85,12 @@ func (s *DeviceAccessService) CreateWebUILink(ctx context.Context, id int64, bod
 		}
 		r.body = b
 	}
+	jobDevices := []int64{id}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // DeleteRemoteAccess calls DELETE /devices/remote-access (operation deleteDeviceRemoteAccess).
@@ -107,7 +111,7 @@ func (s *DeviceAccessService) DeleteRemoteAccess(ctx context.Context, body *Devi
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // Links calls GET /devices/{id}/links (operation getLinks).
@@ -141,16 +145,18 @@ func (s *DeviceAccessService) ListRemoteAccess(ctx context.Context, params *Devi
 
 // RemoteAccessAction calls POST /devices/{device_id}/remote-access/{action} (operation actionRemoteAccess).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20access/actionRemoteAccess
 func (s *DeviceAccessService) RemoteAccessAction(ctx context.Context, deviceID int64, action string, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodPost, path: "/devices/" + url.PathEscape(strconv.FormatInt(deviceID, 10)) + "/remote-access/" + url.PathEscape(action), opts: opts}
+	jobDevices := []int64{deviceID}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // RestartSession calls POST /rms-connect/restart (operation restartRmsSession).
@@ -171,27 +177,30 @@ func (s *DeviceAccessService) RestartSession(ctx context.Context, body *DeviceAc
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // ScanConnectPorts calls GET /devices/{id}/connect-auto-scan/ (operation getRmsConnectPortsInformation).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20access/getRmsConnectPortsInformation
 func (s *DeviceAccessService) ScanConnectPorts(ctx context.Context, id int64, params *DeviceAccessScanConnectPortsParams, opts ...RequestOption) (*Job, error) {
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/connect-auto-scan/", opts: opts}
 	r.query = params.values()
+	jobDevices := []int64{id}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // ScanPorts calls GET /devices/{id}/port-scan/ (operation getPortsInformation).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // kind is the query parameter "type" (One of: ethernet).
 //
@@ -200,11 +209,12 @@ func (s *DeviceAccessService) ScanPorts(ctx context.Context, id int64, kind stri
 	r := request{method: http.MethodGet, path: "/devices/" + url.PathEscape(strconv.FormatInt(id, 10)) + "/port-scan/", opts: opts}
 	r.query = url.Values{}
 	r.query.Set("type", kind)
+	jobDevices := []int64{id}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // SessionLogs calls GET /devices/connect/logs (operation rmsConnectLogs).
@@ -263,7 +273,7 @@ func (s *DeviceAccessService) SessionStatus(ctx context.Context, body *DeviceAcc
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // Sessions calls GET /devices/connect/{access_id}/sessions (operation rmsConnectLinks).
@@ -297,12 +307,13 @@ func (s *DeviceAccessService) StartSession(ctx context.Context, accessID int64, 
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // UpdateRemoteAccess calls PUT /devices/remote-access/{access_id} (operation deviceAccessUpdate).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20access/deviceAccessUpdate
 func (s *DeviceAccessService) UpdateRemoteAccess(ctx context.Context, accessID int64, body *DeviceAccessUpdateRemoteAccessRequest, opts ...RequestOption) (*Job, error) {
@@ -314,9 +325,13 @@ func (s *DeviceAccessService) UpdateRemoteAccess(ctx context.Context, accessID i
 		}
 		r.body = b
 	}
+	var jobDevices []int64
+	if body != nil && body.DeviceID != nil {
+		jobDevices = []int64{*body.DeviceID}
+	}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }

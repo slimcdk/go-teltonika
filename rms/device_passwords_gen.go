@@ -46,7 +46,7 @@ func (s *DevicePasswordsService) Generate(ctx context.Context, body *DevicePassw
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // ListTasks calls GET /devices/passwords/generated/tasks (operation getDevicePasswordsTasksList).
@@ -100,7 +100,7 @@ func (s *DevicePasswordsService) Set(ctx context.Context, body *DevicePasswordsS
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // TaskDevices calls GET /tasks/{id}/devices (operation getTaskDevices).
@@ -119,8 +119,8 @@ func (s *DevicePasswordsService) TaskDevices(ctx context.Context, id string, opt
 //
 // RMS runs the action in the background: follow it with the returned Job.
 //
-// When RMS carries the request out for some entries only, it returns the result
-// together with an error that matches ErrPartial.
+// When RMS carries the request out for some entries only, it returns the result and
+// the Job together with an error that matches ErrPartial.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20passwords/uploadDevicePasswords
 func (s *DevicePasswordsService) Upload(ctx context.Context, body *DevicePasswordsUploadRequest, opts ...RequestOption) ([]int64, *Job, error) {
@@ -134,8 +134,8 @@ func (s *DevicePasswordsService) Upload(ctx context.Context, body *DevicePasswor
 	}
 	var out []int64
 	meta, err := s.core.call(ctx, r, &out)
-	if err != nil {
+	if !partial(err) {
 		return nil, nil, err
 	}
-	return out, s.core.job(meta), nil
+	return out, s.core.job(meta, nil), err
 }

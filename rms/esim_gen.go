@@ -27,7 +27,7 @@ func (s *ESIMService) DeleteProfile(ctx context.Context, body *ESIMDeleteProfile
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // ImportProfiles calls POST /devices/configuration/esim-profile/import (operation esimImport).
@@ -48,7 +48,7 @@ func (s *ESIMService) ImportProfiles(ctx context.Context, body *ESIMImportProfil
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // SetProfile calls POST /devices/configuration/esim-profile (operation esimSet).
@@ -69,7 +69,7 @@ func (s *ESIMService) SetProfile(ctx context.Context, body *ESIMSetProfileReques
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // UpdateProfile calls PUT /devices/configuration/esim-profile (operation esimUpdate).
@@ -90,5 +90,5 @@ func (s *ESIMService) UpdateProfile(ctx context.Context, body *ESIMUpdateProfile
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }

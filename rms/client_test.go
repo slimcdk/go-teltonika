@@ -474,3 +474,58 @@ func TestLoggerSeesNoSecrets(t *testing.T) {
 		t.Errorf("the log holds a secret: %q", logged)
 	}
 }
+
+// A request that never gets an answer fails with an error that holds its URL. The log
+// must still not hold the query.
+func TestLoggerSeesNoQueryWhenARequestFails(t *testing.T) {
+	srv := httptest.NewServer(http.NotFoundHandler())
+	url := srv.URL
+	srv.Close() // nothing answers there any more
+	var buf strings.Builder
+	logger := slog.New(slog.NewTextHandler(&buf, &slog.HandlerOptions{Level: slog.LevelDebug}))
+	c := rms.New("test-token", rms.WithBaseURL(url), rms.WithLogger(logger), rms.WithRetryPolicy(rms.RetryPolicy{}))
+	if _, err := c.Tags.List(context.Background(), &rms.TagsListParams{Q: "secret-query"}); err == nil {
+		t.Fatal("the request did not fail")
+	}
+	logged := buf.String()
+	if !strings.Contains(logged, "path=/tags") || !strings.Contains(logged, "error=") {
+		t.Errorf("log = %q", logged)
+	}
+	if strings.Contains(logged, "test-token") || strings.Contains(logged, "secret-query") || strings.Contains(logged, "?") {
+		t.Errorf("the log holds the query or the token: %q", logged)
+	}
+}
+
+func TestWithHeaderReplacesTheClientsValue(t *testing.T) {
+	c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		if got := r.Header.Values("Accept"); len(got) != 1 || got[0] != "text/csv" {
+			t.Errorf("Accept = %q, want only the option's value", got)
+		}
+		if got := r.Header.Values("X-Trace"); len(got) != 2 {
+			t.Errorf("X-Trace = %q, want both values", got)
+		}
+		if got := r.Header.Get("Authorization"); got != "Bearer test-token" {
+			t.Errorf("Authorization = %q", got)
+		}
+		writeJSON(w, 200, `{"success":true,"data":[]}`)
+	})
+	_, err := c.Tags.List(context.Background(), nil,
+		rms.WithHeader("Accept", "text/csv"), rms.WithHeader("X-Trace", "a"), rms.WithHeader("X-Trace", "b"))
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
+// A request type that was not filled in means no body, not the body "null".
+func TestDoSendsNoBodyForANilPointer(t *testing.T) {
+	c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		if b, _ := io.ReadAll(r.Body); len(b) != 0 || r.Header.Get("Content-Type") != "" {
+			t.Errorf("body = %q (%s), want none", b, r.Header.Get("Content-Type"))
+		}
+		writeJSON(w, 200, `{"success":true}`)
+	})
+	var body *rms.NewTag
+	if _, err := c.Do(context.Background(), http.MethodPost, "/tags", nil, body, nil); err != nil {
+		t.Fatal(err)
+	}
+}

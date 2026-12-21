@@ -261,6 +261,22 @@ func method(b *strings.Builder, s *Service, m *Method) {
 		fmt.Fprintf(b, "\t\t\treturn %s\n\t\t}\n\t\tr.body = b\n\t}\n", zeroResults(m))
 	}
 
+	// The devices a background job is for, when the request names them.
+	devices := "nil"
+	if src := m.JobDevices; src != nil {
+		devices = "jobDevices"
+		switch {
+		case src.Param != "":
+			fmt.Fprintf(b, "\tjobDevices := []int64{%s}\n", src.Param)
+		case src.Type == "[]int64":
+			fmt.Fprintf(b, "\tvar jobDevices []int64\n\tif body != nil {\n\t\tjobDevices = body.%s\n\t}\n", src.Field)
+		case src.Type == "int64":
+			fmt.Fprintf(b, "\tvar jobDevices []int64\n\tif body != nil && body.%s != 0 {\n\t\tjobDevices = []int64{body.%s}\n\t}\n", src.Field, src.Field)
+		default:
+			fmt.Fprintf(b, "\tvar jobDevices []int64\n\tif body != nil && body.%s != nil {\n\t\tjobDevices = []int64{*body.%s}\n\t}\n", src.Field, src.Field)
+		}
+	}
+
 	// Call and result.
 	switch m.Result.Kind {
 	case ResultNone:
@@ -268,8 +284,13 @@ func method(b *strings.Builder, s *Service, m *Method) {
 	case ResultDownload:
 		b.WriteString("\treturn s.core.download(ctx, r)\n")
 	case ResultJob:
-		b.WriteString("\tmeta, err := s.core.call(ctx, r, nil)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n")
-		b.WriteString("\treturn s.core.job(meta), nil\n")
+		if m.Partial {
+			b.WriteString("\tmeta, err := s.core.call(ctx, r, nil)\n\tif !partial(err) {\n\t\treturn nil, err\n\t}\n")
+			fmt.Fprintf(b, "\treturn s.core.job(meta, %s), err\n", devices)
+		} else {
+			b.WriteString("\tmeta, err := s.core.call(ctx, r, nil)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n")
+			fmt.Fprintf(b, "\treturn s.core.job(meta, %s), nil\n", devices)
+		}
 	case ResultMetaID:
 		b.WriteString("\tmeta, err := s.core.call(ctx, r, nil)\n\tif err != nil {\n\t\treturn 0, err\n\t}\n")
 		b.WriteString("\treturn metaID(meta), nil\n")
@@ -279,7 +300,7 @@ func method(b *strings.Builder, s *Service, m *Method) {
 		fmt.Fprintf(b, "\tpage := &Page[%s]{Items: out, Total: meta.Total}\n", m.Result.Type)
 		b.WriteString("\tif params != nil {\n\t\tpage.Offset, page.Limit = params.Offset, params.Limit\n\t}\n")
 		if m.Result.Job {
-			b.WriteString("\treturn page, s.core.job(meta), nil\n")
+			fmt.Fprintf(b, "\treturn page, s.core.job(meta, %s), nil\n", devices)
 		} else {
 			b.WriteString("\treturn page, nil\n")
 		}
@@ -299,9 +320,13 @@ func method(b *strings.Builder, s *Service, m *Method) {
 		}
 		b.WriteString("\t" + decl + "\n")
 		switch {
+		case m.Result.Job && m.Partial:
+			// A partly failed request still started its job: return both with the error.
+			fmt.Fprintf(b, "\tmeta, err := %s\n\tif !partial(err) {\n\t\treturn %s\n\t}\n", call, zeroResults(m))
+			fmt.Fprintf(b, "\treturn %s, s.core.job(meta, %s), err\n", ret, devices)
 		case m.Result.Job:
 			fmt.Fprintf(b, "\tmeta, err := %s\n\tif err != nil {\n\t\treturn %s\n\t}\n", call, zeroResults(m))
-			fmt.Fprintf(b, "\treturn %s, s.core.job(meta), nil\n", ret)
+			fmt.Fprintf(b, "\treturn %s, s.core.job(meta, %s), nil\n", ret, devices)
 		case m.Partial:
 			fmt.Fprintf(b, "\t_, err := %s\n\tif !partial(err) {\n\t\treturn %s\n\t}\n", call, zeroResults(m))
 			fmt.Fprintf(b, "\treturn %s, err\n", ret)
@@ -356,10 +381,16 @@ func docNotes(m *Method) []string {
 	if m.Result.Kind == ResultPage && !m.Result.Job {
 		notes = append(notes, fmt.Sprintf("It returns one page; %sAll walks all of them.", m.Name))
 	}
-	if m.Result.Job {
+	switch {
+	case m.JobDevices != nil:
+		notes = append(notes, "RMS runs the action in the background: follow it with the returned Job, whose Wait waits for the devices the request names.")
+	case m.Result.Job:
 		notes = append(notes, "RMS runs the action in the background: follow it with the returned Job.")
 	}
-	if m.Partial {
+	switch {
+	case m.Partial && m.Result.Job:
+		notes = append(notes, "When RMS carries the request out for some entries only, it returns the result and the Job together with an error that matches ErrPartial.")
+	case m.Partial:
 		notes = append(notes, "When RMS carries the request out for some entries only, it returns the result together with an error that matches ErrPartial.")
 	}
 	if m.Result.Kind == ResultDownload {

@@ -48,7 +48,8 @@ func (s *DeviceTasksService) DeleteGroup(ctx context.Context, id int64, opts ...
 
 // ExecuteGroup calls POST /devices/tasks/groups/{id} (operation deviceTaskGroupExecute).
 //
-// RMS runs the action in the background: follow it with the returned Job.
+// RMS runs the action in the background: follow it with the returned Job, whose Wait
+// waits for the devices the request names.
 //
 // Teltonika's reference: https://developers.rms.teltonika-networks.com/pages/api.html#/device%20task%20groups/deviceTaskGroupExecute
 func (s *DeviceTasksService) ExecuteGroup(ctx context.Context, id int64, body *DeviceTasksExecuteGroupRequest, opts ...RequestOption) (*Job, error) {
@@ -60,11 +61,15 @@ func (s *DeviceTasksService) ExecuteGroup(ctx context.Context, id int64, body *D
 		}
 		r.body = b
 	}
+	var jobDevices []int64
+	if body != nil {
+		jobDevices = body.DeviceID
+	}
 	meta, err := s.core.call(ctx, r, nil)
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, jobDevices), nil
 }
 
 // GetGroup calls GET /devices/tasks/groups/{id} (operation deviceTaskGroupSingleGet).

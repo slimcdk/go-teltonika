@@ -40,6 +40,17 @@ type Method struct {
 	Result      Result
 	Paged       bool
 	Partial     bool // RMS may answer 207 Multi-Status
+	// JobDevices says where the request of a background job names its devices, or is
+	// nil when it does not.
+	JobDevices *DeviceSource
+}
+
+// DeviceSource is where a request names the devices of a background job: a path
+// parameter, or a field of the body.
+type DeviceSource struct {
+	Param string // Go name of the path parameter
+	Field string // Go name of the body's field
+	Type  string // the field's Go type: "[]int64", "int64" or "*int64"
 }
 
 type Param struct {
@@ -279,6 +290,9 @@ func (b *Builder) operation(path string, item *PathItem, httpMethod string, op *
 	}
 	b.result(m, key, op)
 	_, m.Partial = op.Responses["207"]
+	if m.Result.Job || m.Result.Kind == ResultJob {
+		m.JobDevices = jobDevices(m)
+	}
 	svc.Methods = append(svc.Methods, m)
 	return nil
 }
@@ -750,4 +764,35 @@ func enumStrings(s *Schema) []string {
 		}
 	}
 	return out
+}
+
+// jobDevices finds the devices that the request of a background job names: its body's
+// "device_id", or the device ID that follows /devices/ in its path. Only operations
+// under /devices count: their status channels report per device, by its ID.
+func jobDevices(m *Method) *DeviceSource {
+	if !strings.HasPrefix(m.Path, "/devices/") && m.Path != "/devices" {
+		return nil
+	}
+	if m.Body != nil && !m.Body.Multipart {
+		for _, f := range m.Body.Type.Fields {
+			if f.JSON != "device_id" {
+				continue
+			}
+			switch f.Type {
+			case "[]int64", "int64", "*int64":
+				return &DeviceSource{Field: f.Name, Type: f.Type}
+			}
+		}
+	}
+	segs := strings.Split(strings.Trim(m.Path, "/"), "/")
+	if len(segs) < 2 || !strings.HasPrefix(segs[1], "{") {
+		return nil
+	}
+	wire := strings.Trim(segs[1], "{}")
+	for _, p := range m.PathParams {
+		if p.Wire == wire && p.GoType == "int64" {
+			return &DeviceSource{Param: p.GoName}
+		}
+	}
+	return nil
 }

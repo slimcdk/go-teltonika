@@ -30,7 +30,7 @@ func (s *AlertsService) CreateConfigurations(ctx context.Context, body *AlertsCr
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // Delete calls DELETE /alerts/{id} (operation alertsDelete).
@@ -63,7 +63,7 @@ func (s *AlertsService) DeviceConfigurations(ctx context.Context, params *Alerts
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // Get calls GET /alerts/{id} (operation alertsGetSingle).

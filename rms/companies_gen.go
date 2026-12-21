@@ -72,7 +72,7 @@ func (s *CompaniesService) Delete(ctx context.Context, id int64, opts ...Request
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // Get calls GET /companies/{id} (operation companyGet).

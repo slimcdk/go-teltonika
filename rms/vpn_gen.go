@@ -30,7 +30,7 @@ func (s *VPNService) AddDevices(ctx context.Context, id int64, body *VPNAddDevic
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // CreateCustomUserConfig calls POST /vpn/hubs/users/custom (operation createVPNhubsUsersConfig).
@@ -51,7 +51,7 @@ func (s *VPNService) CreateCustomUserConfig(ctx context.Context, body *VPNCreate
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // CreateDHCPOptions calls POST /vpn/hubs/{id}/dhcp (operation createVPNDhcpOptions).
@@ -72,7 +72,7 @@ func (s *VPNService) CreateDHCPOptions(ctx context.Context, id int64, body *VPNC
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // CreateHub calls POST /vpn/hubs (operation createVPNhubs).
@@ -93,7 +93,7 @@ func (s *VPNService) CreateHub(ctx context.Context, body *VPNCreateHubRequest, o
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // CreateRoutes calls POST /vpn/hubs/routes (operation createVPNHubsRoutes).
@@ -114,7 +114,7 @@ func (s *VPNService) CreateRoutes(ctx context.Context, body *VPNCreateRoutesRequ
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // CreateUsers calls POST /vpn/hubs/users (operation createVPNhubsUsers).
@@ -135,7 +135,7 @@ func (s *VPNService) CreateUsers(ctx context.Context, body *VPNCreateUsersReques
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // DHCPOptions calls GET /vpn/hubs/{id}/dhcp (operation getVPNDhcpOptions).
@@ -149,7 +149,7 @@ func (s *VPNService) DHCPOptions(ctx context.Context, id int64, opts ...RequestO
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // DeleteDHCPOptions calls DELETE /vpn/hubs/{id}/dhcp (operation deleteVPNDhcpOptions).
@@ -170,7 +170,7 @@ func (s *VPNService) DeleteDHCPOptions(ctx context.Context, id int64, body *VPND
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // DeleteHubs calls DELETE /vpn/hubs (operation deleteVPNhubs).
@@ -191,7 +191,7 @@ func (s *VPNService) DeleteHubs(ctx context.Context, body *VPNDeleteHubsRequest,
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // DeleteRoute calls DELETE /vpn/hubs/routes/{id} (operation deleteVPNHubsRoutes).
@@ -212,7 +212,7 @@ func (s *VPNService) DeleteRoute(ctx context.Context, id int64, body *VPNDeleteR
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // DeleteUser calls DELETE /vpn/hubs/users/{id} (operation deleteVPNhubsUsersConfig).
@@ -226,7 +226,7 @@ func (s *VPNService) DeleteUser(ctx context.Context, id int64, opts ...RequestOp
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // DeviceRules calls GET /vpn/hubs/{id}/devices/rules (operation getVPNHubsDevicesForwardingRules).
@@ -241,7 +241,7 @@ func (s *VPNService) DeviceRules(ctx context.Context, id int64, params *VPNDevic
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // HubConnectionLogs calls GET /vpn/hubs/{id}/logs/user-connections (operation getVPNHubConnectionLogs).
@@ -288,7 +288,7 @@ func (s *VPNService) HubInfo(ctx context.Context, id int64, opts ...RequestOptio
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // HubLogs calls GET /vpn/hubs/{id}/logs (operation getVPNhubLogs).
@@ -320,7 +320,7 @@ func (s *VPNService) HubSessions(ctx context.Context, id int64, opts ...RequestO
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // HubZones calls GET /vpn/hubs/zones (operation getVPNHubsZones).
@@ -380,7 +380,7 @@ func (s *VPNService) ListRoutes(ctx context.Context, params *VPNListRoutesParams
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // ListUsers calls GET /vpn/hubs/users (operation getVPNhubsUsers).
@@ -434,7 +434,7 @@ func (s *VPNService) QuickConnect(ctx context.Context, body *VPNQuickConnectRequ
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // QuickHubRoutes calls GET /vpn/quick-hubs/{id}/routes (operation getQuickVPNHubsRoutes).
@@ -481,7 +481,7 @@ func (s *VPNService) QuickHubUserConfig(ctx context.Context, id int64, opts ...R
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // RemoveDevices calls DELETE /vpn/hubs/{id}/devices (operation deleteDeviceToVPNHubs).
@@ -502,7 +502,7 @@ func (s *VPNService) RemoveDevices(ctx context.Context, id int64, body *VPNRemov
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // RenewUserCertificate calls PUT /vpn/hubs/users/{id}/renew-cert (operation renewVPNUserCertificate).
@@ -516,7 +516,7 @@ func (s *VPNService) RenewUserCertificate(ctx context.Context, id int64, opts ..
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // SyncDevice calls POST /vpn/hubs/{id}/devices/{device_id}/sync (operation syncVPNConfigToDevice).
@@ -530,7 +530,7 @@ func (s *VPNService) SyncDevice(ctx context.Context, id int64, deviceID string, 
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // ToggleHub calls PUT /vpn/hubs/{id}/toggle (operation toggleVPNhubs).
@@ -551,7 +551,7 @@ func (s *VPNService) ToggleHub(ctx context.Context, id int64, body *VPNToggleHub
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // ToggleUser calls POST /vpn/hubs/users/{id}/toggle (operation toggleVPNUsers).
@@ -572,7 +572,7 @@ func (s *VPNService) ToggleUser(ctx context.Context, id int64, body *VPNToggleUs
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // UpdateDeviceRules calls POST /vpn/hubs/{id}/devices/{device_id}/rules (operation changeDeviceToVPNHubsRules).
@@ -593,7 +593,7 @@ func (s *VPNService) UpdateDeviceRules(ctx context.Context, id int64, deviceID s
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // UpdateHub calls PUT /vpn/hubs/{id} (operation updateVPNhubs).
@@ -630,7 +630,7 @@ func (s *VPNService) UpdateHubSettings(ctx context.Context, id int64, body *VPNU
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // UpdateUser calls POST /vpn/hubs/users/{id} (operation setVPNhubsUsersConfig).
@@ -651,7 +651,7 @@ func (s *VPNService) UpdateUser(ctx context.Context, id int64, body *VPNUpdateUs
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // UserConfig calls GET /vpn/hubs/users/config (operation createVPNhubsCustomUsers).
@@ -666,7 +666,7 @@ func (s *VPNService) UserConfig(ctx context.Context, params *VPNUserConfigParams
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // UserLogs calls GET /vpn/hubs/{id}/users/{hub_user_id}/logs (operation getVPNhubUserLogs).

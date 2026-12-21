@@ -30,7 +30,7 @@ func (s *WANPlexService) AddDevices(ctx context.Context, hubID int64, body *WANP
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // AssignedInterfaces calls GET /wanplex/devices/interfaces/assigned (operation wanplexDeviceAssignedInterfacesGet).
@@ -117,7 +117,7 @@ func (s *WANPlexService) CreateHub(ctx context.Context, body *WANPlexCreateHubRe
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // DeleteHub calls DELETE /wanplex/hubs/{id} (operation wanplexHubDelete).
@@ -138,7 +138,7 @@ func (s *WANPlexService) DeleteHub(ctx context.Context, id int64, body *WANPlexD
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // DeviceInterfaces calls GET /wanplex/devices/interfaces (operation wanplexDeviceInterfacesGet).
@@ -156,7 +156,7 @@ func (s *WANPlexService) DeviceInterfaces(ctx context.Context, deviceID string, 
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // DownloadServerFile calls GET /wanplex/hubs/files/{id}/download (operation wanplexServerFileDownload).
@@ -253,7 +253,7 @@ func (s *WANPlexService) MoveDevices(ctx context.Context, body *WANPlexMoveDevic
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // RemoveDevices calls DELETE /wanplex/devices (operation wanplexDevicesRemove).
@@ -274,7 +274,7 @@ func (s *WANPlexService) RemoveDevices(ctx context.Context, body *WANPlexRemoveD
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // RequestHubDownload calls GET /wanplex/hubs/{id}/download (operation wanplexHubDownloadRequest).
@@ -288,7 +288,7 @@ func (s *WANPlexService) RequestHubDownload(ctx context.Context, id int64, opts 
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // ResyncDevices calls POST /wanplex/devices/resync (operation wanplexDevicesResync).
@@ -309,7 +309,7 @@ func (s *WANPlexService) ResyncDevices(ctx context.Context, body *WANPlexResyncD
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // SetDevicesDNS calls PUT /wanplex/devices/dns (operation wanplexDevicesDns).
@@ -330,7 +330,7 @@ func (s *WANPlexService) SetDevicesDNS(ctx context.Context, body *WANPlexSetDevi
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // SetDevicesFailback calls PUT /wanplex/devices/failback (operation wanplexDevicesFailback).
@@ -351,7 +351,7 @@ func (s *WANPlexService) SetDevicesFailback(ctx context.Context, body *WANPlexSe
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // SetDevicesLicense calls PUT /wanplex/devices/license (operation wanplexDevicesLicense).
@@ -372,7 +372,7 @@ func (s *WANPlexService) SetDevicesLicense(ctx context.Context, body *WANPlexSet
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // SetDevicesState calls PUT /wanplex/devices/{state} (operation wanplexDevicesSwitchState).
@@ -393,7 +393,7 @@ func (s *WANPlexService) SetDevicesState(ctx context.Context, state string, body
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // SetHubState calls PUT /wanplex/hubs/{id}/{state} (operation wanplexHubSwitchState).
@@ -407,7 +407,7 @@ func (s *WANPlexService) SetHubState(ctx context.Context, id int64, state string
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // UpdateDevices calls PUT /wanplex/devices (operation wanplexDevicesUpdate).
@@ -428,7 +428,7 @@ func (s *WANPlexService) UpdateDevices(ctx context.Context, body *WANPlexUpdateD
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }
 
 // UpdateHub calls PUT /wanplex/hubs/{id} (operation wanplexHubEdit).
@@ -449,5 +449,5 @@ func (s *WANPlexService) UpdateHub(ctx context.Context, id int64, body *WANPlexU
 	if err != nil {
 		return nil, err
 	}
-	return s.core.job(meta), nil
+	return s.core.job(meta, nil), nil
 }

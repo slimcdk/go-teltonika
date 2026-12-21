@@ -5,6 +5,7 @@ package rms_test
 import (
 	"context"
 	"net/url"
+	"slices"
 
 	"github.com/slimcdk/go-teltonika/rms"
 )
@@ -17,7 +18,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.Alerts.CreateConfigurations(ctx, &rms.AlertsCreateConfigurationsRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -43,7 +44,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.Alerts.DeviceConfigurations(ctx, &rms.AlertsDeviceConfigurationsParams{ID: 7})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -268,7 +269,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.Companies.Delete(ctx, 101)
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -656,7 +657,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.Reports.Generate(ctx, 101)
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1013,7 +1014,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DeviceAccess.CloseSession(ctx, 101)
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1025,7 +1026,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DeviceAccess.CreateCLILink(ctx, 101, &rms.AccessLinkRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{101})) {
 				return unexpected(job)
 			}
 			return err
@@ -1037,7 +1038,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DeviceAccess.CreateRemoteAccess(ctx, &rms.DeviceAccessCreateRemoteAccessRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1049,7 +1050,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DeviceAccess.CreateWebUILink(ctx, 101, &rms.AccessLinkRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{101})) {
 				return unexpected(job)
 			}
 			return err
@@ -1061,7 +1062,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DeviceAccess.DeleteRemoteAccess(ctx, &rms.DeviceAccessDeleteRemoteAccessRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1090,7 +1091,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DeviceAccess.RemoteAccessAction(ctx, 101, "a b/1")
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{101})) {
 				return unexpected(job)
 			}
 			return err
@@ -1102,7 +1103,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DeviceAccess.RestartSession(ctx, &rms.DeviceAccessRestartSessionRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1114,7 +1115,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DeviceAccess.ScanConnectPorts(ctx, 101, &rms.DeviceAccessScanConnectPortsParams{Ports: "v0"})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{101})) {
 				return unexpected(job)
 			}
 			return err
@@ -1126,7 +1127,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DeviceAccess.ScanPorts(ctx, 101, "a b/10")
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{101})) {
 				return unexpected(job)
 			}
 			return err
@@ -1150,7 +1151,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DeviceAccess.SessionStatus(ctx, &rms.DeviceAccessSessionStatusRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1171,7 +1172,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DeviceAccess.StartSession(ctx, 101, &rms.DeviceAccessStartSessionRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1182,8 +1183,8 @@ var operations = []operation{
 		body:   "json",
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			job, err := c.DeviceAccess.UpdateRemoteAccess(ctx, 101, &rms.DeviceAccessUpdateRemoteAccessRequest{})
-			if err == nil && job.Channel != "c1" {
+			job, err := c.DeviceAccess.UpdateRemoteAccess(ctx, 101, &rms.DeviceAccessUpdateRemoteAccessRequest{DeviceID: new(int64(5))})
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{5})) {
 				return unexpected(job)
 			}
 			return err
@@ -1202,8 +1203,8 @@ var operations = []operation{
 		body:   "json",
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			job, err := c.DeviceConfigurations.ApplyTemplate(ctx, "a b/0", &rms.DeviceConfigurationsApplyTemplateRequest{})
-			if err == nil && job.Channel != "c1" {
+			job, err := c.DeviceConfigurations.ApplyTemplate(ctx, "a b/0", &rms.DeviceConfigurationsApplyTemplateRequest{DeviceID: []int64{5, 6}})
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{5, 6})) {
 				return unexpected(job)
 			}
 			return err
@@ -1215,7 +1216,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DeviceConfigurations.Configure(ctx, &rms.DeviceConfigurationsConfigureRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1289,8 +1290,8 @@ var operations = []operation{
 		body:   "json",
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			job, err := c.DeviceConfigurations.ReadValues(ctx, &rms.DeviceConfigurationsReadValuesRequest{})
-			if err == nil && job.Channel != "c1" {
+			job, err := c.DeviceConfigurations.ReadValues(ctx, &rms.DeviceConfigurationsReadValuesRequest{DeviceID: 5})
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{5})) {
 				return unexpected(job)
 			}
 			return err
@@ -1375,7 +1376,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DevicePasswords.Generate(ctx, &rms.DevicePasswordsGenerateRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1399,7 +1400,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DevicePasswords.Set(ctx, &rms.DevicePasswordsSetRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1419,7 +1420,7 @@ var operations = []operation{
 		answer: `{"success":true,"data":[],"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			_, job, err := c.DevicePasswords.Upload(ctx, &rms.DevicePasswordsUploadRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1452,8 +1453,8 @@ var operations = []operation{
 		body:   "json",
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			job, err := c.DeviceTasks.ExecuteGroup(ctx, 101, &rms.DeviceTasksExecuteGroupRequest{})
-			if err == nil && job.Channel != "c1" {
+			job, err := c.DeviceTasks.ExecuteGroup(ctx, 101, &rms.DeviceTasksExecuteGroupRequest{DeviceID: []int64{5, 6}})
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{5, 6})) {
 				return unexpected(job)
 			}
 			return err
@@ -1561,8 +1562,8 @@ var operations = []operation{
 		body:   "json",
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			job, err := c.DeviceUpdates.CancelAction(ctx, &rms.DeviceUpdatesCancelActionRequest{})
-			if err == nil && job.Channel != "c1" {
+			job, err := c.DeviceUpdates.CancelAction(ctx, &rms.DeviceUpdatesCancelActionRequest{DeviceID: []int64{5, 6}})
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{5, 6})) {
 				return unexpected(job)
 			}
 			return err
@@ -1586,7 +1587,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.DeviceUpdates.Set(ctx, &rms.DeviceUpdatesSetRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1607,7 +1608,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.Devices.Add(ctx, &rms.DevicesAddRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1619,7 +1620,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.Devices.AssignCredits(ctx, &rms.DevicesAssignCreditsRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1638,7 +1639,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.Devices.CheckESIMBootstrap(ctx, 101)
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{101})) {
 				return unexpected(job)
 			}
 			return err
@@ -1649,8 +1650,8 @@ var operations = []operation{
 		body:   "json",
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			job, err := c.Devices.Delete(ctx, &rms.DevicesDeleteRequest{})
-			if err == nil && job.Channel != "c1" {
+			job, err := c.Devices.Delete(ctx, &rms.DevicesDeleteRequest{DeviceID: []int64{5, 6}})
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{5, 6})) {
 				return unexpected(job)
 			}
 			return err
@@ -1661,8 +1662,8 @@ var operations = []operation{
 		body:   "json",
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			job, err := c.Devices.ExecuteAction(ctx, &rms.DevicesExecuteActionRequest{})
-			if err == nil && job.Channel != "c1" {
+			job, err := c.Devices.ExecuteAction(ctx, &rms.DevicesExecuteActionRequest{DeviceID: []int64{5, 6}})
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{5, 6})) {
 				return unexpected(job)
 			}
 			return err
@@ -1674,7 +1675,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.Devices.ExecuteCommand(ctx, 101, &rms.DevicesExecuteCommandRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{101})) {
 				return unexpected(job)
 			}
 			return err
@@ -1706,7 +1707,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.Devices.Import(ctx, &rms.DevicesImportRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1796,8 +1797,8 @@ var operations = []operation{
 		body:   "json",
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			job, err := c.Devices.Move(ctx, &rms.DevicesMoveRequest{})
-			if err == nil && job.Channel != "c1" {
+			job, err := c.Devices.Move(ctx, &rms.DevicesMoveRequest{DeviceID: []int64{5, 6}})
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{5, 6})) {
 				return unexpected(job)
 			}
 			return err
@@ -1817,7 +1818,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.Devices.SetMonitoring(ctx, &rms.DevicesSetMonitoringRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1871,7 +1872,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.ESIM.DeleteProfile(ctx, &rms.ESIMDeleteProfileRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1883,7 +1884,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.ESIM.ImportProfiles(ctx, &rms.ESIMImportProfilesRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1895,7 +1896,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.ESIM.SetProfile(ctx, &rms.ESIMSetProfileRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1907,7 +1908,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.ESIM.UpdateProfile(ctx, &rms.ESIMUpdateProfileRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -1927,7 +1928,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.Hotspots.AddUsers(ctx, 101, 102, &rms.HotspotsAddUsersRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{101})) {
 				return unexpected(job)
 			}
 			return err
@@ -1939,7 +1940,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.Hotspots.DeleteUsers(ctx, 101, 102, "a b/10")
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{101})) {
 				return unexpected(job)
 			}
 			return err
@@ -1970,7 +1971,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.Hotspots.Users(ctx, 101, 102)
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{101})) {
 				return unexpected(job)
 			}
 			return err
@@ -2011,7 +2012,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.AddDevices(ctx, 101, &rms.VPNAddDevicesRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2023,7 +2024,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.CreateCustomUserConfig(ctx, &rms.VPNCreateCustomUserConfigRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2035,7 +2036,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.CreateDHCPOptions(ctx, 101, &rms.VPNCreateDHCPOptionsRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2047,7 +2048,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.CreateHub(ctx, &rms.VPNCreateHubRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2059,7 +2060,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.CreateRoutes(ctx, &rms.VPNCreateRoutesRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2071,7 +2072,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.CreateUsers(ctx, &rms.VPNCreateUsersRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2082,7 +2083,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.DHCPOptions(ctx, 101)
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2094,7 +2095,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.DeleteDHCPOptions(ctx, 101, &rms.VPNDeleteDHCPOptionsRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2106,7 +2107,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.DeleteHubs(ctx, &rms.VPNDeleteHubsRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2118,7 +2119,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.DeleteRoute(ctx, 101, &rms.VPNDeleteRouteRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2129,7 +2130,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.DeleteUser(ctx, 101)
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2141,7 +2142,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.DeviceRules(ctx, 101, &rms.VPNDeviceRulesParams{DeviceID: "v0"})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2164,7 +2165,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.HubInfo(ctx, 101)
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2184,7 +2185,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.HubSessions(ctx, 101)
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2216,7 +2217,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.ListRoutes(ctx, &rms.VPNListRoutesParams{VPNHubID: 7, VPNHubUserID: 8})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2240,7 +2241,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.QuickConnect(ctx, &rms.VPNQuickConnectRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2263,7 +2264,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.QuickHubUserConfig(ctx, 101)
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2275,7 +2276,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.RemoveDevices(ctx, 101, &rms.VPNRemoveDevicesRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2286,7 +2287,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.RenewUserCertificate(ctx, 101)
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2297,7 +2298,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.SyncDevice(ctx, 101, "a b/1")
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2309,7 +2310,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.ToggleHub(ctx, 101, &rms.VPNToggleHubRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2321,7 +2322,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.ToggleUser(ctx, 101, &rms.VPNToggleUserRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2333,7 +2334,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.UpdateDeviceRules(ctx, 101, "a b/1", &rms.VPNUpdateDeviceRulesRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2353,7 +2354,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.UpdateHubSettings(ctx, 101, &rms.VPNUpdateHubSettingsRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2365,7 +2366,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.UpdateUser(ctx, 101, &rms.VPNUpdateUserRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2377,7 +2378,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.VPN.UserConfig(ctx, &rms.VPNUserConfigParams{VPNHubUsers: "v0"})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2397,7 +2398,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.AddDevices(ctx, 101, &rms.WANPlexAddDevicesRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2433,7 +2434,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.CreateHub(ctx, &rms.WANPlexCreateHubRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2445,7 +2446,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.DeleteHub(ctx, 101, &rms.WANPlexDeleteHubRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2457,7 +2458,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.DeviceInterfaces(ctx, "a b/10")
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2503,7 +2504,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.MoveDevices(ctx, &rms.WANPlexMoveDevicesRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2515,7 +2516,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.RemoveDevices(ctx, &rms.WANPlexRemoveDevicesRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2526,7 +2527,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.RequestHubDownload(ctx, 101)
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2538,7 +2539,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.ResyncDevices(ctx, &rms.WANPlexResyncDevicesRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2550,7 +2551,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.SetDevicesDNS(ctx, &rms.WANPlexSetDevicesDNSRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2562,7 +2563,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.SetDevicesFailback(ctx, &rms.WANPlexSetDevicesFailbackRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2574,7 +2575,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.SetDevicesLicense(ctx, &rms.WANPlexSetDevicesLicenseRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2586,7 +2587,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.SetDevicesState(ctx, "a b/0", &rms.WANPlexSetDevicesStateRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2597,7 +2598,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.SetHubState(ctx, 101, "a b/1")
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2609,7 +2610,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.UpdateDevices(ctx, &rms.WANPlexUpdateDevicesRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
@@ -2621,7 +2622,7 @@ var operations = []operation{
 		answer: `{"success":true,"meta":{"channel":"c1"}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
 			job, err := c.WANPlex.UpdateHub(ctx, 101, &rms.WANPlexUpdateHubRequest{})
-			if err == nil && job.Channel != "c1" {
+			if err == nil && (job.Channel != "c1" || !slices.Equal(job.Devices, []int64{})) {
 				return unexpected(job)
 			}
 			return err
