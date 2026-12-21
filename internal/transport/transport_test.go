@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"io"
+	"math"
 	"mime"
 	"mime/multipart"
 	"net/http"
@@ -24,6 +25,10 @@ func TestRetryAfter(t *testing.T) {
 		"Sun, 20 Dec 2026 12:00:30 GMT": {30 * time.Second, true},
 		"Sun, 20 Dec 2026 11:00:00 GMT": {0, true},
 		"soon":                          {0, false},
+		// Longer than a Duration holds: the longest wait, not an overflow.
+		"9227000000":            {math.MaxInt64 / time.Second * time.Second, true},
+		"99999999999999999999":  {math.MaxInt64 / time.Second * time.Second, true},
+		"-99999999999999999999": {0, true},
 	}
 	for v, want := range cases {
 		h := http.Header{}
