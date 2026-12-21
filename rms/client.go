@@ -492,11 +492,18 @@ type Download struct {
 	Data []byte
 }
 
-const modulePath = "github.com/slimcdk/go-teltonika/rms"
+// modulePath is the path of the module this package belongs to, as builds record it.
+const modulePath = "github.com/slimcdk/go-teltonika"
 
 func defaultUserAgent() string {
+	bi, _ := debug.ReadBuildInfo()
+	return userAgent(bi)
+}
+
+// userAgent names the module's version, as the build records it.
+func userAgent(bi *debug.BuildInfo) string {
 	v := "devel"
-	if bi, ok := debug.ReadBuildInfo(); ok {
+	if bi != nil {
 		if bi.Main.Path == modulePath && bi.Main.Version != "" && bi.Main.Version != "(devel)" {
 			v = bi.Main.Version
 		}
