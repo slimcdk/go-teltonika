@@ -28,8 +28,6 @@ type operation struct {
 	call   func(ctx context.Context, c *rms.Client) error
 }
 
-func ptr[T any](v T) *T { return &v }
-
 func unexpected(v any) error { return fmt.Errorf("unexpected result %+v", v) }
 
 type recorded struct {

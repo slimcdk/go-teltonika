@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"os"
 	"reflect"
@@ -135,7 +136,7 @@ func documentsToCheck(t *testing.T) []string {
 	for _, l := range lock.Lines {
 		names = append(names, l.File)
 	}
-	for _, n := range strings.Split(os.Getenv("TELTONIKA_DEVICE_DOCS"), ",") {
+	for n := range strings.SplitSeq(os.Getenv("TELTONIKA_DEVICE_DOCS"), ",") {
 		if n = strings.TrimSpace(n); n != "" {
 			names = append(names, n)
 		}
@@ -234,7 +235,7 @@ func (d *document) resolve(v any) map[string]any {
 			return m
 		}
 		var cur any = d.root
-		for _, p := range strings.Split(strings.TrimPrefix(ref, "#/"), "/") {
+		for p := range strings.SplitSeq(strings.TrimPrefix(ref, "#/"), "/") {
 			next, _ := cur.(map[string]any)
 			cur = next[strings.ReplaceAll(strings.ReplaceAll(p, "~1", "/"), "~0", "~")]
 		}
@@ -263,9 +264,7 @@ func (d *document) properties(schema any) map[string]any {
 			walk(items, depth+1)
 		}
 		ps, _ := s["properties"].(map[string]any)
-		for k, p := range ps {
-			props[k] = p
-		}
+		maps.Copy(props, ps)
 	}
 	walk(schema, 0)
 	return props

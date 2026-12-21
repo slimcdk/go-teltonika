@@ -54,7 +54,7 @@ var operations = []operation{
 		query:  url.Values{"fields": {"v0"}, "fields_only": {"true"}},
 		answer: `{"success":true,"data":[]}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			_, err := c.Alerts.Get(ctx, 101, &rms.AlertsGetParams{Fields: "v0", FieldsOnly: ptr(true)})
+			_, err := c.Alerts.Get(ctx, 101, &rms.AlertsGetParams{Fields: "v0", FieldsOnly: new(true)})
 			return err
 		},
 	},
@@ -71,7 +71,7 @@ var operations = []operation{
 		query:  url.Values{"alerts_configs_id": {"14"}, "company_id": {"13"}, "device_id": {"15"}, "fields": {"v3"}, "fields_only": {"true"}, "id": {"v5"}, "limit": {"7"}, "offset": {"8"}, "q": {"v2"}, "type": {"v9"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.Alerts.List(ctx, &rms.AlertsListParams{Limit: 7, Offset: 8, Q: "v2", Fields: "v3", FieldsOnly: ptr(true), ID: "v5", CompanyID: 13, AlertsConfigsID: 14, DeviceID: 15, Type: "v9"})
+			page, err := c.Alerts.List(ctx, &rms.AlertsListParams{Limit: 7, Offset: 8, Q: "v2", Fields: "v3", FieldsOnly: new(true), ID: "v5", CompanyID: 13, AlertsConfigsID: 14, DeviceID: 15, Type: "v9"})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -83,7 +83,7 @@ var operations = []operation{
 		query:  url.Values{"company_id": {"12"}, "device_id": {"14"}, "fields": {"v3"}, "fields_only": {"true"}, "limit": {"7"}, "offset": {"8"}, "q": {"v2"}, "type": {"v8"}, "user_id": {"13"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.Alerts.ListConfigurations(ctx, &rms.AlertsListConfigurationsParams{Limit: 7, Offset: 8, Q: "v2", Fields: "v3", FieldsOnly: ptr(true), CompanyID: 12, UserID: 13, DeviceID: 14, Type: "v8"})
+			page, err := c.Alerts.ListConfigurations(ctx, &rms.AlertsListConfigurationsParams{Limit: 7, Offset: 8, Q: "v2", Fields: "v3", FieldsOnly: new(true), CompanyID: 12, UserID: 13, DeviceID: 14, Type: "v8"})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -287,7 +287,7 @@ var operations = []operation{
 		query:  url.Values{"fields_only": {"true"}, "id": {"v3"}, "limit": {"7"}, "offset": {"8"}, "parent_id": {"v6"}, "q": {"v2"}, "sort": {"v5"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.Companies.List(ctx, &rms.CompaniesListParams{Limit: 7, Offset: 8, Q: "v2", ID: "v3", FieldsOnly: ptr(true), Sort: "v5", ParentID: "v6"})
+			page, err := c.Companies.List(ctx, &rms.CompaniesListParams{Limit: 7, Offset: 8, Q: "v2", ID: "v3", FieldsOnly: new(true), Sort: "v5", ParentID: "v6"})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -485,7 +485,7 @@ var operations = []operation{
 		query:  url.Values{"company_id": {"12"}, "fields": {"v3"}, "fields_only": {"true"}, "limit": {"7"}, "offset": {"8"}, "q": {"v2"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.EmailConfigurations.List(ctx, &rms.EmailConfigurationsListParams{Limit: 7, Offset: 8, Q: "v2", Fields: "v3", FieldsOnly: ptr(true), CompanyID: 12})
+			page, err := c.EmailConfigurations.List(ctx, &rms.EmailConfigurationsListParams{Limit: 7, Offset: 8, Q: "v2", Fields: "v3", FieldsOnly: new(true), CompanyID: 12})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -498,7 +498,7 @@ var operations = []operation{
 		body:   "json",
 		answer: `{"success":true}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			return c.EmailConfigurations.Update(ctx, 101, &rms.EmailConfigurationsUpdateRequest{}, &rms.EmailConfigurationsUpdateParams{Fields: "v0", FieldsOnly: ptr(true)})
+			return c.EmailConfigurations.Update(ctx, 101, &rms.EmailConfigurationsUpdateRequest{}, &rms.EmailConfigurationsUpdateParams{Fields: "v0", FieldsOnly: new(true)})
 		},
 	},
 	{
@@ -791,7 +791,7 @@ var operations = []operation{
 		query:  url.Values{"company_id": {"113"}, "end_date": {"a b/11"}, "include_child_companies": {"true"}, "start_date": {"a b/10"}},
 		answer: `{"success":true,"data":{}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			_, err := c.Statistics.OnlineDevices(ctx, "a b/10", "a b/11", 113, &rms.StatisticsOnlineDevicesParams{IncludeChildCompanies: ptr(true)})
+			_, err := c.Statistics.OnlineDevices(ctx, "a b/10", "a b/11", 113, &rms.StatisticsOnlineDevicesParams{IncludeChildCompanies: new(true)})
 			return err
 		},
 	},
@@ -893,7 +893,7 @@ var operations = []operation{
 		query:  url.Values{"company_id": {"v6"}, "fields": {"v3"}, "fields_only": {"true"}, "limit": {"7"}, "offset": {"8"}, "q": {"v2"}, "role": {"v5"}, "sort": {"v7"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.Users.ListInvitations(ctx, &rms.UsersListInvitationsParams{Limit: 7, Offset: 8, Q: "v2", Fields: "v3", FieldsOnly: ptr(true), Role: "v5", CompanyID: "v6", Sort: "v7"})
+			page, err := c.Users.ListInvitations(ctx, &rms.UsersListInvitationsParams{Limit: 7, Offset: 8, Q: "v2", Fields: "v3", FieldsOnly: new(true), Role: "v5", CompanyID: "v6", Sort: "v7"})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -1081,7 +1081,7 @@ var operations = []operation{
 		query:  url.Values{"device_id": {"v2"}, "fields": {"v0"}, "fields_only": {"true"}},
 		answer: `{"success":true,"data":[]}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			_, err := c.DeviceAccess.ListRemoteAccess(ctx, &rms.DeviceAccessListRemoteAccessParams{Fields: "v0", FieldsOnly: ptr(true), DeviceID: "v2"})
+			_, err := c.DeviceAccess.ListRemoteAccess(ctx, &rms.DeviceAccessListRemoteAccessParams{Fields: "v0", FieldsOnly: new(true), DeviceID: "v2"})
 			return err
 		},
 	},
@@ -1257,7 +1257,7 @@ var operations = []operation{
 		query:  url.Values{"company_id": {"v6"}, "fields": {"v2"}, "fields_only": {"true"}, "limit": {"7"}, "offset": {"8"}, "q": {"v5"}, "sort": {"v4"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.DeviceConfigurations.ListTemplateFolders(ctx, &rms.DeviceConfigurationsListTemplateFoldersParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: ptr(true), Sort: "v4", Q: "v5", CompanyID: "v6"})
+			page, err := c.DeviceConfigurations.ListTemplateFolders(ctx, &rms.DeviceConfigurationsListTemplateFoldersParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: new(true), Sort: "v4", Q: "v5", CompanyID: "v6"})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -1269,7 +1269,7 @@ var operations = []operation{
 		query:  url.Values{"company_id": {"v6"}, "fields": {"v2"}, "fields_only": {"true"}, "firmware": {"v8"}, "folder_id": {"v10"}, "limit": {"7"}, "offset": {"8"}, "q": {"v5"}, "sort": {"v4"}, "system": {"v9"}, "version": {"v7"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.DeviceConfigurations.ListTemplates(ctx, &rms.DeviceConfigurationsListTemplatesParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: ptr(true), Sort: "v4", Q: "v5", CompanyID: "v6", Version: "v7", Firmware: "v8", System: "v9", FolderID: "v10"})
+			page, err := c.DeviceConfigurations.ListTemplates(ctx, &rms.DeviceConfigurationsListTemplatesParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: new(true), Sort: "v4", Q: "v5", CompanyID: "v6", Version: "v7", Firmware: "v8", System: "v9", FolderID: "v10"})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -1488,7 +1488,7 @@ var operations = []operation{
 		query:  url.Values{"company_id": {"12"}, "fields": {"v2"}, "fields_only": {"true"}, "group_id": {"14"}, "limit": {"7"}, "offset": {"8"}, "sort": {"v4"}, "type": {"v6"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.DeviceTasks.List(ctx, &rms.DeviceTasksListParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: ptr(true), Sort: "v4", CompanyID: 12, Type: "v6", GroupID: 14})
+			page, err := c.DeviceTasks.List(ctx, &rms.DeviceTasksListParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: new(true), Sort: "v4", CompanyID: 12, Type: "v6", GroupID: 14})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -1512,7 +1512,7 @@ var operations = []operation{
 		query:  url.Values{"company_id": {"12"}, "fields": {"v2"}, "fields_only": {"true"}, "limit": {"7"}, "name": {"v6"}, "offset": {"8"}, "sort": {"v4"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.DeviceTasks.ListGroups(ctx, &rms.DeviceTasksListGroupsParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: ptr(true), Sort: "v4", CompanyID: 12, Name: "v6"})
+			page, err := c.DeviceTasks.ListGroups(ctx, &rms.DeviceTasksListGroupsParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: new(true), Sort: "v4", CompanyID: 12, Name: "v6"})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -1684,7 +1684,7 @@ var operations = []operation{
 		id: "devicesExport", method: "GET", path: "/devices/export/csv",
 		query: url.Values{"company_id": {"20"}, "connection_type": {"v11"}, "credit_type": {"v18"}, "fields": {"v3"}, "fields_only": {"true"}, "firmware": {"v8"}, "information_updated": {"v12"}, "limit": {"7"}, "model": {"v7"}, "modem_firmware": {"v17"}, "modem_manufacturer": {"v16"}, "modem_model": {"v15"}, "monitoring_status": {"v19"}, "network_state": {"v10"}, "offset": {"8"}, "operator": {"v14"}, "q": {"v2"}, "signal": {"v9"}, "sort": {"v5"}, "status": {"v6"}, "task": {"v20"}, "wan_state": {"v21"}},
 		call: func(ctx context.Context, c *rms.Client) error {
-			file, err := c.Devices.ExportCSV(ctx, &rms.DevicesExportCSVParams{Limit: 7, Offset: 8, Q: "v2", Fields: "v3", FieldsOnly: ptr(true), Sort: "v5", Status: "v6", Model: "v7", Firmware: "v8", Signal: "v9", NetworkState: "v10", ConnectionType: "v11", InformationUpdated: "v12", CompanyID: 20, Operator: "v14", ModemModel: "v15", ModemManufacturer: "v16", ModemFirmware: "v17", CreditType: "v18", MonitoringStatus: "v19", Task: "v20", WANState: "v21"})
+			file, err := c.Devices.ExportCSV(ctx, &rms.DevicesExportCSVParams{Limit: 7, Offset: 8, Q: "v2", Fields: "v3", FieldsOnly: new(true), Sort: "v5", Status: "v6", Model: "v7", Firmware: "v8", Signal: "v9", NetworkState: "v10", ConnectionType: "v11", InformationUpdated: "v12", CompanyID: 20, Operator: "v14", ModemModel: "v15", ModemManufacturer: "v16", ModemFirmware: "v17", CreditType: "v18", MonitoringStatus: "v19", Task: "v20", WANState: "v21"})
 			if err == nil && (file.FileName != "f.bin" || string(file.Data) != "file") {
 				return unexpected(file)
 			}
@@ -1696,7 +1696,7 @@ var operations = []operation{
 		query:  url.Values{"fields": {"v0"}, "fields_only": {"true"}},
 		answer: `{"success":true,"data":{}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			_, err := c.Devices.Get(ctx, 101, &rms.DevicesGetParams{Fields: "v0", FieldsOnly: ptr(true)})
+			_, err := c.Devices.Get(ctx, 101, &rms.DevicesGetParams{Fields: "v0", FieldsOnly: new(true)})
 			return err
 		},
 	},
@@ -1743,7 +1743,7 @@ var operations = []operation{
 		query:  url.Values{"company_id": {"30"}, "connection_type": {"v20"}, "connection_type_2": {"v21"}, "data_credit_type": {"v45"}, "data_credit_type_id": {"53"}, "fields": {"v3"}, "fields_only": {"true"}, "firmware": {"v12"}, "id": {"v6"}, "information_updated": {"v22"}, "limit": {"7"}, "mac": {"v11"}, "management_credit_type": {"v43"}, "management_credit_type_id": {"51"}, "model": {"v9"}, "modem_firmware": {"v34"}, "modem_firmware_2": {"v36"}, "modem_manufacturer": {"v30"}, "modem_manufacturer_2": {"v32"}, "modem_model": {"v28"}, "modem_model_2": {"v29"}, "monitoring_status": {"v38"}, "ne:firmware": {"v13"}, "ne:model": {"v10"}, "ne:modem_firmware": {"v35"}, "ne:modem_firmware_2": {"v37"}, "ne:operator": {"v25"}, "ne:operator_2": {"v27"}, "ne:signal": {"v15"}, "ne:signal_2": {"v17"}, "ne:status": {"v8"}, "ne:tag_id": {"49"}, "ne_modem_manufacturer": {"v31"}, "ne_modem_manufacturer_2": {"v33"}, "network_state": {"v18"}, "network_state_2": {"v19"}, "offset": {"8"}, "operator": {"v24"}, "operator_2": {"v26"}, "q": {"v2"}, "signal": {"v14"}, "signal_2": {"v16"}, "sort": {"v5"}, "status": {"v7"}, "tag_id": {"48"}, "task": {"v39"}, "wan_state": {"v40"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.Devices.List(ctx, &rms.DevicesListParams{Limit: 7, Offset: 8, Q: "v2", Fields: "v3", FieldsOnly: ptr(true), Sort: "v5", ID: "v6", Status: "v7", NotStatus: "v8", Model: "v9", NotModel: "v10", MAC: "v11", Firmware: "v12", NotFirmware: "v13", Signal: "v14", NotSignal: "v15", Signal2: "v16", NotSignal2: "v17", NetworkState: "v18", NetworkState2: "v19", ConnectionType: "v20", ConnectionType2: "v21", InformationUpdated: "v22", CompanyID: 30, Operator: "v24", NotOperator: "v25", Operator2: "v26", NotOperator2: "v27", ModemModel: "v28", ModemModel2: "v29", ModemManufacturer: "v30", NeModemManufacturer: "v31", ModemManufacturer2: "v32", NeModemManufacturer2: "v33", ModemFirmware: "v34", NotModemFirmware: "v35", ModemFirmware2: "v36", NotModemFirmware2: "v37", MonitoringStatus: "v38", Task: "v39", WANState: "v40", TagID: 48, NotTagID: 49, ManagementCreditType: "v43", ManagementCreditTypeID: 51, DataCreditType: "v45", DataCreditTypeID: 53})
+			page, err := c.Devices.List(ctx, &rms.DevicesListParams{Limit: 7, Offset: 8, Q: "v2", Fields: "v3", FieldsOnly: new(true), Sort: "v5", ID: "v6", Status: "v7", NotStatus: "v8", Model: "v9", NotModel: "v10", MAC: "v11", Firmware: "v12", NotFirmware: "v13", Signal: "v14", NotSignal: "v15", Signal2: "v16", NotSignal2: "v17", NetworkState: "v18", NetworkState2: "v19", ConnectionType: "v20", ConnectionType2: "v21", InformationUpdated: "v22", CompanyID: 30, Operator: "v24", NotOperator: "v25", Operator2: "v26", NotOperator2: "v27", ModemModel: "v28", ModemModel2: "v29", ModemManufacturer: "v30", NeModemManufacturer: "v31", ModemManufacturer2: "v32", NeModemManufacturer2: "v33", ModemFirmware: "v34", NotModemFirmware: "v35", ModemFirmware2: "v36", NotModemFirmware2: "v37", MonitoringStatus: "v38", Task: "v39", WANState: "v40", TagID: 48, NotTagID: 49, ManagementCreditType: "v43", ManagementCreditTypeID: 51, DataCreditType: "v45", DataCreditTypeID: 53})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -1755,7 +1755,7 @@ var operations = []operation{
 		query:  url.Values{"fields_only": {"true"}, "limit": {"7"}, "offset": {"8"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.Devices.ListLogs(ctx, &rms.DevicesListLogsParams{Limit: 7, Offset: 8, FieldsOnly: ptr(true)})
+			page, err := c.Devices.ListLogs(ctx, &rms.DevicesListLogsParams{Limit: 7, Offset: 8, FieldsOnly: new(true)})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -1958,7 +1958,7 @@ var operations = []operation{
 		query:  url.Values{"company_id": {"15"}, "fields_only": {"true"}, "firmware": {"v7"}, "limit": {"7"}, "model": {"v6"}, "offset": {"8"}, "q": {"v2"}, "ssid_names": {"v4"}, "status": {"v5"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.Hotspots.List(ctx, &rms.HotspotsListParams{Limit: 7, Offset: 8, Q: "v2", FieldsOnly: ptr(true), SSIDNames: "v4", Status: "v5", Model: "v6", Firmware: "v7", CompanyID: 15})
+			page, err := c.Hotspots.List(ctx, &rms.HotspotsListParams{Limit: 7, Offset: 8, Q: "v2", FieldsOnly: new(true), SSIDNames: "v4", Status: "v5", Model: "v6", Firmware: "v7", CompanyID: 15})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -2408,7 +2408,7 @@ var operations = []operation{
 		query:  url.Values{"device_id": {"v4"}, "fields": {"v2"}, "fields_only": {"true"}, "hub_id": {"v5"}, "limit": {"7"}, "offset": {"8"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.WANPlex.AssignedInterfaces(ctx, &rms.WANPlexAssignedInterfacesParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: ptr(true), DeviceID: "v4", HubID: "v5"})
+			page, err := c.WANPlex.AssignedInterfaces(ctx, &rms.WANPlexAssignedInterfacesParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: new(true), DeviceID: "v4", HubID: "v5"})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -2420,7 +2420,7 @@ var operations = []operation{
 		query:  url.Values{"fields": {"v2"}, "fields_only": {"true"}, "limit": {"7"}, "object_id": {"v4"}, "object_type": {"v5"}, "offset": {"8"}, "sort": {"v6"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.WANPlex.ConnectionLogs(ctx, &rms.WANPlexConnectionLogsParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: ptr(true), ObjectID: "v4", ObjectType: "v5", Sort: "v6"})
+			page, err := c.WANPlex.ConnectionLogs(ctx, &rms.WANPlexConnectionLogsParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: new(true), ObjectID: "v4", ObjectType: "v5", Sort: "v6"})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -2478,7 +2478,7 @@ var operations = []operation{
 		query:  url.Values{"company_id": {"v5"}, "device_resync_needed": {"v10"}, "device_state": {"v8"}, "device_status": {"v9"}, "device_type": {"v7"}, "fields": {"v2"}, "fields_only": {"true"}, "hub_id": {"v6"}, "licensed": {"v12"}, "limit": {"7"}, "offset": {"8"}, "prioritize_parent_connection": {"v11"}, "q": {"v4"}, "sort": {"v14"}, "status": {"v13"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.WANPlex.ListDevices(ctx, &rms.WANPlexListDevicesParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: ptr(true), Q: "v4", CompanyID: "v5", HubID: "v6", DeviceType: "v7", DeviceState: "v8", DeviceStatus: "v9", DeviceResyncNeeded: "v10", PrioritizeParentConnection: "v11", Licensed: "v12", Status: "v13", Sort: "v14"})
+			page, err := c.WANPlex.ListDevices(ctx, &rms.WANPlexListDevicesParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: new(true), Q: "v4", CompanyID: "v5", HubID: "v6", DeviceType: "v7", DeviceState: "v8", DeviceStatus: "v9", DeviceResyncNeeded: "v10", PrioritizeParentConnection: "v11", Licensed: "v12", Status: "v13", Sort: "v14"})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}
@@ -2490,7 +2490,7 @@ var operations = []operation{
 		query:  url.Values{"company_id": {"v6"}, "fields": {"v2"}, "fields_only": {"true"}, "hub_state": {"v10"}, "hub_status": {"v11"}, "id": {"v5"}, "limit": {"7"}, "offset": {"8"}, "pair_state": {"v9"}, "parent_id": {"v8"}, "q": {"v4"}, "server_id": {"v7"}, "sort": {"v12"}},
 		answer: `{"success":true,"data":[],"meta":{"total":0}}`,
 		call: func(ctx context.Context, c *rms.Client) error {
-			page, err := c.WANPlex.ListHubs(ctx, &rms.WANPlexListHubsParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: ptr(true), Q: "v4", ID: "v5", CompanyID: "v6", ServerID: "v7", ParentID: "v8", PairState: "v9", HubState: "v10", HubStatus: "v11", Sort: "v12"})
+			page, err := c.WANPlex.ListHubs(ctx, &rms.WANPlexListHubsParams{Limit: 7, Offset: 8, Fields: "v2", FieldsOnly: new(true), Q: "v4", ID: "v5", CompanyID: "v6", ServerID: "v7", ParentID: "v8", PairState: "v9", HubState: "v10", HubStatus: "v11", Sort: "v12"})
 			if err == nil && page == nil {
 				return unexpected(page)
 			}

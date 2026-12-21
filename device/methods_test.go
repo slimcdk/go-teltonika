@@ -211,10 +211,9 @@ func TestEveryMethodIsCovered(t *testing.T) {
 	for _, m := range noRequestOfTheirOwn {
 		covered[m] = true
 	}
-	typ := reflect.TypeFor[*Client]()
-	for i := range typ.NumMethod() {
-		if name := typ.Method(i).Name; !covered[name] {
-			t.Errorf("Client.%s is in neither deviceCalls nor noRequestOfTheirOwn", name)
+	for m := range reflect.TypeFor[*Client]().Methods() {
+		if !covered[m.Name] {
+			t.Errorf("Client.%s is in neither deviceCalls nor noRequestOfTheirOwn", m.Name)
 		}
 	}
 }

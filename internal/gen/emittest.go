@@ -121,7 +121,7 @@ func sampleField(f *Field, n int) (lit string, sent []string) {
 	case "float":
 		return "2.5", []string{"2.5"}
 	case "bool":
-		return "ptr(true)", []string{"true"}
+		return "new(true)", []string{"true"}
 	case "ints":
 		return f.Type + "{1, 2}", []string{"1", "2"}
 	case "strings":
