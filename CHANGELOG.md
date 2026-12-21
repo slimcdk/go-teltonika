@@ -4,6 +4,26 @@ All notable changes to this module are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the module uses
 [semantic versioning](https://semver.org/); until v1.0.0 any release may change the API.
 
+## [Unreleased]
+
+### Added
+
+- Each generated method's documentation links to its operation in Teltonika's API
+  reference.
+- More examples, among them runnable ones that test code against a fake RMS and a fake
+  device.
+- The `device` package's documentation lists the firmware versions it is checked
+  against: everything from RutOS 7.24 on, and RutOS 7.18 to 7.23 without
+  `Package.Source`.
+- `llms.txt` (formerly `llms.md`), and design decisions in `docs/adr`.
+
+### Fixed
+
+- The User-Agent named the version "devel" in every build since the module's rename; it
+  names the module's version again.
+- A Retry-After longer than a `time.Duration` holds overflowed into a negative wait, so
+  the client retried at once instead of giving up.
+
 ## [0.1.0] - 2026-12-21
 
 ### Added
