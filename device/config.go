@@ -52,6 +52,7 @@ const NTPClientID = "ntpclient"
 // NTPClient is the configuration of the device's NTP client. Empty options are not
 // sent by SetNTPClient.
 type NTPClient struct {
+	// ID is the entry's ID, NTPClientID. SetNTPClient ignores it.
 	ID string `json:"id,omitempty"`
 	// Enabled turns the NTP client on ("1") or off ("0").
 	Enabled string `json:"enabled,omitempty"`
@@ -98,16 +99,23 @@ func (c *Client) SetNTPClient(ctx context.Context, cfg *NTPClient) (*NTPClient, 
 // are not sent by SetInterface. Interfaces have more options than these, depending on
 // their protocol; use Config and SetConfig with section "interfaces" for those.
 type Interface struct {
-	ID      string `json:"id,omitempty"`
-	Name    string `json:"name,omitempty"`
+	// ID names the interface, such as "lan". SetInterface takes it as an argument and
+	// ignores this one.
+	ID string `json:"id,omitempty"`
+	// Name is the interface's name as the web interface shows it.
+	Name string `json:"name,omitempty"`
+	// Enabled turns the interface on ("1") or off ("0").
 	Enabled string `json:"enabled,omitempty"`
 	// Proto is the protocol, such as "static", "dhcp" or "wwan".
-	Proto     string `json:"proto,omitempty"`
+	Proto string `json:"proto,omitempty"`
+	// IPAddr, Netmask, Gateway and Broadcast are the IPv4 settings of a static
+	// interface.
 	IPAddr    string `json:"ipaddr,omitempty"`
 	Netmask   string `json:"netmask,omitempty"`
 	Gateway   string `json:"gateway,omitempty"`
 	Broadcast string `json:"broadcast,omitempty"`
-	Hostname  string `json:"hostname,omitempty"`
+	// Hostname is the name a DHCP interface asks the DHCP server to register.
+	Hostname string `json:"hostname,omitempty"`
 	// DNS lists DNS servers, where the interface has them.
 	DNS []string `json:"dns,omitzero"`
 }
@@ -137,7 +145,10 @@ func (c *Client) SetInterface(ctx context.Context, id string, cfg *Interface) (*
 // which forwards CAN frames over TCP or UDP. Empty options are not sent by
 // SetCANGateway.
 type CANGateway struct {
-	ID      string `json:"id,omitempty"`
+	// ID is the configuration's ID. SetCANGateway takes it as an argument and ignores
+	// this one.
+	ID string `json:"id,omitempty"`
+	// Enabled turns the gateway on ("1") or off ("0").
 	Enabled string `json:"enabled,omitempty"`
 	// Device is the CAN interface, "can0".
 	Device string `json:"device,omitempty"`
@@ -147,12 +158,17 @@ type CANGateway struct {
 	Protocol string `json:"protocol,omitempty"`
 	Mode     string `json:"mode,omitempty"`
 	// Raw sends the frames as they are.
-	Raw        string   `json:"raw,omitempty"`
-	PortListen string   `json:"port_listen,omitempty"`
-	Addresses  []string `json:"address_connect,omitzero"`
-	MaxClients string   `json:"max_clients,omitempty"`
-	Timeout    string   `json:"timeout,omitempty"`
-	UseTLS     string   `json:"use_tls,omitempty"`
+	Raw string `json:"raw,omitempty"`
+	// PortListen is the port a server listens on, and MaxClients how many clients it
+	// serves at once (1 to 32).
+	PortListen string `json:"port_listen,omitempty"`
+	MaxClients string `json:"max_clients,omitempty"`
+	// Addresses are the servers a client connects to, as host:port.
+	Addresses []string `json:"address_connect,omitzero"`
+	// Timeout is how long a server keeps a client that sends nothing.
+	Timeout string `json:"timeout,omitempty"`
+	// UseTLS encrypts the connections ("1").
+	UseTLS string `json:"use_tls,omitempty"`
 }
 
 // CANGateway reads a CAN gateway configuration by its ID.
@@ -186,17 +202,23 @@ func (c *Client) SetCANGateway(ctx context.Context, id string, cfg *CANGateway) 
 
 // Modem is the state of a mobile modem.
 type Modem struct {
-	ID       string `json:"id"`
-	Name     string `json:"name"`
-	Model    string `json:"model"`
-	IMEI     string `json:"imei"`
-	IMSI     string `json:"imsi"`
-	ICCID    string `json:"iccid"`
+	// ID identifies the modem in other calls, such as UnlockSIM; it is often "1-1".
+	ID string `json:"id"`
+	// Name and Model describe the modem.
+	Name  string `json:"name"`
+	Model string `json:"model"`
+	// IMEI identifies the modem, IMSI the subscription and ICCID the SIM card.
+	IMEI  string `json:"imei"`
+	IMSI  string `json:"imsi"`
+	ICCID string `json:"iccid"`
+	// Operator is the name of the mobile network the modem uses.
 	Operator string `json:"operator"`
-	// PINState is the SIM's lock state, such as "READY" or "SIM PIN".
-	PINState  string `json:"pinstate"`
-	ActiveSIM int    `json:"active_sim"`
-	SIMCount  int    `json:"sim_count"`
+	// PINState says whether the SIM is there and whether it waits for its PIN or PUK,
+	// in the device's words.
+	PINState string `json:"pinstate"`
+	// ActiveSIM is the SIM slot in use, counted from 1, of SIMCount slots.
+	ActiveSIM int `json:"active_sim"`
+	SIMCount  int `json:"sim_count"`
 }
 
 // Modems reads the state of the device's mobile modems. A device without a modem

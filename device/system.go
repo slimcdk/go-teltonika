@@ -8,11 +8,16 @@ import (
 
 // Info is what a device tells about itself without a login.
 type Info struct {
-	DeviceName       string `json:"device_name"`
-	DeviceModel      string `json:"device_model"`
+	// DeviceName is the product name, such as "RUT204", and DeviceModel the model.
+	DeviceName  string `json:"device_name"`
+	DeviceModel string `json:"device_model"`
+	// DeviceIdentifier identifies the device among others of its model.
 	DeviceIdentifier string `json:"device_identifier"`
-	APIVersion       string `json:"api_version"`
-	Lang             string `json:"lang"`
+	// APIVersion is the version of the device's API, such as "1.19.1". Teltonika's
+	// document of the device's firmware describes that version.
+	APIVersion string `json:"api_version"`
+	// Lang is the language of the web interface.
+	Lang string `json:"lang"`
 }
 
 // Info reads the device's name, model and API version, without logging in. It answers
@@ -41,10 +46,15 @@ type SystemStatus struct {
 
 // Manufacturing is the factory data of a device.
 type Manufacturing struct {
-	Serial            string `json:"serial"`
-	MAC               string `json:"mac"`
-	MACEth            string `json:"macEth"`
-	ProductCode       string `json:"name"`
+	// Serial is the serial number, which RMS also knows the device by.
+	Serial string `json:"serial"`
+	// MAC is the device's base MAC address, and MACEth the Ethernet port's.
+	MAC    string `json:"mac"`
+	MACEth string `json:"macEth"`
+	// ProductCode is the ordering code, such as "RUT2040AXXXX".
+	ProductCode string `json:"name"`
+	// HardwareRevision, Batch, BootloaderVersion and Branch identify the build of the
+	// hardware.
 	HardwareRevision  string `json:"hwver"`
 	Batch             string `json:"batch"`
 	BootloaderVersion string `json:"blver"`
@@ -53,14 +63,20 @@ type Manufacturing struct {
 
 // SystemStatic describes a device's firmware and board.
 type SystemStatic struct {
+	// FirmwareVersion is the full firmware version, such as "RUTE_R_00.07.24.12",
+	// which the Package Manager matches packages against; FirmwareBuildDate is when
+	// it was built.
 	FirmwareVersion   string `json:"fw_version"`
 	FirmwareBuildDate string `json:"fw_build_date"`
-	Kernel            string `json:"kernel"`
-	Model             string `json:"model"`
-	DeviceName        string `json:"device_name"`
-	Hostname          string `json:"hostname"`
-	BoardName         string `json:"board_name"`
-	CPUCount          int    `json:"cpu_count"`
+	// Kernel is the Linux kernel's version.
+	Kernel string `json:"kernel"`
+	// Model and DeviceName name the product; Hostname is the device's host name.
+	Model      string `json:"model"`
+	DeviceName string `json:"device_name"`
+	Hostname   string `json:"hostname"`
+	// BoardName names the circuit board, and CPUCount its processor cores.
+	BoardName string `json:"board_name"`
+	CPUCount  int    `json:"cpu_count"`
 }
 
 // HasCapability reports whether the device says it has a piece of hardware, by the
@@ -93,7 +109,10 @@ func (c *Client) SystemStatus(ctx context.Context) (*SystemStatus, error) {
 
 // Firmware is the firmware a device runs.
 type Firmware struct {
-	Version       string `json:"version"`
+	// Version is the full firmware version, such as "RUTE_R_00.07.24.12".
+	Version string `json:"version"`
+	// BuildDate is when the firmware was built, and KernelVersion the Linux kernel's
+	// version.
 	BuildDate     string `json:"build_date"`
 	KernelVersion string `json:"kernel_version"`
 }
@@ -143,8 +162,10 @@ const (
 
 // ResetResult tells where the device answers after a reset.
 type ResetResult struct {
-	LANIP     string `json:"lan_ip"`
-	LANIPv6   string `json:"lan_ipv6"`
+	// LANIP and LANIPv6 are the device's LAN addresses after the reset.
+	LANIP   string `json:"lan_ip"`
+	LANIPv6 string `json:"lan_ipv6"`
+	// HTTPPort and HTTPSPort are the ports its web server listens on.
 	HTTPPort  string `json:"http_port"`
 	HTTPSPort string `json:"https_port"`
 }

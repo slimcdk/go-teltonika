@@ -13,7 +13,8 @@ type Package struct {
 	// Package is the package's name, which identifies it in other calls.
 	Package string `json:"package"`
 	// Name is the package's display name.
-	Name        string `json:"tlt_name"`
+	Name string `json:"tlt_name"`
+	// Description says what the package does.
 	Description string `json:"description"`
 	// InstalledVersion is set for an installed package.
 	InstalledVersion string `json:"installed_version"`
@@ -24,13 +25,15 @@ type Package struct {
 	// Upgrade says the package can be upgraded from the server.
 	Upgrade bool `json:"upgrade"`
 	// Reboot and NetworkRestart say what installing the package requires.
-	Reboot         bool             `json:"reboot"`
-	NetworkRestart bool             `json:"network_restart"`
-	Messages       []PackageMessage `json:"messages"`
+	Reboot         bool `json:"reboot"`
+	NetworkRestart bool `json:"network_restart"`
+	// Messages are what the Package Manager reported about the package.
+	Messages []PackageMessage `json:"messages"`
 }
 
 // PackageMessage is a message about a package's installation.
 type PackageMessage struct {
+	// Code identifies the message, and Message is its text.
 	Code    int    `json:"code"`
 	Message string `json:"message"`
 }
@@ -48,12 +51,17 @@ func (c *Client) InstalledPackages(ctx context.Context) ([]Package, error) {
 type UploadedPackage struct {
 	// Package is the name to install it by.
 	Package string `json:"package"`
-	Name    string `json:"name"`
+	// Name is the package's display name.
+	Name string `json:"name"`
 	// Code is 0 when the package was uploaded.
-	Code     int    `json:"code"`
-	MD5      string `json:"checksum"`
-	SHA256   string `json:"sha256"`
-	Verified bool   `json:"verified"`
+	Code int `json:"code"`
+	// MD5 and SHA256 are the checksums of the uploaded file, to compare with the
+	// archive's.
+	MD5    string `json:"checksum"`
+	SHA256 string `json:"sha256"`
+	// Verified says that Teltonika signed the package. Packages of one's own are not
+	// verified.
+	Verified bool `json:"verified"`
 	// Reboot and NetworkRestart say what installing the package requires.
 	Reboot         bool `json:"reboot"`
 	NetworkRestart bool `json:"network_restart"`

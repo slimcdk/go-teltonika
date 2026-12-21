@@ -202,10 +202,14 @@ func (c *Client) Fingerprint() string {
 
 // Session is a login.
 type Session struct {
+	// Username and Group are the account the session belongs to and its group,
+	// such as "admin".
 	Username string
 	Group    string
-	Token    string
-	Expires  time.Time
+	// Token is what the client sends with each request.
+	Token string
+	// Expires is when the device ends the session unless the client logs in again.
+	Expires time.Time
 }
 
 // renewBefore makes the client log in again this long before a token expires.

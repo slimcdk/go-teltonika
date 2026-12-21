@@ -26,8 +26,10 @@ var ErrTwoFactorRequired = errors.New("device: the account requires two-factor a
 
 // Error is an error answer from a device.
 type Error struct {
-	Method     string
-	Path       string
+	// Method and Path are the request's, Path without the /api prefix.
+	Method string
+	Path   string
+	// StatusCode is the HTTP status of the answer.
 	StatusCode int
 	// Errors lists what the device reported, often one entry per rejected option.
 	Errors []ErrorDetail

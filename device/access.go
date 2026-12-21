@@ -38,6 +38,8 @@ func (c *Client) RMSStatus(ctx context.Context) (*RMSStatus, error) {
 // RMSConfig is the device's RMS connection setting. Empty options are not sent by
 // SetRMSConfig.
 type RMSConfig struct {
+	// ID is the entry's ID in its configuration section. The Set method finds it on
+	// the device, and ignores this one.
 	ID string `json:"id,omitempty"`
 	// Enable is "1" to stay connected to RMS, "2" to connect only when an action
 	// waits, and "0" for off.
@@ -75,13 +77,16 @@ func (c *Client) ConnectRMS(ctx context.Context) error {
 // SSHAccess is the device's SSH server setting. Empty options are not sent by
 // SetSSHAccess.
 type SSHAccess struct {
+	// ID is the entry's ID in its configuration section. The Set method finds it on
+	// the device, and ignores this one.
 	ID string `json:"id,omitempty"`
 	// Enabled turns SSH on the LAN on ("1") or off ("0").
 	Enabled string `json:"enabled,omitempty"`
 	// WANAccess allows SSH from remote networks.
 	WANAccess string `json:"wan_access,omitempty"`
-	Port      string `json:"port,omitempty"`
-	WANPort   string `json:"wan_port,omitempty"`
+	// Port is the SSH port on the LAN, and WANPort the one remote networks use.
+	Port    string `json:"port,omitempty"`
+	WANPort string `json:"wan_port,omitempty"`
 	// KeyAuth is "0" for passwords only, "1" for keys and passwords, "2" for keys only.
 	KeyAuth string `json:"enable_key_ssh,omitempty"`
 	// Keys holds public keys for key-based logins.
@@ -112,6 +117,8 @@ func (c *Client) SetSSHAccess(ctx context.Context, cfg *SSHAccess) (*SSHAccess, 
 // WebUIAccess is the device's web server setting, which this API runs on too. Empty
 // options are not sent by SetWebUIAccess.
 type WebUIAccess struct {
+	// ID is the entry's ID in its configuration section. The Set method finds it on
+	// the device, and ignores this one.
 	ID string `json:"id,omitempty"`
 	// EnableHTTP and EnableHTTPS allow the web interface from the LAN.
 	EnableHTTP  string `json:"enable_http,omitempty"`
@@ -147,10 +154,15 @@ func (c *Client) SetWebUIAccess(ctx context.Context, cfg *WebUIAccess) (*WebUIAc
 // WirelessRadio is the setting of a Wi-Fi radio, such as "radio0". Empty options are
 // not sent by SetWirelessRadio.
 type WirelessRadio struct {
+	// ID names the radio, such as "radio0". SetWirelessRadio takes it as an argument
+	// and ignores this one.
 	ID string `json:"id,omitempty"`
 	// Enabled turns the radio on ("1") or off ("0").
 	Enabled string `json:"enabled,omitempty"`
+	// Channel is a channel number, or "auto".
 	Channel string `json:"channel,omitempty"`
+	// Country is a two-letter ISO 3166 code; it decides the channels and the power
+	// the radio may use.
 	Country string `json:"country,omitempty"`
 	// Mode is the protocol, such as "n" or "ac".
 	Mode string `json:"hwmode,omitempty"`

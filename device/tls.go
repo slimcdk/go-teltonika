@@ -18,6 +18,7 @@ import (
 // one: the device was reset, which makes a new certificate, or another machine answers
 // at its address.
 type FingerprintError struct {
+	// Want is the pinned fingerprint, and Got the one the device presented.
 	Want string
 	Got  string
 }
