@@ -2,24 +2,24 @@
   "lines": [
     {
       "line": "access_point 7",
-      "firmware": "7.27.2",
-      "file": "7.27.2_v1.19.1.json",
-      "sha256": "af2141a2e6632e997750a76b6e7cbfc763a0d76a0f0e2502da28e0883f4c0769",
-      "paths": 1189
+      "firmware": "7.27.1",
+      "file": "7.27.1_v1.19.1.json",
+      "sha256": "803b6e9ecb6442a6cc90d5aa0617f05c00cf708738bef4d53a733d7fc0a219c9",
+      "paths": 1182
     },
     {
       "line": "gateway 7",
-      "firmware": "7.27.2",
-      "file": "7.27.2_v1.19.1.json",
-      "sha256": "af2141a2e6632e997750a76b6e7cbfc763a0d76a0f0e2502da28e0883f4c0769",
-      "paths": 1189
+      "firmware": "7.27.1",
+      "file": "7.27.1_v1.19.1.json",
+      "sha256": "803b6e9ecb6442a6cc90d5aa0617f05c00cf708738bef4d53a733d7fc0a219c9",
+      "paths": 1182
     },
     {
       "line": "router 7",
-      "firmware": "7.27.2",
-      "file": "7.27.2_v1.19.1.json",
-      "sha256": "af2141a2e6632e997750a76b6e7cbfc763a0d76a0f0e2502da28e0883f4c0769",
-      "paths": 1189
+      "firmware": "7.27.1",
+      "file": "7.27.1_v1.19.1.json",
+      "sha256": "803b6e9ecb6442a6cc90d5aa0617f05c00cf708738bef4d53a733d7fc0a219c9",
+      "paths": 1182
     },
     {
       "line": "switch 1",
