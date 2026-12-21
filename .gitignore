@@ -1,5 +1,5 @@
 # Binaries and build output
-/go-teltonika
+/go-teltonika-rms
 *.exe
 *.test
 *.out
