@@ -6,16 +6,16 @@ know belongs in the godoc of the exported identifier, not only in README.md.
 
 ## Map
 
-- The module root is the library, package `rms`, imported as
-  `github.com/slimcdk/go-teltonika-rms`.
+- `rms/`: the RMS client, package `rms`, imported as `github.com/slimcdk/go-teltonika/rms`.
+  The module root has no package.
   - Written by hand: `client.go` (Client options, requests, retries, rate limit),
-    `errors.go`, `job.go` (background jobs and status channels), `page.go`, `time.go`,
-    `doc.go`.
-  - Generated, never edited by hand: `*_gen.go`, `api-surface.txt`.
+    `devices.go` (helpers for devices), `errors.go`, `job.go` (background jobs and status
+    channels), `page.go`, `time.go`, `doc.go`.
+  - Generated, never edited by hand: `rms/*_gen.go`, and `api-surface.txt` at the root.
 - `device/`: the client for a device's local web API (RutOS), written by hand. Its API
   differs by model and firmware, so it types only the common tasks; `Config`, `SetConfig`
   and `Do` cover the rest. Never disable certificate verification: pin fingerprints.
-- `cmd/go-teltonika-rms`: the CLI (cobra). It uses only the public API of the library;
+- `cmd/go-teltonika`: the CLI (cobra). It uses only the public API of `rms` and `device`;
   results go to stdout as the raw JSON RMS sent, messages to stderr.
 - `internal/gen`: the generator. `rmsconfig.go` holds every naming decision: which tag
   becomes which service, method names, result and request type names, type fixes where
@@ -44,6 +44,9 @@ go run ./internal/gen -table        # print every operation with its service, me
 go run ./internal/gen -docs docs.lock
 ```
 
+The generator works from the module root wherever it runs, and writes to `rms/`;
+`go generate ./...` runs the plain form.
+
 When the document adds an operation, it lands in a service by its tag. Give it a method
 name in `rmsconfig.go` (Methods) if the derived one is poor, and a type name (Results,
 Requests) if it returns an entity. The generator fails when two methods of a service would
@@ -71,9 +74,12 @@ go run ./internal/gen && git diff --exit-code   # the generated code matches spe
 
 ## Live tests
 
-`live_test.go` (build tag `live`) calls the real API with `TELTONIKA_RMS_TOKEN`. By
+`rms/live_test.go` (build tag `live`) calls the real API with `TELTONIKA_RMS_TOKEN`. By
 default it only reads. `TELTONIKA_RMS_TEST_DEVICE` adds a harmless command (`uptime`) on
-that device. Never add live tests that change devices, credits, users or companies
+that device, and `TELTONIKA_RMS_WRITE_TESTS=1` creates, changes and deletes objects of its
+own (a tag, a file, a task group). `device/live_test.go` only reads from a device on the
+network (`TELTONIKA_DEVICE_HOST`, `TELTONIKA_DEVICE_PASSWORD`,
+`TELTONIKA_DEVICE_FINGERPRINT`). Never add live tests that change devices, credits, users or companies
 without a separate opt-in variable, and never write a token, serial number, MAC, IMEI or
 other identifier of a real account into the repository: test data is made up.
 

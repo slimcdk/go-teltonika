@@ -66,10 +66,10 @@ func imports(body string) string {
 		}
 	}
 	if strings.Contains(body, "lenient.") {
-		local = append(local, "github.com/slimcdk/go-teltonika-rms/internal/lenient")
+		local = append(local, "github.com/slimcdk/go-teltonika/internal/lenient")
 	}
 	if strings.Contains(body, "transport.") {
-		local = append(local, "github.com/slimcdk/go-teltonika-rms/internal/transport")
+		local = append(local, "github.com/slimcdk/go-teltonika/internal/transport")
 	}
 	if len(std)+len(local) == 0 {
 		return ""

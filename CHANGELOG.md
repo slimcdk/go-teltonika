@@ -8,8 +8,8 @@ All notable changes to this module are recorded here. The format follows
 
 ### Added
 
-- A client for every operation of the RMS API, in 26 services that follow the RMS API
-  reference, generated from Teltonika's OpenAPI document.
+- Package `rms`: a client for every operation of the RMS API, in 26 services that follow
+  the RMS API reference, generated from Teltonika's OpenAPI document.
 - Background jobs (`Job`, `Job.Wait`, `StatusReport`) that follow RMS's status channels,
   which RMS serves from its own host.
 - Lists as pages (`Page`) and as iterators over every page.
@@ -24,7 +24,7 @@ All notable changes to this module are recorded here. The format follows
 - `WithLogger` logs every request at debug level, without secrets.
 - `Client.Do` for endpoints without a method, and request options (`WithHeader`,
   `WithQuery`, `WithResponse`) on every method.
-- The `go-teltonika-rms` command: `whoami`, `devices` (list, get, add, tag, untag, command,
+- The `go-teltonika` command: `whoami`, `devices` (list, get, add, tag, untag, command,
   reboot), `job` (status, wait), `tasks` (groups, run), `tags`, `companies`, `credits`,
   `files` (list, upload, download), `device` for a device on the network, and `api` for any
   endpoint. Release archives include a build for RutOS routers.

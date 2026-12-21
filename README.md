@@ -1,11 +1,17 @@
-# go-teltonika-rms
+# go-teltonika
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/slimcdk/go-teltonika-rms.svg)](https://pkg.go.dev/github.com/slimcdk/go-teltonika-rms)
-[![Tests](https://github.com/slimcdk/go-teltonika-rms/actions/workflows/test.yml/badge.svg)](https://github.com/slimcdk/go-teltonika-rms/actions/workflows/test.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/slimcdk/go-teltonika.svg)](https://pkg.go.dev/github.com/slimcdk/go-teltonika)
+[![Tests](https://github.com/slimcdk/go-teltonika/actions/workflows/test.yml/badge.svg)](https://github.com/slimcdk/go-teltonika/actions/workflows/test.yml)
 
-A Go client for the RMS API, the cloud API of Teltonika's Remote Management System,
-which manages Teltonika routers, gateways, switches and access points, and for the local
-web API of the devices themselves.
+Go clients for the routers, gateways, switches and access points of Teltonika Networks:
+
+- [`rms`](https://pkg.go.dev/github.com/slimcdk/go-teltonika/rms) for the RMS API, the
+  cloud API of Teltonika's Remote Management System.
+- [`device`](https://pkg.go.dev/github.com/slimcdk/go-teltonika/device) for the local web
+  API of the devices themselves.
+- [`go-teltonika`](#command-line), a command line tool for both.
+
+The RMS client:
 
 - Every operation of the RMS API: all 263, in 26 services that follow the RMS API
   reference.
@@ -16,14 +22,15 @@ web API of the devices themselves.
   the request quota RMS reports.
 - Decoding that copes with the places where RMS's answers differ from its own
   documentation, and keeps every answer's raw JSON.
-- No dependencies outside the standard library (the code generator alone uses a YAML parser).
 
-The client is not made or endorsed by Teltonika.
+Neither package needs anything outside the standard library (the code generator alone
+uses a YAML parser). The module is not made or endorsed by Teltonika, and it does not
+cover Teltonika's GPS trackers.
 
 ## Install
 
 ```sh
-go get github.com/slimcdk/go-teltonika-rms
+go get github.com/slimcdk/go-teltonika
 ```
 
 Go 1.26 or newer.
@@ -41,7 +48,7 @@ import (
 	"log"
 	"os"
 
-	rms "github.com/slimcdk/go-teltonika-rms"
+	"github.com/slimcdk/go-teltonika/rms"
 )
 
 func main() {
@@ -173,7 +180,7 @@ endpoint it uses is in Teltonika's documents of RutOS 7.24.12 and 7.27.1 and of 
 switches' firmware 1.11.3.
 
 ```go
-import "github.com/slimcdk/go-teltonika-rms/device"
+import "github.com/slimcdk/go-teltonika/device"
 
 dev, err := device.New("192.168.1.1",
 	device.WithPassword(password),
@@ -200,34 +207,34 @@ which matches `device.ErrNotFound`.
 
 ## Command line
 
-`go-teltonika-rms` calls the API from a shell, with the token in `TELTONIKA_RMS_TOKEN`:
+`go-teltonika` calls the API from a shell, with the token in `TELTONIKA_RMS_TOKEN`:
 
 ```sh
-go install github.com/slimcdk/go-teltonika-rms/cmd/go-teltonika-rms@latest
+go install github.com/slimcdk/go-teltonika/cmd/go-teltonika@latest
 
-go-teltonika-rms whoami
-go-teltonika-rms devices list --all
-go-teltonika-rms devices command 1234567 uptime --wait
-go-teltonika-rms devices reboot 1234567 --wait
-go-teltonika-rms devices add --serial 1100000001 --mac 00:11:22:33:44:55 --tag 7 --wait
-go-teltonika-rms devices tag 1234567 --tag 7
-go-teltonika-rms tasks run 140000 1234567 --wait
-go-teltonika-rms files upload package.ipk --type device_task_manager_file
-go-teltonika-rms job wait <channel>
-go-teltonika-rms api GET /devices -q status=online -q limit=100
-go-teltonika-rms api PUT /devices/1234567 -d '{"name":"Boat 7"}'
+go-teltonika whoami
+go-teltonika devices list --all
+go-teltonika devices command 1234567 uptime --wait
+go-teltonika devices reboot 1234567 --wait
+go-teltonika devices add --serial 1100000001 --mac 00:11:22:33:44:55 --tag 7 --wait
+go-teltonika devices tag 1234567 --tag 7
+go-teltonika tasks run 140000 1234567 --wait
+go-teltonika files upload package.ipk --type device_task_manager_file
+go-teltonika job wait <channel>
+go-teltonika api GET /devices -q status=online -q limit=100
+go-teltonika api PUT /devices/1234567 -d '{"name":"Boat 7"}'
 ```
 
 Results go to stdout as JSON, as RMS sent them; messages and errors go to stderr. `api`
 reaches every endpoint. `device` talks to a device on the network:
 
 ```sh
-go-teltonika-rms device fingerprint -H 192.168.1.1
-TELTONIKA_DEVICE_PASSWORD=… go-teltonika-rms device status -H 192.168.1.1 --fingerprint AB:CD:…
-go-teltonika-rms device upload-package package.tar.gz --install -H 192.168.1.1 --fingerprint AB:CD:…
+go-teltonika device fingerprint -H 192.168.1.1
+TELTONIKA_DEVICE_PASSWORD=… go-teltonika device status -H 192.168.1.1 --fingerprint AB:CD:…
+go-teltonika device upload-package package.tar.gz --install -H 192.168.1.1 --fingerprint AB:CD:…
 ```
- Release archives include a build for Teltonika's own routers
-(`linux_mipsle`).
+
+Release archives include a build for Teltonika's own routers (`linux_mipsle`).
 
 ## How the client is made
 

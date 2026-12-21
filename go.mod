@@ -1,4 +1,4 @@
-module github.com/slimcdk/go-teltonika-rms
+module github.com/slimcdk/go-teltonika
 
 go 1.26.0
 

@@ -5,7 +5,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/slimcdk/go-teltonika-rms/internal/transport"
+	"github.com/slimcdk/go-teltonika/internal/transport"
 )
 
 // Package is a package as the Package Manager reports it.

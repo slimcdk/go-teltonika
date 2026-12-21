@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/slimcdk/go-teltonika-rms/internal/lenient"
-	"github.com/slimcdk/go-teltonika-rms/internal/transport"
+	"github.com/slimcdk/go-teltonika/internal/lenient"
+	"github.com/slimcdk/go-teltonika/internal/transport"
 )
 
 // DefaultUsername is the administrator account of a RutOS device.
@@ -136,7 +136,7 @@ func New(addr string, opts ...Option) (*Client, error) {
 	var cfg config
 	cfg.username = DefaultUsername
 	cfg.timeout = 2 * time.Minute
-	cfg.userAgent = "go-teltonika-rms/device"
+	cfg.userAgent = "go-teltonika/device"
 	for _, o := range opts {
 		if err := o(&cfg); err != nil {
 			return nil, err

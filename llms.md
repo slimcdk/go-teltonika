@@ -1,10 +1,15 @@
-# go-teltonika-rms for LLMs
+# go-teltonika for LLMs
 
-Go client for the Teltonika RMS API (cloud management of Teltonika routers, gateways,
-switches and access points). Module `github.com/slimcdk/go-teltonika-rms`, package `rms`,
-Go 1.26+, no dependencies. Full reference: `go doc github.com/slimcdk/go-teltonika-rms`.
+Go clients for the routers, gateways, switches and access points of Teltonika Networks.
+Module `github.com/slimcdk/go-teltonika`, Go 1.26+, no dependencies:
 
-## Client
+- `github.com/slimcdk/go-teltonika/rms`, package `rms`: the RMS API (cloud management).
+- `github.com/slimcdk/go-teltonika/device`, package `device`: a device's local web API.
+
+Full reference: `go doc github.com/slimcdk/go-teltonika/rms` and
+`go doc github.com/slimcdk/go-teltonika/device`.
+
+## RMS client (package rms)
 
 ```go
 client := rms.New(token)                         // personal access token

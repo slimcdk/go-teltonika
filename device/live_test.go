@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/slimcdk/go-teltonika-rms/device"
+	"github.com/slimcdk/go-teltonika/device"
 )
 
 func TestLiveReadOnly(t *testing.T) {

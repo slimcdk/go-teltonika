@@ -12,6 +12,9 @@
 // generated code always matches the recorded document. -docs docs.lock records the
 // developer pages the client follows, by the SHA-256 of their text, and -device-docs
 // device-docs.lock the newest device API document of each firmware line.
+//
+// Paths are relative to the module root, wherever gen runs: go generate runs it in
+// rms/, which it writes to.
 package main
 
 import (
@@ -48,13 +51,17 @@ func main() {
 		fetch   = flag.Bool("fetch", false, "download the document and update the lock file")
 		spec    = flag.String("spec", ".cache/rms-openapi.yaml", "path of the cached OpenAPI document")
 		lock    = flag.String("lock", "spec.lock", "path of the lock file")
-		out     = flag.String("out", ".", "directory of the generated package")
+		out     = flag.String("out", "rms", "directory of the generated package")
 		table   = flag.Bool("table", false, "print the operation table instead of generating")
 		surface = flag.String("surface", "api-surface.txt", "path of the API surface listing (empty to skip)")
 		docs    = flag.String("docs", "", "update this lock file of the developer pages' text, and do nothing else")
 		devDocs = flag.String("device-docs", "", "update this lock file of the newest device API documents, and do nothing else")
 	)
 	flag.Parse()
+	if err := chdirModuleRoot(); err != nil {
+		fmt.Fprintln(os.Stderr, "gen:", err)
+		os.Exit(1)
+	}
 	if *devDocs != "" {
 		if err := updateDeviceDocs(*devDocs); err != nil {
 			fmt.Fprintln(os.Stderr, "gen:", err)
@@ -220,4 +227,32 @@ func surface(doc *Document) string {
 		b.WriteByte('\n')
 	}
 	return b.String()
+}
+
+// chdirModuleRoot changes to the module root, so that paths mean the same from any
+// directory of the module.
+func chdirModuleRoot() error {
+	dir, err := os.Getwd()
+	if err != nil {
+		return err
+	}
+	root, err := moduleRoot(dir)
+	if err != nil {
+		return err
+	}
+	return os.Chdir(root)
+}
+
+// moduleRoot returns the nearest directory at or above dir that holds go.mod.
+func moduleRoot(dir string) (string, error) {
+	for {
+		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
+			return dir, nil
+		}
+		parent := filepath.Dir(dir)
+		if parent == dir {
+			return "", fmt.Errorf("no go.mod in %s or above", dir)
+		}
+		dir = parent
+	}
 }

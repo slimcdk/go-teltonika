@@ -6,7 +6,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/slimcdk/go-teltonika-rms/device"
+	"github.com/slimcdk/go-teltonika/device"
 )
 
 func Example() {

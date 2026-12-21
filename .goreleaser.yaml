@@ -1,4 +1,4 @@
-# GoReleaser configuration for the go-teltonika-rms CLI.
+# GoReleaser configuration for the go-teltonika CLI.
 # Docs: https://goreleaser.com
 #
 # Local dry run:
@@ -8,7 +8,7 @@
 # A release is cut by pushing a v* tag; see .github/workflows/release.yml.
 version: 2
 
-project_name: go-teltonika-rms
+project_name: go-teltonika
 
 before:
   hooks:
@@ -19,9 +19,9 @@ before:
     - go mod verify
 
 builds:
-  - id: go-teltonika-rms
-    main: ./cmd/go-teltonika-rms
-    binary: go-teltonika-rms
+  - id: go-teltonika
+    main: ./cmd/go-teltonika
+    binary: go-teltonika
     env:
       # Static binaries that run on any Linux and need no C toolchain to cross-compile.
       - CGO_ENABLED=0
@@ -51,9 +51,9 @@ builds:
     mod_timestamp: "{{ .CommitTimestamp }}"
 
 archives:
-  - id: go-teltonika-rms
+  - id: go-teltonika
     ids:
-      - go-teltonika-rms
+      - go-teltonika
     formats:
       - tar.gz
     format_overrides:
@@ -88,9 +88,9 @@ release:
   name_template: "v{{ .Version }}"
   footer: |
     Download the archive for your platform, verify it against `checksums.txt`, unpack it
-    and put `go-teltonika-rms` on your `PATH`. `linux_mipsle` runs on Teltonika's RutOS
+    and put `go-teltonika` on your `PATH`. `linux_mipsle` runs on Teltonika's RutOS
     routers. Or install with Go:
 
     ```sh
-    go install github.com/slimcdk/go-teltonika-rms/cmd/go-teltonika-rms@{{ .Tag }}
+    go install github.com/slimcdk/go-teltonika/cmd/go-teltonika@{{ .Tag }}
     ```
