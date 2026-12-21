@@ -6,6 +6,41 @@ All notable changes to this module are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `device`: the password is sent over HTTPS only. Given an `http://` address, the client
+  follows the device's redirect to HTTPS before it logs in. A device with HTTPS turned
+  off gets no login, and the call fails with `ErrPlainHTTP`, unless the new
+  `WithInsecureHTTP` option (`--insecure-http` on the command line) allows it. Until now
+  the login went to the `http://` address first, password included.
+- `rms`: a `Job` knows the devices its request named (`Job.Devices`), by a device ID in
+  the path or by the body's `device_id`, and `Wait` waits for all of them. Until now
+  `Wait` without `WaitOptions.Devices` returned as soon as the devices that had reported
+  so far had ended, which could leave out a device that started later.
+- `rms`: `WithHeader` replaces the client's own value for a header, such as `Accept`,
+  instead of sending both.
+
+### Fixed
+
+- `rms`: `DevicePasswords.Upload` returned neither its result nor its `Job` when RMS
+  carried the request out for some entries only (207); it returns both with the error,
+  as documented.
+- `rms`: the logger no longer sees a request's query when the request fails before an
+  answer.
+- `rms`: an answer with keys that differ only by case no longer decodes differently from
+  one time to the next. The key that equals the field's name wins.
+- `rms` and `device`: a nil pointer as the body of `Do` sends no body instead of `null`.
+- `device`: `New` no longer panics in a program that replaced `http.DefaultTransport`.
+- The documentation said that RutOS 7.18 to 7.23 have every endpoint the `device` package
+  uses; the CAN gateway's endpoints come with RutOS 7.22.
+
+### Security
+
+- The code generator refuses an RMS API document with names or values that would change
+  what the generated code means, such as a line break in an operation ID. The daily
+  workflow, which compiles and runs the generated code, does so in a job that can only
+  read the repository.
+
 ## [0.1.1] - 2026-12-21
 
 ### Added

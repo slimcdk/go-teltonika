@@ -2,6 +2,8 @@
 
 - Status: Accepted
 - Date: 2026-12-21
+- Corrected: 2026-12-21. The first version ran everything in one job that could write to
+  the repository. The section on what the workflow may do is new.
 
 ## Context
 
@@ -26,6 +28,21 @@ A workflow (`.github/workflows/upstream.yml`) runs every day:
 
 On every push, the Tests workflow checks that the generated code matches `spec.lock`, and
 runs the device check too.
+
+The workflow compiles and runs code that is generated from a document someone else
+controls, and a tool from a third party (oasdiff). Neither gets the right to write to
+the repository:
+
+- The generator refuses a document with names or values that would change what the
+  generated code means: operation IDs and paths with anything but plain characters,
+  property and parameter names that cannot stand in a struct tag, and enum values and
+  tags with control characters. A line break in an operation ID would otherwise end its
+  comment and turn the rest into code.
+- The job that fetches, generates, tests and runs oasdiff has a read-only token, which is
+  not kept in the checkout. It hands its changes on as a patch.
+- A second job, which can write, runs nothing from outside. It applies the patch, after
+  checking that it touches only generated files and lock files, and opens the pull
+  request.
 
 The device check walks the documents' schemas itself. kin-openapi can load Teltonika's
 documents, but its validation rejects them (default values outside their enums). It

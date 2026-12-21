@@ -125,6 +125,12 @@ out, err := client.Devices.RunCommand(ctx, id, "uptime")
 waiting, not the action. RMS keeps a channel's messages for 20 minutes; `client.Job(channel)`
 picks a job up again, for example in another process.
 
+A job knows the devices its request named (`job.Devices`), by a device ID in the path or by
+the body's `device_id`, and `Wait` waits for all of them. RMS reports on each device as its
+action starts, so when a request names devices another way, such as by a tag, pass them in
+`rms.WaitOptions{Devices: ids}`: without them `Wait` ends with the devices that have
+reported so far.
+
 ## Errors, retries and the quota
 
 Error answers come back as `*rms.Error`, which carries the status, RMS's error codes and
@@ -196,7 +202,9 @@ fmt.Println(status.Manufacturing.Serial, status.Static.FirmwareVersion)
 - Pins the device's self-signed certificate by its SHA-256 fingerprint instead of turning
   verification off. `device.FetchFingerprint` reads it, and trust on first use pins the
   first one seen.
-- Follows a device that redirects HTTP to HTTPS.
+- Sends the password over HTTPS only. Given an `http://` address, it follows the device's
+  redirect to HTTPS before it logs in; for a device with HTTPS turned off, the login fails
+  with `device.ErrPlainHTTP` unless `device.WithInsecureHTTP()` allows it.
 - Methods for identity, firmware, the first login's password change, reboot and reset,
   the Package Manager (upload, install, remove), the device's own connection to RMS (state
   and setting), SSH and web access, Wi-Fi radios, NTP, network interfaces, the CAN gateway
@@ -215,7 +223,7 @@ every option it sends and every field it reads must be in the document.
 | Firmware | Checked |
 |---|---|
 | RutOS 7.24 to the newest | Everything matches. |
-| RutOS 7.18 to 7.23 | Every endpoint and option; `Package.Source` stays empty. |
+| RutOS 7.18 to 7.23 | Every endpoint and option, except that `Package.Source` stays empty and that the CAN gateway's endpoints come with RutOS 7.22. |
 | TSW and SWM switches, newest firmware | Everything but the CAN, modem and Wi-Fi endpoints, which switches lack. |
 
 `Info` reports the device's API version, which names the document that applies.
@@ -290,6 +298,11 @@ The pull request reports whether the regenerated client passes its tests, whethe
 `device` package still matches the device API documents, and, by
 [oasdiff](https://github.com/oasdiff/oasdiff), what changed in the RMS API, breaking
 changes marked.
+
+The generated code is compiled and run, so the generator refuses a document with names or
+values that would change what the code means, such as a line break in an operation ID.
+The workflow's job that reads the documents can only read the repository; a second job
+applies its patch, which may touch generated files and lock files only.
 
 ## Tests
 

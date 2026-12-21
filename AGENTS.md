@@ -43,6 +43,14 @@ reads the document from `.cache/` (git-ignored); generated doc comments state fa
 (method, path, operation ID, allowed values) and link to the operation in Teltonika's
 reference. The device API documents are downloaded by the docs test and never kept.
 
+The documents are someone else's input, and the daily workflow compiles and runs what is
+generated from them. `internal/gen/validate.go` refuses names and values that would
+change what the generated source means. When the generator starts writing another kind
+of text from the document into source, add it to that check, and write it with `%q` or
+through `wrap` where possible. In `.github/workflows/upstream.yml`, keep everything that
+touches the documents or runs generated code in the job that can only read the
+repository.
+
 ## Generating
 
 ```sh
@@ -54,6 +62,10 @@ go run ./internal/gen -docs docs.lock
 
 The generator works from the module root wherever it runs, and writes to `rms/`;
 `go generate ./...` runs the plain form.
+
+A method that returns a Job records the devices its request names (`jobDevices` in
+`model.go`): the body's `device_id`, or the device ID after `/devices/` in the path, for
+operations under `/devices` only, whose status channels report per device.
 
 When the document adds an operation, it lands in a service by its tag. Give it a method
 name in `rmsconfig.go` (Methods) if the derived one is poor, and a type name (Results,

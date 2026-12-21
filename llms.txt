@@ -41,7 +41,8 @@ errors only for GET, PUT and DELETE).
   such as `NewDevice`, `TagAssignment`, `NewTaskGroup`, `NewTag`, `FileUpload`,
   `AccessLinkRequest`). `params` is a pointer to `rms.<Service><Method>Params`; nil means
   none. Optional request fields are pointers: `Name: new("router")`.
-- Request options: `rms.WithHeader`, `rms.WithQuery`, `rms.WithResponse(&resp)`.
+- Request options: `rms.WithHeader` (replaces the client's value for that header),
+  `rms.WithQuery`, `rms.WithResponse(&resp)`.
 - Anything else: `client.Do(ctx, method, path, query, body, &out)`.
 
 ## Results
@@ -50,9 +51,14 @@ errors only for GET, PUT and DELETE).
   iterator `<Method>All(ctx, ..., params)` returning `iter.Seq2[T, error]`.
 - `client.Devices.RunCommand(ctx, id, "uptime")` runs a command and returns its output;
   `client.Devices.Reboot(ctx, ids)` reboots. `Device.Online()`, `Device.LastConnection()`.
-- Background actions return `*rms.Job`. `job.Wait(ctx, nil)` returns a
-  `rms.StatusReport` (device ID → messages); check `report.Err()` for failed devices and
-  `report.Last(id).Value` for output. `client.Job(channel)` resumes a job.
+- Background actions return `*rms.Job`. `job.Wait(ctx, &rms.WaitOptions{Devices: ids})`
+  returns a `rms.StatusReport` (device ID → messages) when every one of those devices has
+  ended; check `report.Err()` for failed devices and `report.Last(id).Value` for output.
+  `Wait(ctx, nil)` waits for `job.Devices`, which a Job has when its request named
+  devices by a device ID in the path or by `device_id` in the body. Without either, Wait
+  ends with the devices that have reported so far, which can leave out one that starts
+  later: always name the devices of an action for several. `client.Job(channel)` resumes
+  a job; set its `Devices`.
 - Files: `*rms.Download` (`ContentType`, `FileName`, `Data`).
 - Answer types have `Raw json.RawMessage` with the whole object.
 
@@ -87,6 +93,10 @@ and `/api/login` answering `{"success":true,"data":{"token":"t","expires":299}}`
 dev, err := device.New("192.168.1.1", device.WithPassword(pw), device.WithFingerprint(fp)) // or WithTrustOnFirstUse()
 ```
 
+The address defaults to HTTPS. The password is never sent over plain HTTP: with an
+`http://` address the client follows the device's redirect to HTTPS first, and fails with
+`device.ErrPlainHTTP` if there is none, unless `device.WithInsecureHTTP()` is given.
+
 Methods: `Info` (no login), `SystemStatus` (`Manufacturing.Serial`, `Static.FirmwareVersion`,
 `HasCapability("mobile")`, `Raw`), `Firmware`, `ChangePasswordFirstLogin`, `Reboot`,
 `ResetSettings`, `InstalledPackages`, `UploadPackage`, `InstallPackage`, `RemovePackage`,
@@ -100,6 +110,6 @@ code 120), `ErrNotFound` (also: the model lacks the feature), `ErrInvalid`, `Err
 `*device.FingerprintError`.
 
 Firmware: checked against Teltonika's per-firmware API documents. Everything matches from
-RutOS 7.24 on; RutOS 7.18 to 7.23 have every endpoint and option but leave
-`Package.Source` empty; switches lack the CAN, modem and Wi-Fi endpoints. `Info` (no login)
-reports `APIVersion`.
+RutOS 7.24 on; RutOS 7.18 to 7.23 leave `Package.Source` empty, and the CAN gateway's
+endpoints come with RutOS 7.22; switches lack the CAN, modem and Wi-Fi endpoints. `Info`
+(no login) reports `APIVersion`.

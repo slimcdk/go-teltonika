@@ -2,6 +2,8 @@
 
 - Status: Accepted
 - Date: 2026-12-21
+- Corrected: 2026-12-21. The table said that RutOS 7.18 to 7.23 have every endpoint. The
+  CAN gateway's endpoints come with RutOS 7.22.
 
 ## Context
 
@@ -28,12 +30,16 @@ version. Supported means checked by the docs test (`device/docs_test.go`):
 | Firmware | Checked |
 |---|---|
 | RutOS 7.24 and newer | Everything matches. |
-| RutOS 7.18 to 7.23 | `Package.Source` stays empty; the rest matches. |
+| RutOS 7.18 to 7.23 | `Package.Source` stays empty, and the CAN gateway's endpoints come with RutOS 7.22; the rest matches. |
 | The switches' newest firmware | Everything but the CAN, modem and Wi-Fi endpoints, which switches lack. |
 
 `oldestDocuments` in the test records the oldest documents checked. An endpoint a device
 lacks answers 404, which matches `ErrNotFound`. `Info` reports the device's API version,
 which names the document that applies.
+
+A one-off check on 2026-12-21 ran the test against all 35 documents that list the RUT204,
+RutOS 7.21.3 to 7.27.2. All pass. `TELTONIKA_DEVICE_DOCS` repeats such a check for any
+documents.
 
 ## Consequences
 
