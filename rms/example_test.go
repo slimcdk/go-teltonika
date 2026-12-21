@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"log/slog"
 	"os"
 	"time"
 
@@ -94,4 +95,99 @@ func ExampleDevicesService_RunCommand() {
 		return
 	}
 	fmt.Println(out)
+}
+
+func ExampleNew() {
+	// The defaults retry twice; a nightly job can afford to wait longer for RMS.
+	client := rms.New(os.Getenv("TELTONIKA_RMS_TOKEN"),
+		rms.WithRetryPolicy(rms.RetryPolicy{MaxRetries: 5, MinWait: 2 * time.Second, MaxWait: time.Minute}),
+		rms.WithLogger(slog.New(slog.NewTextHandler(os.Stderr, nil))), // requests, without secrets
+		rms.WithUserAgent("inventory-sync/1.0"),
+	)
+	page, err := client.Devices.List(context.Background(), &rms.DevicesListParams{Limit: 50})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(len(page.Items), "of", page.Total, "devices; more:", page.HasMore())
+}
+
+func ExampleWithTokenFunc() {
+	// With OAuth 2.0, the client asks for the current access token before each request.
+	// With golang.org/x/oauth2 the function is:
+	//
+	//	tok, err := tokenSource.Token()
+	//	if err != nil {
+	//		return "", err
+	//	}
+	//	return tok.AccessToken, nil
+	client := rms.New("", rms.WithTokenFunc(func(ctx context.Context) (string, error) {
+		return os.Getenv("RMS_ACCESS_TOKEN"), nil
+	}))
+	me, err := client.Users.Current(context.Background())
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(me.Email)
+}
+
+func ExampleWithResponse() {
+	client := rms.New(os.Getenv("TELTONIKA_RMS_TOKEN"))
+	var resp rms.Response
+	if _, err := client.Devices.List(context.Background(), nil, rms.WithResponse(&resp)); err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("HTTP", resp.StatusCode, "after", resp.Attempts, "attempts")
+	if rl, ok := client.RateLimit(); ok {
+		fmt.Println(rl.Remaining, "of", rl.Limit, "requests left until", rl.Reset)
+	}
+}
+
+func ExampleFilesService_Upload() {
+	client := rms.New(os.Getenv("TELTONIKA_RMS_TOKEN"))
+	if err := uploadPackage(client, "tool_1.2.0_mipsel_24kc.ipk"); err != nil {
+		log.Fatal(err)
+	}
+}
+
+// uploadPackage uploads a file that device tasks can install.
+func uploadPackage(client *rms.Client, path string) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = f.Close() }()
+	id, err := client.Files.Upload(context.Background(), &rms.FileUpload{
+		Type:        rms.FileUploadTypeDeviceTaskManagerFile,
+		Description: "tool 1.2.0",
+		File:        f,
+		FileName:    "tool_1.2.0_mipsel_24kc.ipk",
+	})
+	if err != nil {
+		return err
+	}
+	fmt.Println("uploaded as file", id)
+	return nil
+}
+
+func ExampleDevicesService_Reboot() {
+	client := rms.New(os.Getenv("TELTONIKA_RMS_TOKEN"))
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+	defer cancel()
+	ids := []int64{1234567, 1234568}
+	job, err := client.Devices.Reboot(ctx, ids)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	// Wait returns when every device has an outcome. A device that is not connected to
+	// RMS ends with the status "warning" and the error code -91.
+	report, err := job.Wait(ctx, &rms.WaitOptions{Devices: ids})
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	for _, id := range report.Devices() {
+		last, _ := report.Last(id)
+		fmt.Println(id, last.Status, last.Value)
+	}
 }
