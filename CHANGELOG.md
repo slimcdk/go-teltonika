@@ -6,6 +6,8 @@ All notable changes to this module are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-21
+
 ### Added
 
 - Each generated method's documentation links to its operation in Teltonika's API
@@ -19,8 +21,8 @@ All notable changes to this module are recorded here. The format follows
 
 ### Fixed
 
-- The User-Agent named the version "devel" in every build since the module's rename; it
-  names the module's version again.
+- The User-Agent of v0.1.0 always named the version "devel"; it names the module's
+  version again.
 - A Retry-After longer than a `time.Duration` holds overflowed into a negative wait, so
   the client retried at once instead of giving up.
 
