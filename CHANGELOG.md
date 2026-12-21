@@ -6,6 +6,8 @@ All notable changes to this module are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-22
+
 ### Changed
 
 - `device`: the password is sent over HTTPS only. Given an `http://` address, the client
