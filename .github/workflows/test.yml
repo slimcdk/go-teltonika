@@ -184,4 +184,4 @@ jobs:
 
       - name: Read every list endpoint of the account
         if: env.TELTONIKA_RMS_TOKEN != ''
-        run: go test -tags live -run TestLiveReadOnly -v .
+        run: go test -tags live -run TestLiveReadOnly -v ./rms/

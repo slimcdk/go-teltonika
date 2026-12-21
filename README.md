@@ -259,11 +259,15 @@ go test ./...
 The live tests call the real API, read-only unless a device is named:
 
 ```sh
-TELTONIKA_RMS_TOKEN=… go test -tags live -run Live .
-TELTONIKA_RMS_TOKEN=… TELTONIKA_RMS_TEST_DEVICE=<device ID> go test -tags live -run LiveDevice .
+TELTONIKA_RMS_TOKEN=… go test -tags live -run Live ./rms/
+TELTONIKA_RMS_TOKEN=… TELTONIKA_RMS_TEST_DEVICE=<device ID> go test -tags live -run LiveDevice ./rms/
 ```
 
-The second runs `uptime` on that device.
+The second runs `uptime` on that device. A device's own API has a read-only live test too:
+
+```sh
+TELTONIKA_DEVICE_HOST=192.168.1.1 TELTONIKA_DEVICE_PASSWORD=… go test -tags live -run Live ./device/
+```
 
 ## License
 
