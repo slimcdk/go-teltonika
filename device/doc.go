@@ -1,8 +1,7 @@
 // Package device is a client for the local web API of Teltonika's devices, at
 // https://<device>/api: routers, gateways and access points with RutOS 7, and the TSW
 // and SWM switches, whose firmware has the same API without the CAN, modem and Wi-Fi
-// endpoints. Every endpoint the package uses is in the documents of RutOS 7.24.12 and
-// 7.27.1 and of the switches' firmware 1.11.3.
+// endpoints.
 //
 // The client logs in with the device's admin password and renews the session before
 // its token expires (after five minutes), sharing one login between goroutines. A
@@ -25,6 +24,14 @@
 // tasks (identity, firmware, the first login's password change, reboot and reset, the
 // Package Manager, NTP, network interfaces, the CAN gateway, modems); Config and
 // SetConfig read and change any configuration section, and Do sends any request.
-// Teltonika documents the API per firmware version at
-// https://developers.teltonika-networks.com.
+//
+// # Firmware versions
+//
+// Teltonika documents the API in one OpenAPI document per firmware version, at
+// https://developers.teltonika-networks.com. A test checks the package against them on
+// every change and every day: every request it makes, every option it sends and every
+// field it reads must be in the documents of the newest RutOS 7, of RutOS 7.24 and of
+// the switches' newest firmware. RutOS 7.18 to 7.23 have every endpoint and option
+// too, but do not report Package.Source. The API version that Info reports names the
+// document that applies.
 package device

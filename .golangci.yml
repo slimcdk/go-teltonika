@@ -6,6 +6,7 @@ run:
   # Eloverblik; only go test -tags live runs it.
   build-tags:
     - live
+    - docs
 linters:
   enable:
     - errorlint # errors compared with == or formatted with %v instead of wrapped

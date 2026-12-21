@@ -43,7 +43,7 @@ jobs:
       - name: Vet
         run: |
           go vet ./...
-          go vet -tags live ./...
+          go vet -tags live,docs ./...
 
       - name: Run tests
         run: go test -race -coverprofile=coverage.out -covermode=atomic ./...
@@ -185,3 +185,20 @@ jobs:
       - name: Read every list endpoint of the account
         if: env.TELTONIKA_RMS_TOKEN != ''
         run: go test -tags live -run TestLiveReadOnly -v ./rms/
+
+  device-docs:
+    name: Device API documents
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      # Downloads Teltonika's device API documents of the firmware versions that
+      # device-docs.lock and the test name, and checks the package device against them.
+      - name: Check the package device against Teltonika's documents
+        run: go test -tags docs -run TestAgainstTeltonikasDocuments -v ./device/

@@ -20,7 +20,7 @@ type Package struct {
 	InstalledVersion string `json:"installed_version"`
 	// Status is a constant such as "INSTALLED", "AVAILABLE", "PENDING" or "ERRORED".
 	Status string `json:"type_str"`
-	// Source names the feed the package comes from.
+	// Source names the feed the package comes from. RutOS reports it from 7.24 on.
 	Source string `json:"src"`
 	// Upgrade says the package can be upgraded from the server.
 	Upgrade bool `json:"upgrade"`
