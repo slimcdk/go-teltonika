@@ -180,3 +180,31 @@ func TestDevicesAddUsesTheTokensCompanyAndThePasswordFile(t *testing.T) {
 		t.Fatalf("code %d, out %q, err %q", code, out, errOut)
 	}
 }
+
+// A device with HTTPS turned off is refused unless --insecure-http allows it.
+func TestDeviceOverPlainHTTPNeedsTheFlag(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		switch r.URL.Path {
+		case "/api/login":
+			_, _ = io.WriteString(w, `{"success":true,"data":{"token":"t","expires":299}}`)
+		case "/api/unauthorized/status":
+			_, _ = io.WriteString(w, `{"success":true,"data":{"device_name":"RUT204"}}`)
+		case "/api/system/device/status":
+			_, _ = io.WriteString(w, `{"success":true,"data":{"mnfinfo":{"serial":"1100000001"}}}`)
+		default:
+			w.WriteHeader(http.StatusNotFound)
+		}
+	}))
+	defer srv.Close()
+	t.Setenv("TELTONIKA_DEVICE_PASSWORD", "pw")
+	var out, errb bytes.Buffer
+	if code := run([]string{"device", "status", "-H", srv.URL, "--trust-on-first-use"}, &out, &errb); code != 1 || !strings.Contains(errb.String(), "without encryption") {
+		t.Errorf("without the flag: code %d, err %q", code, errb.String())
+	}
+	out.Reset()
+	errb.Reset()
+	if code := run([]string{"device", "status", "-H", srv.URL, "--insecure-http", "--compact"}, &out, &errb); code != 0 || !strings.Contains(out.String(), `"serial":"1100000001"`) {
+		t.Errorf("with --insecure-http: code %d, out %q, err %q", code, out.String(), errb.String())
+	}
+}

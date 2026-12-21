@@ -19,6 +19,7 @@ type deviceFlags struct {
 	passwordFile string
 	fingerprint  string
 	tofu         bool
+	insecureHTTP bool
 }
 
 func (f *deviceFlags) add(cmd *cobra.Command) {
@@ -27,6 +28,7 @@ func (f *deviceFlags) add(cmd *cobra.Command) {
 	cmd.PersistentFlags().StringVar(&f.passwordFile, "password-file", "", "file holding the password (default $TELTONIKA_DEVICE_PASSWORD)")
 	cmd.PersistentFlags().StringVar(&f.fingerprint, "fingerprint", "", "SHA-256 fingerprint of the device's certificate (see the fingerprint command)")
 	cmd.PersistentFlags().BoolVar(&f.tofu, "trust-on-first-use", false, "accept the certificate the device presents, and print its fingerprint")
+	cmd.PersistentFlags().BoolVar(&f.insecureHTTP, "insecure-http", false, "log in over HTTP without encryption, for a device with HTTPS turned off: the network can read the password")
 }
 
 func (f *deviceFlags) client(a *app) (*device.Client, error) {
@@ -47,8 +49,13 @@ func (f *deviceFlags) client(a *app) (*device.Client, error) {
 		opts = append(opts, device.WithFingerprint(f.fingerprint))
 	case f.tofu:
 		opts = append(opts, device.WithTrustOnFirstUse())
+	case f.insecureHTTP:
+		// A device that answers over HTTP only has no certificate to pin.
 	default:
 		return nil, errors.New("pass --fingerprint (see: go-teltonika device fingerprint --host …) or --trust-on-first-use")
+	}
+	if f.insecureHTTP {
+		opts = append(opts, device.WithInsecureHTTP())
 	}
 	return device.New(f.host, opts...)
 }
@@ -71,7 +78,8 @@ https://<host>/api, without RMS.
 
 The password comes from TELTONIKA_DEVICE_PASSWORD or --password-file. The device's
 certificate is self-signed: pin it with --fingerprint, which the fingerprint command
-reads, or accept it once with --trust-on-first-use.`,
+reads, or accept it once with --trust-on-first-use. The password is sent over HTTPS
+only, unless --insecure-http allows a device that has HTTPS turned off.`,
 		Example: `  go-teltonika device fingerprint -H 192.168.1.1
   TELTONIKA_DEVICE_PASSWORD=… go-teltonika device status -H 192.168.1.1 --fingerprint AB:CD:…
   go-teltonika device api GET /system/device/status -H 192.168.1.1 --trust-on-first-use`,

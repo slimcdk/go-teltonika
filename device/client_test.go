@@ -9,7 +9,9 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -196,26 +198,109 @@ func TestCertificateChecks(t *testing.T) {
 	}
 }
 
-func TestFollowsTheRedirectToHTTPS(t *testing.T) {
+// An http:// address must not cost the password: the client finds the device's redirect
+// to HTTPS with a request that needs no login, and logs in over HTTPS.
+func TestFollowsTheRedirectToHTTPSBeforeItLogsIn(t *testing.T) {
 	_, tlsSrv := newFake(t)
-	var hits atomic.Int32
+	for _, code := range []int{http.StatusMovedPermanently, http.StatusTemporaryRedirect} {
+		var mu sync.Mutex
+		var overHTTP []string
+		plain := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			b, _ := io.ReadAll(r.Body)
+			mu.Lock()
+			overHTTP = append(overHTTP, r.Method+" "+r.URL.Path+" "+string(b))
+			mu.Unlock()
+			http.Redirect(w, r, tlsSrv.URL+r.URL.Path, code)
+		}))
+		c, err := New(plain.URL, WithPassword("s3cret"), WithTrustOnFirstUse())
+		if err != nil {
+			t.Fatal(err)
+		}
+		for range 2 {
+			if _, err := c.NTPClient(context.Background()); err != nil {
+				t.Fatal(err)
+			}
+		}
+		plain.Close()
+		// Only the question that needs no login went over HTTP; after it the client
+		// asks HTTPS directly.
+		if want := []string{"GET /api/unauthorized/status "}; !slices.Equal(overHTTP, want) {
+			t.Errorf("redirect %d: over HTTP went %q, want %q", code, overHTTP, want)
+		}
+	}
+}
+
+// A device that answers over HTTP only gets no login, unless that was allowed.
+func TestNoLoginOverPlainHTTP(t *testing.T) {
+	d := &fakeDevice{t: t, expires: 299, password: "s3cret"}
+	var logins atomic.Int32
 	plain := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		hits.Add(1)
-		http.Redirect(w, r, tlsSrv.URL+r.URL.Path, http.StatusTemporaryRedirect)
+		if r.URL.Path == "/api/login" {
+			logins.Add(1)
+		}
+		d.ServeHTTP(w, r)
 	}))
 	defer plain.Close()
-	c, err := New(plain.URL, WithPassword("s3cret"), WithTrustOnFirstUse())
+
+	c, err := New(plain.URL, WithPassword("s3cret"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	for range 2 {
-		if _, err := c.NTPClient(context.Background()); err != nil {
-			t.Fatal(err)
-		}
+	if _, err := c.NTPClient(context.Background()); !errors.Is(err, ErrPlainHTTP) {
+		t.Errorf("err = %v, want ErrPlainHTTP", err)
 	}
-	// The login's POST was redirected once; after that the client asks HTTPS directly.
-	if hits.Load() != 1 {
-		t.Errorf("the HTTP address was asked %d times, want once", hits.Load())
+	if _, err := c.Login(context.Background()); !errors.Is(err, ErrPlainHTTP) {
+		t.Errorf("Login: err = %v, want ErrPlainHTTP", err)
+	}
+	if logins.Load() != 0 {
+		t.Errorf("the password went over HTTP %d times", logins.Load())
+	}
+	// What needs no login is answered over HTTP as before.
+	if info, err := c.Info(context.Background()); err != nil || info.DeviceName != "RUT204" {
+		t.Errorf("Info = %+v, %v", info, err)
+	}
+
+	allowed, err := New(plain.URL, WithPassword("s3cret"), WithInsecureHTTP())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := allowed.NTPClient(context.Background()); err != nil {
+		t.Errorf("with WithInsecureHTTP: %v", err)
+	}
+	if logins.Load() != 1 {
+		t.Errorf("logged in %d times, want once", logins.Load())
+	}
+}
+
+// An address nothing answers at gives the connection's error, not ErrPlainHTTP.
+func TestUnreachablePlainHTTPAddress(t *testing.T) {
+	gone := httptest.NewServer(http.NotFoundHandler())
+	url := gone.URL
+	gone.Close()
+	c, err := New(url, WithPassword("s3cret"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.NTPClient(context.Background()); err == nil || errors.Is(err, ErrPlainHTTP) || !strings.Contains(err.Error(), "cannot reach the device") {
+		t.Errorf("err = %v, want the connection's error", err)
+	}
+}
+
+type wrappedTransport struct{ http.RoundTripper }
+
+// A program may have replaced http.DefaultTransport, for tracing for example.
+func TestNewWhenTheDefaultTransportWasReplaced(t *testing.T) {
+	old := http.DefaultTransport
+	http.DefaultTransport = wrappedTransport{old}
+	defer func() { http.DefaultTransport = old }()
+
+	_, srv := newFake(t)
+	c, err := New(srv.URL, WithPassword("s3cret"), WithFingerprint(fingerprintOf(srv)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.NTPClient(context.Background()); err != nil {
+		t.Fatal(err)
 	}
 }
 

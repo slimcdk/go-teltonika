@@ -29,6 +29,7 @@ type Client struct {
 	password  string
 	userAgent string
 	pin       *pinner
+	plainHTTP bool // log in over HTTP without encryption too
 
 	mu      sync.Mutex // guards base, token and expires
 	base    string     // such as "https://192.168.1.1/api"
@@ -46,6 +47,7 @@ type config struct {
 	hc                 *http.Client
 	timeout            time.Duration
 	userAgent          string
+	plainHTTP          bool
 }
 
 // Option configures a Client.
@@ -106,6 +108,21 @@ func WithHTTPClient(hc *http.Client) Option {
 	}
 }
 
+// WithInsecureHTTP lets the client log in over HTTP without encryption, for a device
+// whose web server has HTTPS turned off. Anyone on the network between the client and
+// the device can then read the password and the session's token.
+//
+// Without it the client logs in over HTTPS only. Given an http:// address, it first
+// asks the device for something that needs no login, follows the device's redirect to
+// HTTPS, and logs in there; a device that does not redirect gets no login, and the
+// call fails with ErrPlainHTTP.
+func WithInsecureHTTP() Option {
+	return func(c *config) error {
+		c.plainHTTP = true
+		return nil
+	}
+}
+
 // WithTimeout bounds each request. The default is two minutes, enough for a package
 // upload over a slow link.
 func WithTimeout(d time.Duration) Option {
@@ -126,7 +143,9 @@ func WithUserAgent(userAgent string) Option {
 // New returns a client for the device at addr: an IP address or host name, optionally
 // with a port or a scheme, such as "192.168.1.1", "router.lan:8443" or
 // "http://192.168.1.1". Without a scheme the client uses HTTPS. A device that redirects
-// HTTP to HTTPS is followed, and the client keeps using HTTPS.
+// HTTP to HTTPS is followed, before the client logs in, and the client keeps using
+// HTTPS. The password is never sent over HTTP without encryption, unless
+// WithInsecureHTTP allows it.
 //
 // A device's certificate is self-signed, so pass WithFingerprint or
 // WithTrustOnFirstUse, or WithRootCAs for a certificate from an authority. Without
@@ -146,7 +165,7 @@ func New(addr string, opts ...Option) (*Client, error) {
 	if err != nil {
 		return nil, err
 	}
-	c := &Client{base: base, username: cfg.username, password: cfg.password, userAgent: cfg.userAgent}
+	c := &Client{base: base, username: cfg.username, password: cfg.password, userAgent: cfg.userAgent, plainHTTP: cfg.plainHTTP}
 	certOpts := cfg.fingerprint != "" || cfg.tofu || cfg.rootCAs != nil
 	if cfg.hc != nil {
 		if certOpts {
@@ -164,10 +183,28 @@ func New(addr string, opts ...Option) (*Client, error) {
 		tlsConf.InsecureSkipVerify = true //nolint:gosec // VerifyConnection checks the pinned fingerprint instead
 		tlsConf.VerifyConnection = c.pin.verify
 	}
-	tr := http.DefaultTransport.(*http.Transport).Clone()
+	tr := newTransport()
 	tr.TLSClientConfig = tlsConf
 	c.hc = &http.Client{Transport: tr, Timeout: cfg.timeout}
 	return c, nil
+}
+
+// newTransport returns a transport with the standard library's defaults. A program may
+// have replaced http.DefaultTransport with something that is not an *http.Transport,
+// such as a tracing wrapper, which cannot be cloned.
+func newTransport() *http.Transport {
+	if t, ok := http.DefaultTransport.(*http.Transport); ok {
+		return t.Clone()
+	}
+	return &http.Transport{
+		Proxy:                 http.ProxyFromEnvironment,
+		DialContext:           (&net.Dialer{Timeout: 30 * time.Second, KeepAlive: 30 * time.Second}).DialContext,
+		ForceAttemptHTTP2:     true,
+		MaxIdleConns:          100,
+		IdleConnTimeout:       90 * time.Second,
+		TLSHandshakeTimeout:   10 * time.Second,
+		ExpectContinueTimeout: time.Second,
+	}
 }
 
 func baseURL(addr string) (string, error) {
@@ -224,6 +261,9 @@ func (c *Client) Login(ctx context.Context) (*Session, error) {
 }
 
 func (c *Client) login(ctx context.Context) (*Session, error) {
+	if err := c.encrypted(ctx); err != nil {
+		return nil, err
+	}
 	var data struct {
 		Username string `json:"username"`
 		Group    string `json:"group"`
@@ -246,6 +286,32 @@ func (c *Client) login(ctx context.Context) (*Session, error) {
 	c.token, c.expires = s.Token, s.Expires
 	c.mu.Unlock()
 	return s, nil
+}
+
+// encrypted makes sure that the login which follows goes over HTTPS, unless plain HTTP
+// was allowed. Given an http:// address, it asks the device for something that needs
+// no login, so that a redirect to HTTPS is found before the password is sent.
+func (c *Client) encrypted(ctx context.Context) error {
+	if c.plainHTTP || c.scheme() == "https" {
+		return nil
+	}
+	var info Info
+	err := c.call(ctx, http.MethodGet, "/unauthorized/status", nil, &info, false)
+	if c.scheme() == "https" {
+		return nil
+	}
+	if _, answered := errors.AsType[*Error](err); err != nil && !answered {
+		// The device was not reached, or its HTTPS certificate was refused.
+		return err
+	}
+	return ErrPlainHTTP
+}
+
+func (c *Client) scheme() string {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	s, _, _ := strings.Cut(c.base, "://")
+	return s
 }
 
 // Logout ends the session on the device.

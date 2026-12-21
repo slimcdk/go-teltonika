@@ -18,6 +18,10 @@
 // FetchFingerprint reads a device's fingerprint to compare with what its web
 // interface shows.
 //
+// The password goes over HTTPS only. Given an http:// address, the client follows the
+// device's redirect to HTTPS before it logs in; a device with HTTPS turned off gets no
+// login, and the call fails with ErrPlainHTTP, unless WithInsecureHTTP allows it.
+//
 // The API has more than a thousand endpoints, and which ones a device has depends on
 // its model, hardware and firmware: a device without a modem has no modem endpoints,
 // and answers 404, which matches ErrNotFound. The package has methods for the common
@@ -32,6 +36,7 @@
 // every change and every day: every request it makes, every option it sends and every
 // field it reads must be in the documents of the newest RutOS 7, of RutOS 7.24 and of
 // the switches' newest firmware. RutOS 7.18 to 7.23 have every endpoint and option
-// too, but do not report Package.Source. The API version that Info reports names the
-// document that applies.
+// too, with two exceptions: they do not report Package.Source, and the CAN gateway's
+// endpoints come with RutOS 7.22. The API version that Info reports names the document
+// that applies.
 package device

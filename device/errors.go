@@ -24,6 +24,11 @@ var (
 // factor, which this package does not support.
 var ErrTwoFactorRequired = errors.New("device: the account requires two-factor authentication")
 
+// ErrPlainHTTP is returned instead of logging in when the device answers over HTTP
+// without encryption, where anyone on the network could read the password. Use an
+// https address, or allow it with WithInsecureHTTP.
+var ErrPlainHTTP = errors.New("device: the device answers over HTTP without encryption, so the password was not sent")
+
 // Error is an error answer from a device.
 type Error struct {
 	// Method and Path are the request's, Path without the /api prefix.
