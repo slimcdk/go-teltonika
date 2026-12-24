@@ -2,8 +2,8 @@ version: "2"
 run:
   modules-download-mode: readonly
   tests: true
-  # Lint v1/live_test.go too. Linting compiles it but never runs it, so nothing reaches
-  # Eloverblik; only go test -tags live runs it.
+  # Lint the live and docs tests too. That compiles them and never runs them, so nothing
+  # reaches RMS or Teltonika.
   build-tags:
     - live
     - docs

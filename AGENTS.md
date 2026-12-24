@@ -22,6 +22,12 @@ know belongs in the godoc of the exported identifier, not only in README.md.
   device API documents (`docs_test.go`); a test fails when one is missing.
 - `cmd/go-teltonika`: the CLI (cobra). It uses only the public API of `rms` and `device`;
   results go to stdout as the raw JSON RMS sent, messages to stderr.
+  - The help texts are the source of `docs/cli.md`. After a change to a command, run
+    `go test ./cmd/go-teltonika -run TestGuide -update`; a test fails when a command has no
+    explanation or example, or the page differs from the program.
+- `docs/integration.md`: how to take the clients into an application that exists. Its Go
+  code is copied from `examples/fleet`, where it is compiled and tested; a test fails when
+  the two differ.
 - `internal/gen`: the generator. `rmsconfig.go` holds every naming decision: which tag
   becomes which service, method names, result and request type names, type fixes where
   the document is wrong.

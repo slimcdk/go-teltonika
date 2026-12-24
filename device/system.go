@@ -48,7 +48,8 @@ type SystemStatus struct {
 type Manufacturing struct {
 	// Serial is the serial number, which RMS also knows the device by.
 	Serial string `json:"serial"`
-	// MAC is the device's base MAC address, and MACEth the Ethernet port's.
+	// MAC is the MAC address of the LAN, by which RMS registers a router, and MACEth that
+	// of the Ethernet WAN port.
 	MAC    string `json:"mac"`
 	MACEth string `json:"macEth"`
 	// ProductCode is the ordering code, such as "RUT2040AXXXX".

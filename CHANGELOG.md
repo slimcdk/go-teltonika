@@ -6,6 +6,32 @@ All notable changes to this module are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- [`docs/integration.md`](docs/integration.md): how to take the clients into an application
+  that exists, step by step, with the tested example in `examples/fleet`.
+- [`docs/cli.md`](docs/cli.md): every command of the command line tool, with its options and
+  examples. A test keeps it the same as the program.
+
+### Changed
+
+- The command line tool: `--help` explains every command, with examples, and lists the
+  commands in groups. JSON has `<`, `>` and `&` as they are, instead of `\u003c`, `\u003e` and
+  `\u0026`.
+- The command line tool: `device upload-package` fails when the device refuses a package or
+  cannot install it. Until now only its answer said so.
+- The command line tool: a command under `device` that logs in says when there is no password,
+  instead of trying without one.
+- The command line tool: the message about a job that was started for several devices names
+  them, so that `job wait` waits for all of them.
+
+### Fixed
+
+- `Do` of both packages fills fields that decode themselves from text, such as a `netip.Addr`,
+  and `[]byte`. Until now they stayed empty, without an error.
+- The command line tool: `files download` without `-o` writes to the current folder, also when
+  the file's name in RMS has a path in it.
+
 ## [0.1.2] - 2026-12-22
 
 ### Changed

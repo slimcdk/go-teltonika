@@ -62,6 +62,7 @@ func (a *app) client() (*rms.Client, error) {
 // field, so fields the API's document does not list are kept.
 func (a *app) print(v any) error {
 	enc := json.NewEncoder(a.stdout)
+	enc.SetEscapeHTML(false) // a command's output can have <, > and &
 	if !a.compact {
 		enc.SetIndent("", "  ")
 	}
@@ -114,6 +115,15 @@ func run(args []string, stdout, stderr io.Writer) int {
 	return 0
 }
 
+// The groups that --help lists the commands in.
+const (
+	groupDevices  = "devices"
+	groupAccount  = "account"
+	groupAnything = "anything"
+	groupLocal    = "local"
+	groupProgram  = "program"
+)
+
 func newRoot(a *app) *cobra.Command {
 	root := &cobra.Command{
 		Use:   "go-teltonika",
@@ -122,8 +132,9 @@ func newRoot(a *app) *cobra.Command {
 System, with the github.com/slimcdk/go-teltonika/rms client.
 
 Authentication
-  Create a personal access token in RMS under Account settings → API access, and pass
-  it with --token or in TELTONIKA_RMS_TOKEN.
+  Create a personal access token in RMS under Account settings → API access, and put it in
+  TELTONIKA_RMS_TOKEN. --token takes one too, but other users of the computer can see it
+  while the command runs.
 
 Output
   Results go to stdout as JSON, as RMS sent them. Messages and errors go to stderr, and a
@@ -134,12 +145,9 @@ Background jobs
   the job's status channel, or wait for the outcome with --wait. "job wait" follows a
   channel later; RMS keeps it for 20 minutes.
 
-Anything else
-  "api" sends any request: go-teltonika api GET /devices -q status=online
-
-A device on the network
-  "device" talks to a router's own web API directly, without RMS: see
-  go-teltonika device --help.`,
+Help
+  Every command has --help, with its options and examples. All of it is on one page at
+  https://github.com/slimcdk/go-teltonika/blob/main/docs/cli.md`,
 		Example: `  go-teltonika whoami
   go-teltonika devices list --all
   go-teltonika devices get 1234567
@@ -149,9 +157,18 @@ A device on the network
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
-	root.PersistentFlags().StringVar(&a.token, "token", "", "personal access token (default $TELTONIKA_RMS_TOKEN)")
-	root.PersistentFlags().StringVar(&a.baseURL, "base-url", "", "base URL of the API (default "+rms.DefaultBaseURL+")")
+	root.PersistentFlags().StringVar(&a.token, "token", "", "a personal access `token` (default $TELTONIKA_RMS_TOKEN)")
+	root.PersistentFlags().StringVar(&a.baseURL, "base-url", "", "the `URL` of the API (default "+rms.DefaultBaseURL+")")
 	root.PersistentFlags().BoolVar(&a.compact, "compact", false, "write JSON on one line")
+	root.AddGroup(
+		&cobra.Group{ID: groupDevices, Title: "Devices in RMS:"},
+		&cobra.Group{ID: groupAccount, Title: "The account in RMS:"},
+		&cobra.Group{ID: groupAnything, Title: "Anything else in RMS:"},
+		&cobra.Group{ID: groupLocal, Title: "A device on the network, without RMS:"},
+		&cobra.Group{ID: groupProgram, Title: "This program:"},
+	)
+	root.SetHelpCommandGroupID(groupProgram)
+	root.SetCompletionCommandGroupID(groupProgram)
 	root.AddCommand(apiCmd(a), whoamiCmd(a), devicesCmd(a), jobCmd(a), tagsCmd(a), companiesCmd(a), creditsCmd(a), filesCmd(a), tasksCmd(a), deviceCmd(a))
 	return root
 }
@@ -164,14 +181,18 @@ type waitFlags struct {
 
 func (w *waitFlags) add(cmd *cobra.Command) {
 	cmd.Flags().BoolVar(&w.wait, "wait", false, "wait for the outcome and print it")
-	cmd.Flags().DurationVar(&w.timeout, "timeout", 5*time.Minute, "how long --wait waits")
+	cmd.Flags().DurationVar(&w.timeout, "timeout", 5*time.Minute, "with --wait: the longest `time` to wait, such as 30s or 10m")
 }
 
 // finish prints a job's channel, or with --wait its outcome. A failed device makes the
 // command fail.
 func (a *app) finish(ctx context.Context, w waitFlags, job *rms.Job, devices []int64) error {
 	if !w.wait {
-		a.note("job started; follow it with: go-teltonika job wait %s", job.Channel)
+		hint := job.Channel
+		if len(devices) > 1 { // or a device that reports late would be left out
+			hint += " --device " + strings.Trim(strings.ReplaceAll(fmt.Sprint(devices), " ", ","), "[]")
+		}
+		a.note("job started; follow it with: go-teltonika job wait %s", hint)
 		return a.print(map[string]string{"channel": job.Channel})
 	}
 	ctx, cancel := context.WithTimeout(ctx, w.timeout)

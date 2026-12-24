@@ -9,6 +9,9 @@
 - `github.com/slimcdk/go-teltonika/device`, package `device`: https://pkg.go.dev/github.com/slimcdk/go-teltonika/device
 - Every RMS operation with its parameters and fields: `api-surface.txt` in the repository.
   Each generated method's doc comment links to the operation in Teltonika's API reference.
+- Taking the clients into an existing application, with a tested example: `docs/integration.md`
+  and `examples/fleet`.
+- The command line tool, every command with its options: `docs/cli.md`.
 - Runnable examples, including tests against fake servers: `Example*` in
   `rms/example_test.go` and `device/example_test.go`.
 

@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -33,7 +34,11 @@ func fakeRMS(t *testing.T) *httptest.Server {
 			}
 			_, _ = io.WriteString(w, `{"success":true,"meta":{"channel":"private-9"}}`)
 		case "GET /status/channel/private-9":
-			_, _ = io.WriteString(w, `{"success":true,"data":{"1":[{"status":"completed","type":"text","value":"up 3 days"}]}}`)
+			_, _ = io.WriteString(w, `{"success":true,"data":{"1":[{"status":"completed","type":"text","value":"up 3 days <1 user>"}]}}`)
+		case "GET /files/7/download":
+			w.Header().Set("Content-Type", "application/octet-stream")
+			w.Header().Set("Content-Disposition", `attachment; filename="../outside.txt"`)
+			_, _ = io.WriteString(w, "contents")
 		case "POST /tags":
 			b, _ := io.ReadAll(r.Body)
 			if !json.Valid(b) || !strings.Contains(string(b), `"name":"x"`) {
@@ -76,7 +81,7 @@ func TestDevicesListKeepsUndocumentedFieldsAndSaysWhenMoreExist(t *testing.T) {
 
 func TestDevicesCommandWaits(t *testing.T) {
 	code, out, errOut := runCLI(t, fakeRMS(t), "devices", "command", "1", "--wait", "--", "uptime", "-p")
-	if code != 0 || !strings.Contains(out, "up 3 days") {
+	if code != 0 || !strings.Contains(out, "up 3 days <1 user>") { // and no \u003c
 		t.Fatalf("code %d, out %q, err %q", code, out, errOut)
 	}
 }
@@ -206,5 +211,95 @@ func TestDeviceOverPlainHTTPNeedsTheFlag(t *testing.T) {
 	errb.Reset()
 	if code := run([]string{"device", "status", "-H", srv.URL, "--insecure-http", "--compact"}, &out, &errb); code != 0 || !strings.Contains(out.String(), `"serial":"1100000001"`) {
 		t.Errorf("with --insecure-http: code %d, out %q, err %q", code, out.String(), errb.String())
+	}
+}
+
+// The name of a file in RMS is not a place to put it.
+func TestFilesDownloadStaysInTheCurrentFolder(t *testing.T) {
+	folder := filepath.Join(t.TempDir(), "current")
+	if err := os.Mkdir(folder, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(folder)
+	code, _, errOut := runCLI(t, fakeRMS(t), "files", "download", "7")
+	if code != 0 || strings.TrimSpace(errOut) != "wrote outside.txt (8 bytes)" {
+		t.Fatalf("code %d, err %q", code, errOut)
+	}
+	if b, err := os.ReadFile("outside.txt"); err != nil || string(b) != "contents" {
+		t.Errorf("%q, %v", b, err)
+	}
+	if _, err := os.Stat("../outside.txt"); !os.IsNotExist(err) {
+		t.Errorf("the file is in the folder above: %v", err)
+	}
+}
+
+// What went wrong with a package is in the answer, and the exit status tells that something did.
+func TestDeviceUploadPackageFailsWithThePackage(t *testing.T) {
+	archive := filepath.Join(t.TempDir(), "package.tar.gz")
+	if err := os.WriteFile(archive, []byte("archive"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	for name, tc := range map[string]struct {
+		uploaded, installed string
+		args                []string
+		code                int
+		out, errOut         string
+	}{
+		"uploaded":         {`[{"package":"tool","code":0}]`, "", nil, 0, `"package":"tool"`, ""},
+		"refused":          {`[{"package":"tool","code":3}]`, "", nil, 1, `"code":3`, "the device did not take tool"},
+		"refused, install": {`[{"package":"tool","code":3}]`, "", []string{"--install"}, 1, `"code":3`, "the device did not take tool"},
+		"installed":        {`[{"package":"tool","code":0}]`, `{"package":"tool","type_str":"INSTALLED"}`, []string{"--install"}, 0, "INSTALLED", ""},
+		"not installed":    {`[{"package":"tool","code":0}]`, `{"package":"tool","type_str":"ERRORED"}`, []string{"--install"}, 1, "ERRORED", "the device could not install tool"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				w.Header().Set("Content-Type", "application/json")
+				switch r.URL.Path {
+				case "/api/login":
+					_, _ = io.WriteString(w, `{"success":true,"data":{"token":"t","expires":299}}`)
+				case "/api/package_manager/actions/upload_package":
+					_, _ = io.WriteString(w, `{"success":true,"data":`+tc.uploaded+`}`)
+				case "/api/package_manager/actions/install_package":
+					_, _ = io.WriteString(w, `{"success":true,"data":`+tc.installed+`}`)
+				default:
+					t.Errorf("unexpected %s %s", r.Method, r.URL.Path)
+				}
+			}))
+			defer srv.Close()
+			t.Setenv("TELTONIKA_DEVICE_PASSWORD", "secret")
+			var out, errb bytes.Buffer
+			args := append([]string{"device", "upload-package", archive, "--compact", "-H", srv.URL, "--trust-on-first-use"}, tc.args...)
+			code := run(args, &out, &errb)
+			if code != tc.code || !strings.Contains(out.String(), tc.out) || !strings.Contains(errb.String(), tc.errOut) {
+				t.Errorf("code %d, out %q, err %q", code, out.String(), errb.String())
+			}
+		})
+	}
+}
+
+func TestDeviceSaysWhenThereIsNoPassword(t *testing.T) {
+	t.Setenv("TELTONIKA_DEVICE_PASSWORD", "")
+	var out, errb bytes.Buffer
+	code := run([]string{"device", "status", "-H", "192.0.2.1", "--trust-on-first-use"}, &out, &errb)
+	if code != 1 || !strings.Contains(errb.String(), "no device password") {
+		t.Errorf("code %d, err %q", code, errb.String())
+	}
+}
+
+// Without the IDs, "job wait" would end with the devices that have reported so far.
+func TestAStartedJobTellsWhichDevicesToWaitFor(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"success":true,"meta":{"channel":"private-9"}}`)
+	}))
+	defer srv.Close()
+	for want, ids := range map[string][]string{
+		"job wait private-9\n":                {"1"},
+		"job wait private-9 --device 1,2,3\n": {"1", "2", "3"},
+	} {
+		code, _, errOut := runCLI(t, srv, append([]string{"devices", "reboot"}, ids...)...)
+		if code != 0 || !strings.HasSuffix(errOut, want) {
+			t.Errorf("%v: code %d, err %q", ids, code, errOut)
+		}
 	}
 }

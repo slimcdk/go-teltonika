@@ -55,7 +55,7 @@ The password comes from --password-file or TELTONIKA_DEVICE_PASSWORD. RMS blocks
 for a day after repeated wrong passwords.
 
 Tags given with --tag run their actions, such as a task group, once the device connects.`,
-		Example: `  TELTONIKA_DEVICE_PASSWORD=… go-teltonika devices add --serial 1100000001 --mac 00:11:22:33:44:55 --tag 7 --wait`,
+		Example: `  go-teltonika devices add --serial 1100000001 --mac 00:11:22:33:44:55 --password-file password.txt --wait`,
 		Args:    cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			if nd.Serial == "" || (nd.MAC == "" && nd.IMEI == "") {
@@ -81,22 +81,24 @@ Tags given with --tag run their actions, such as a task group, once the device c
 			return a.finish(cmd.Context(), w, job, nil)
 		},
 	}
-	add.Flags().StringVar(&nd.Serial, "serial", "", "serial number (required)")
-	add.Flags().StringVar(&nd.MAC, "mac", "", "LAN MAC address, for routers")
-	add.Flags().StringVar(&nd.IMEI, "imei", "", "IMEI, for TRB gateways")
-	add.Flags().StringVar(&nd.DeviceSeries, "series", "rut", "rut, trb, tcr, tap, tsw, otd, dap, swm, atrm, cap, ebg or teg")
-	add.Flags().StringVar(&name, "name", "", "name in RMS (default: RMS's)")
-	add.Flags().Int64SliceVar(&nd.TagID, "tag", nil, "tag IDs; repeatable")
-	add.Flags().Int64Var(&nd.CompanyID, "company", 0, "company (default: the token's)")
-	add.Flags().StringVar(&passwordFile, "password-file", "", "file holding the device's admin password")
+	add.Flags().StringVar(&nd.Serial, "serial", "", "the serial `number` (required)")
+	add.Flags().StringVar(&nd.MAC, "mac", "", "the LAN MAC `address`, for routers")
+	add.Flags().StringVar(&nd.IMEI, "imei", "", "the IMEI `number`, for TRB gateways")
+	add.Flags().StringVar(&nd.DeviceSeries, "series", "rut", "the `series`: rut, trb, tcr, tap, tsw, otd, dap, swm, atrm, cap, ebg or teg")
+	add.Flags().StringVar(&name, "name", "", "its `name` in RMS (default: one that RMS makes)")
+	add.Flags().Int64SliceVar(&nd.TagID, "tag", nil, "`ID` of a tag to give it; repeatable")
+	add.Flags().Int64Var(&nd.CompanyID, "company", 0, "`ID` of the company it belongs to (default: the token's)")
+	add.Flags().StringVar(&passwordFile, "password-file", "", "a `file` with the device's admin password")
 	w.add(add)
 
 	var tags []int64
-	tagCmd := func(use, short string, assign bool) *cobra.Command {
+	tagCmd := func(use, short, long, example string, assign bool) *cobra.Command {
 		cmd := &cobra.Command{
-			Use:   use + " DEVICE...",
-			Short: short,
-			Args:  cobra.MinimumNArgs(1),
+			Use:     use + " DEVICE...",
+			Short:   short,
+			Long:    long,
+			Example: example,
+			Args:    cobra.MinimumNArgs(1),
 			RunE: func(cmd *cobra.Command, args []string) error {
 				ids, err := parseIDs(args)
 				if err != nil {
@@ -125,20 +127,27 @@ Tags given with --tag run their actions, such as a task group, once the device c
 				return nil
 			},
 		}
-		cmd.Flags().Int64SliceVar(&tags, "tag", nil, "tag IDs; repeatable")
+		cmd.Flags().Int64SliceVar(&tags, "tag", nil, "`ID` of a tag; repeatable")
 		return cmd
 	}
 	devices.AddCommand(add,
-		tagCmd("tag", "Give devices tags, which run the tags' actions", true),
-		tagCmd("untag", "Take tags from devices (without --tag: every tag)", false))
+		tagCmd("tag", "Give devices tags, which run the tags' actions",
+			`tag puts the tags from --tag on every device that is named. A tag can have actions, such as
+a task group, and RMS runs them on a device that gets it.`,
+			"  go-teltonika devices tag 1234567 2345678 --tag 7 --tag 9", true),
+		tagCmd("untag", "Take tags from devices (without --tag: every tag)",
+			"untag takes the tags from --tag off every device that is named. Without --tag it takes every tag\nthat they have.",
+			"  go-teltonika devices untag 1234567 --tag 7", false))
 }
 
 func tasksCmd(a *app) *cobra.Command {
-	cmd := &cobra.Command{Use: "tasks", Short: "List and run task groups"}
+	cmd := &cobra.Command{Use: "tasks", GroupID: groupDevices, Short: "List and run task groups"}
 	cmd.AddCommand(&cobra.Command{
-		Use:   "groups",
-		Short: "List every task group",
-		Args:  cobra.NoArgs,
+		Use:     "groups",
+		Short:   "List every task group",
+		Long:    "groups shows every task group, with the ID for \"tasks run\".",
+		Example: "  go-teltonika tasks groups",
+		Args:    cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			c, err := a.client()
 			if err != nil {
@@ -158,7 +167,11 @@ func tasksCmd(a *app) *cobra.Command {
 	run := &cobra.Command{
 		Use:   "run GROUP DEVICE...",
 		Short: "Run a task group on devices",
-		Args:  cobra.MinimumNArgs(2),
+		Long: `run starts a task group, such as a file to put on the device and a command to install it,
+on one or more devices. GROUP is its ID, which "tasks groups" shows. The devices must be
+connected to RMS.`,
+		Example: "  go-teltonika tasks run 140000 1234567 2345678 --wait",
+		Args:    cobra.MinimumNArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ids, err := parseIDs(args)
 			if err != nil {
