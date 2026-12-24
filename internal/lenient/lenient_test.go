@@ -2,6 +2,8 @@ package lenient
 
 import (
 	"encoding/json"
+	"net"
+	"net/netip"
 	"reflect"
 	"testing"
 )
@@ -91,6 +93,34 @@ func TestUnmarshalLeavesUnconvertibleValuesAtZero(t *testing.T) {
 	}
 	if got.N != 0 || got.F != 0 || got.Obj.Name != "" || got.List != nil {
 		t.Errorf("got %+v", got)
+	}
+}
+
+// Types of the caller's own can have fields that encoding/json fills from text.
+func TestUnmarshalFillsWhatDecodesItselfFromText(t *testing.T) {
+	type router struct {
+		WAN    netip.Addr            `json:"wan_ip"`
+		Mobile *net.IP               `json:"mobile_ip"`
+		None   netip.Addr            `json:"none"`
+		Bytes  []byte                `json:"bytes"`
+		ByAddr map[netip.Addr]string `json:"by_addr"`
+	}
+	in := `{"wan_ip":"192.0.2.7","mobile_ip":"192.0.2.8","none":"","bytes":"aGk=","by_addr":{"192.0.2.9":"nine"}}`
+	var got, want router
+	if err := Unmarshal([]byte(in), &got); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal([]byte(in), &want); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(got, want) || got.WAN.String() != "192.0.2.7" || string(got.Bytes) != "hi" {
+		t.Errorf("got  %+v\nwant %+v", got, want)
+	}
+	if err := Unmarshal([]byte(`{"wan_ip":"none","bytes":"?","mobile_ip":5}`), &got); err != nil {
+		t.Fatal(err)
+	}
+	if got.WAN.IsValid() || got.Bytes != nil {
+		t.Errorf("what does not fit is not empty: %+v", got)
 	}
 }
 

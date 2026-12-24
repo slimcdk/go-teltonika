@@ -9,6 +9,8 @@ package lenient
 
 import (
 	"bytes"
+	"encoding"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -55,6 +57,15 @@ func assign(dst reflect.Value, x any, top bool) error {
 		dst.SetZero()
 		return nil
 	}
+	if s, ok := x.(string); ok && dst.CanAddr() {
+		// Such as a netip.Addr.
+		if u, ok := reflect.TypeAssert[encoding.TextUnmarshaler](dst.Addr()); ok {
+			if u.UnmarshalText([]byte(s)) != nil {
+				dst.SetZero()
+			}
+			return nil
+		}
+	}
 	switch dst.Kind() {
 	case reflect.Pointer:
 		if dst.IsNil() {
@@ -93,6 +104,14 @@ func assign(dst reflect.Value, x any, top bool) error {
 		}
 		return nil
 	case reflect.Slice:
+		if s, ok := x.(string); ok && dst.Type().Elem().Kind() == reflect.Uint8 {
+			b, err := base64.StdEncoding.DecodeString(s) // as encoding/json reads and writes bytes
+			if err != nil {
+				b = nil
+			}
+			dst.SetBytes(b)
+			return nil
+		}
 		items, ok := list(x)
 		if !ok {
 			if top {

@@ -2,6 +2,7 @@ package lenient
 
 import (
 	"encoding/json"
+	"net/netip"
 	"reflect"
 	"slices"
 	"strings"
@@ -23,6 +24,8 @@ type strict struct {
 	Inner inner             `json:"inner"`
 	Items []inner           `json:"items"`
 	Map   map[string]string `json:"map"`
+	Addr  netip.Addr        `json:"addr"`
+	Bytes []byte            `json:"bytes"`
 	embedded
 }
 
@@ -43,6 +46,7 @@ var fuzzSeeds = []string{
 	`{"count":1e400,"ratio":"NaN","id":9223372036854775808}`,
 	`{"self":{"id":"3"},"any":[1,{"a":null}],"raw":{"b":[]},"list":"x"}`,
 	`[]`, `null`, `"text"`, `{"id":{}}`, `{"tags":[null,1,true]}`, `{"ID":5,"NAME":"x","Inner":{"Name":"y"}}`,
+	`{"addr":"192.0.2.7","bytes":"aGk="}`, `{"addr":"","bytes":[1,2]}`, `{"addr":"x","bytes":"?"}`,
 	`{"id":1,"id":"2","on":false,"on":true}`, `{"ratio":1e-400,"count":-0,"opt":null}`,
 }
 
